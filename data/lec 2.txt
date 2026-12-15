@@ -1,0 +1,163 @@
+00:00:00 --> 00:01:21 
+
+So now that we understand why LLM evaluations are needed, why they’re important, and how they’re different from software testing, let’s move on to the main topic of the day: what exactly are LLM evaluations? We haven’t really discussed this in detail yet — just touched on it lightly. So let’s dive a little deeper, alright? I’ve written down a definition here. I’ll read it out first, then we’ll talk about the key points. So, we can define LLM evaluations as systematic... 
+
+00:00:40 --> 00:02:13 
+
+Repeatable tests are used to judge an LLM and LLM-->powered systems against clear criteria. Got it? Basically, LLM evaluations are tests we apply to LLMs themselves or to applications based on LLMs, and there are three main aspects to these tests. First, these tests are systematic. Second, these tests are repeatable. And third, these tests have very clear criteria. These three points are super important. They're key characteristics of LLM evaluations. Let's understand them one by one. First, let's talk about being systematic. 
+
+00:01:27 --> 00:02:40 
+
+Systematic means you’re not just doing random testing here. You’ve got five questions in your mind, you ask them, get answers, and think everything’s fine. But that’s not how it works. What you actually do is create proper data sets. And in those data sets, you try to cover every kind of edge case possible. So you can properly test your chatbot or your LLM-->based system. Okay? For example, if I’m building a chatbot for Campus X, what I’ll do is randomly check what 100 real users are chatting with my system. 
+
+00:02:03 --> 00:03:16 
+
+I’ll pick it up and create a database of that chat. I’ll make a data set and run tests on it. That way, I can see exactly how my chatbot behaves in the real world. Got it? So first, it’s systematic. Second, it’s repeatable. Repeatable means that even if tomorrow you change parts of your system, like the model, the retriever, or the chunking strategy, you can still evaluate your system in the exact same way as before. 
+
+00:02:40 --> 00:03:44 
+
+So, this is basically the idea that LLM evals should be repeatable. You should be able to take your dataset and apply it to any version of the software exactly the same way and get the results out. This is really important. Only then can you compare whether version one is better or version two is better. Because you have a test dataset. You see how version one performed on it, and how version two performed. That way, you understand if the system is actually improving or not. Got it? So yeah, it has to be repeatable. 
+
+00:03:12 --> 00:04:26 
+
+The third most important thing is that LLM evaluations depend on what criteria you want to use for the evaluation, right? For example, if I’m building a chatbot for campus X, there will be a lot of criteria I’d want to evaluate on. First, obviously, the answer that comes out should be correct. Second, the answer should be full of simple explanations. Third, any explanation given should come from our own course content. Fourth, it should be safe. It shouldn’t contain anything like... 
+
+00:03:49 --> 00:04:58 
+
+It shouldn’t include anything unsafe, like swear words or a threatening tone. None of that should be there. So what will you do? You’ll define criteria to evaluate the chatbot, right? Without criteria, you’re just doing random testing. With criteria, you do a proper evaluation. Got it? So, in a nutshell, I’ve explained this to you on a pretty theoretical level so far. But don’t worry, in a little while, we’ll go through the whole workflow with a proper example. For now, at this point, if I were to summarize, all LLM evaluations are basically... 
+
+00:04:24 --> 00:05:28 
+
+Tests that help you check LLMs or LLM-->based applications against some clear criteria. Usually, these tests are repeatable and super systematic—that’s what we’ve learned so far. Now, there’s one more thing I want to clear up because many people get confused about it. I was confused too when I first heard about this topic. I used to think that evaluation meant metrics, ‘cause I came from a machine learning and deep learning background. So, back there, evaluation basically meant metrics, that’s what we used to say. 
+
+00:04:56 --> 00:06:14 
+
+So, bro, how do we evaluate machine learning models? What were we talking about? We used to talk about accuracy, precision, recall—those kinds of metrics. I used to think that evaluating LLMs would be the same—just a bunch of metrics on which we base our evaluation. But that’s not true. Right from the first lecture, I want to tell you that evaluating LLMs isn’t just about metrics. It’s basically the entire testing setup—the whole system we create to test the LLMs. 
+
+00:05:34 --> 00:06:45 
+
+We call the entire testing setup for evaluation "LLM Evals," got it? So, what exactly are we evaluating? Let’s say you have a Rač chatbot. We want to evaluate the retriever inside it. That retriever component becomes part of our LLM Evals. On what criteria are we evaluating it? We’re checking how accurate the retriever is. Based on that, we do the evaluation. The dataset we prepared for testing also falls under LLM Evals. 
+
+00:06:09 --> 00:07:18 
+
+So, when exactly are we running this test? Are we running it offline, or after it’s deployed in production? That’s also part of your setup. Then, which tools are we using? Lately, we’ve been using Ragas because it’s a RAG application. So, this tool is also part of your LLM evals. To put it simply, if someone asks you, "What are LLM evals?" you just need to say that LLM evals aren’t just about metrics—they mean the entire testing process. 
+
+00:06:45 --> 00:08:00 
+
+Setup. What are we testing? On what basis are we testing? When are we testing? Which tool are we using to test? Putting all this together, we call it LLM evals. Is this point clear? It might seem a bit confusing. But is this point clear? That LLM evals aren’t just a metric. They’re basically the entire testing setup, got it? And the goal of LLM eval isn’t to just give you a score. The goal is to get answers to practical questions. What kind of questions? Look here, it says: Can the model be used for a... 
+
+00:07:28 --> 00:08:34 
+
+Particular task application? You'll find the answer when you evaluate LLMs. Is this system good enough to ship? Can we put it into production? You'll get these answers by evaluating the LLMs. Did the prompt version improve over the previous one? You can figure this out by evaluating prompts. Is the rag answer grounded in the retrieved context? Is the agent completing the task correctly? Is the chatbot safe for real users? Is the latency under control? These are the kinds of questions you’ll get answers to. 
+
+00:08:01 --> 00:09:14 
+
+When you evaluate LLMs, LLM evals answer these kinds of questions, alright? So, in a nutshell, we’ve gone through quite a bit of theory. But don’t worry if it doesn’t click right away. In a little while, we’ll revisit everything with a practical example, and it’ll all make sense. Don’t stress, okay? Now, how exactly do LLM evals work? Before we get into that, I want to share a really important distinction with you. It’s super important that this is clear in your mind. Why? Because it’s going to help you moving forward. 
+
+00:08:37 --> 00:10:07 
+
+This will help you a lot, alright? The distinction is that nowadays you can split LLM evaluations into two parts. One is called model evaluations, and the second is called application evaluations. Model evaluations are those used to assess the LLMs themselves. Application evaluations are used to assess LLM-->based applications. If you go back to the previous slide, you'll see in the definition it was written how LLM evaluations are read here once. What’s written here? LLM... 
+
+00:09:22 --> 00:10:35 
+
+Evals are systematic, repeatable tests used to judge both an LLM and LLM-->powered systems, and both are written here. That’s why, based on this definition, we can see there are two types of LLM evals. One is called model evals, and the other is called application evals. Model evals have a simple job: to evaluate the LLM itself. Application evals, on the other hand, evaluate the entire LLM-->based application. If you get this distinction clear in your mind right from the start, that’s really helpful. Here, in fact, I... 
+
+00:09:58 --> 00:11:06 
+
+I’ll give you a quick disclaimer. The terms written here, "model eval" and "application eval," are not official terms. I made them up. Why? Because I want to simplify this topic for you. So don’t quote me later saying that "model eval" is an official term or "application eval" is one. Even today in the industry, both are lumped together and called LLM evals. And depending on the use case, people automatically and implicitly understand whether it’s about model eval or application eval. 
+
+00:10:33 --> 00:11:44 
+
+We're talking here, alright? So, first off, I want to give you a disclaimer. Now, let's do one thing. Let's try to understand both types of evals in a bit more detail—what exactly both evals do. First, let's talk about model evals. Here’s a definition: model evals evaluate the model itself. Simple. Their job is to evaluate LLMs. The main idea is to test and evaluate the capabilities of a model. The whole point of this type of eval is that when a new LLM is released, we... 
+
+00:11:08 --> 00:12:19 
+
+We test and benchmark the various capabilities of an LLM and document them. You’ve probably noticed that whenever a new LLM is released, it’s always said that it topped a particular benchmark or leaderboard, with this much accuracy and this high a percentage. Have you ever seen that? Ever noticed how, whenever these new releases come out, users always quote these benchmarks and leaderboards, saying this LLM topped this specific leaderboard or benchmark? So yeah. 
+
+00:11:44 --> 00:12:52 
+
+So, what's going on is that some evils have been set up. Whenever a new LLM enters the market, we test that LLM against those evils to find out its capability level. Then, we document and publish the results on the internet. This way, people can see how capable a particular LLM is. Got it? Now, the question is, what types of capabilities can we test? Nowadays, we mostly test LLMs on eight main capabilities. The very first capability is reasoning. What about our... 
+
+00:12:18 --> 00:13:33 
+
+Can an LLM reason? Can it solve a problem by thinking step-->by-->step or not? Second is knowledge. Does our LLM have basic world knowledge or not? Does it have general knowledge or not? Right? We say there’s a cut-->off date. So, it should have all the knowledge from around the world before that cut-->off date. That’s the second capability. The third capability is basic math. Can our LLM solve math problems or not? Then the fourth capability is coding. Can our LLM do coding or not? The fifth capability is... 
+
+00:12:55 --> 00:14:06 
+
+Instruction following. Can our model, the LLM, actually follow instructions or not? If I give it 10 instructions to follow, will it follow all of them one after the other or not? Then comes long context handling. Can our LLM pull out the right answers even from a really long context, or not? Fifth to seventh is multimodal understanding. Does our LLM have multimodal capabilities or not? Can it understand images, text, sound, or give outputs based on them? 
+
+00:13:30 --> 00:14:41 
+
+Right? And lastly, tool use. Can our LLM properly utilize tools or not? Nowadays, there are eight main capability categories based on which every new LLM is evaluated and then documented. And this entire evaluation is done based on benchmarks, okay? So here, look, I’ve listed some example benchmarks. We won’t discuss all the benchmarks right now. So if you want to check a model’s general knowledge and reasoning, then there... 
+
+00:14:06 --> 00:15:12 
+
+There's a famous benchmark called MMLU, okay? It asks you questions on a bunch of different subjects like science, history, law, medicine, and more. It tests your LLM by asking questions and then records and evaluates the answers. For math, there's GSM8K, which is a benchmark for grade school math questions and evaluates answers based on those. For coding, you might have heard of the SWE benchmark; it’s pretty popular. There's also human evaluation. For instruction following, there’s something called IF Eval. 
+
+00:14:39 --> 00:15:50 
+
+Sure. The "needle in a haystack" benchmark is famous for testing long context. For checking multimodal capabilities, there's a benchmark called "triple MU." So, to sum up what we've discussed so far, LLM evaluations are divided into two parts: model eval and application eval. Model eval is used to test the capabilities of LLMs. And which capabilities? So far, we've learned about these eight capabilities. And how are these capabilities tested? With the help of benchmarks. 
+
+00:15:14 --> 00:16:24 
+
+Now, this is the topic for our next lecture. In that lecture, I’ll teach you about the most popular benchmarks out there. I’ll explain how they’re applied to LLMs and how we get the results — I’ll walk you through the whole workflow. So by the next lecture, you’ll have a really good idea about model evaluations. But one thing I want to make clear here is that if you want to become an AI engineer, you won’t be doing much work on model evaluations, because think about it — a new LLM comes out, and you’re evaluating it... 
+
+00:15:49 --> 00:17:04 
+
+It’s not your job to benchmark or document those evaluations. That’s what the big frontier labs do. When they bring out a new model, they test it against these benchmarks and show how their new LLM performs. You just need to understand what model evaluation is, what benchmarks are, and how to read them. This way, when you pick up a new project, you’ll already have an idea of how to read benchmarks and know which model scores where. 
+
+00:16:27 --> 00:17:42 
+
+If you understand these topics well, you'll be able to make better decisions about which LLM to use in your LLM-->based application. It’ll make you feel more knowledgeable. Just because you know this stuff doesn’t mean you’ll have to do these evaluations yourself. There’s a good chance you might never actually evaluate models. But you should know about them. You should be able to read and understand these evaluations. You should know about the top benchmarks. Because as a project developer, one of your key roles is that when you’re working on a project... 
+
+00:17:05 --> 00:18:27 
+
+If you’re just getting started, decide whether you want OpenAI’s LLM, Anthropic’s, or even an open-->source LLM—that works too. This decision comes right from understanding the LLM itself. So, is it clear so far? We’ve talked about LLMs, which come in two types: model LLMs and application LLMs. We’ve covered model LLMs so far, right? Now let’s move on to the second category, which is application LLMs. Before diving into this category, I want to point out that this is the one you should really study well. It should be your main focus and area of interest. This is the category... 
+
+00:17:46 --> 00:19:00 
+
+You’re going to be doing this practically, alright? Because your job as an AI engineer is to build LLM-->based applications. Evaluating them is your responsibility too. So, application evaluation is the main topic of this playlist. We’ll be focusing on it a lot throughout this course. There will be one dedicated lecture on it, mainly because I want you to understand how model evaluation works. You need to get it, have that literacy, that’s all. Got it? Application evaluations exist for this very reason, because LLMs... 
+
+00:18:22 --> 00:19:35 
+
+LLMs are just one part of applications. Especially beginners tend to think that if the brain is the LLM, then everything is all about the LLM. But that's not true. As you get more experience in AI engineering and build larger applications, you realize that while the brain is important, there are many other things you need to include to make your LLM-->based application work properly. Here, I've made a list of all those things. Your user... 
+
+00:18:59 --> 00:20:02 
+
+The interface is one thing. The prompt you write for the system is another thing. If you add tools or APIs to it, that’s a whole different thing. Then, the code you write to orchestrate the entire system—like in LangGraph—where control moves from here to there, branches off somewhere else, or runs in parallel, that’s yet another thing. The guardrails you set at the application level are super important too. If you’re using output parsers, that’s one more thing. And memory and context? Don’t even get me started. Super intense. If you are... 
+
+00:19:31 --> 00:20:33 
+
+Building a retrieval system is different from building a Rag system. You use embedding models separately. There are vector databases involved. Once deployed, there’s a full monitoring setup in place. There’s a complete feedback loop too. So, you might understand that when you build a proper LLM-->based application, the LLM is just one component. Besides that, you need to add a lot of other things. And that’s why application evaluation is a really important topic. You can’t just rely on model evaluation alone. Model evaluation only tells you that... 
+
+00:20:02 --> 00:21:17 
+
+How capable a model is matters. But the whole system you’ve built around it also needs to work properly. Here’s a good analogy with smartphones. What do smartphones have? A chip like Snapdragon or MediaTek. These chip manufacturers release benchmarks showing scores for their latest chips, like the new J2 or J3, and those scores tell us how powerful the processor is. Now tell me, just having a good processor doesn’t guarantee anything by itself, right? 
+
+00:20:40 --> 00:21:51 
+
+Do you think having a good smartphone is just about having a strong processor, or do other things matter too? Can you tell me? Is it enough for your processor to be powerful and then assume your phone will be good, or are there other things needed to make a good smartphone? Obviously, making a smartphone requires a lot more. Right? You've got the camera system, the operating system, the sound system, the graphics card—there’s a bunch of other stuff. And only when all of these work well together is your smartphone actually good. So, since there's so much... 
+
+00:21:15 --> 00:22:16 
+
+There are other important things too, like the battery. The battery is also a key component. All these things work together for your smartphone to run smoothly. Just having a good processor isn’t enough. So, all these additional parts you add, you need to evaluate them as well. If you’ve put in a battery, you need to test the battery. If you’ve added a graphics card, you have to test that too. You also have to test the screen. The same idea applies here—Frontier Labs is doing the evaluation of LLMs for us. But on top of that, we have the entire system... 
+
+00:21:45 --> 00:22:52 
+
+We've done the entire evaluation, and it's our responsibility as AI engineers to carry out that evaluation. Got it? So, I hope I was able to explain it to you. Basically, the theory says that applications assess the behavior and performance of an LLM-->powered application, whether at the level of the whole system or a specific component within it. Application evals work by evaluating both at the component level and the whole system level. So, if you've built a Rack chatbot, you evaluate the entire Rack. 
+
+00:22:20 --> 00:23:24 
+
+Are you also going to evaluate the chatbot’s final response? Like, how’s the latency? What’s the cost per token? And you’ll check it at the component level too—whether my retriever is working properly or not, whether my embedding model is functioning well, and whether my reranker is doing its job correctly. You get my point? So, see here it says, in application evaluation we don’t ask “Can the model do this?” That’s what model evaluation is for. Instead, in application evaluation we ask, “Will our product actually work properly or not?” 
+
+00:22:52 --> 00:24:09 
+
+Alright? For example, if you’re building a chatbot for Campus X, application evaluations will answer questions like: Did the student’s question get answered properly? Was the course material used correctly? Was the answer accurate? Was it easy enough for a beginner? Did any hallucination happen or not? Did we get the answer quickly? Is our chatbot safe or not? Hope that makes sense. What exactly are application evaluations? What are model evaluations? And why are we going to talk about application evaluations throughout this course? Is this whole discussion clear, guys? 
+
+00:23:30 --> 00:24:35 
+
+I wanted to make this clear upfront. I really hope I’ve done that. Going forward, whenever you watch any video on YouTube in the future and it says “LLM Evaluation,” you can assume that they’re talking about application evaluation, not model evaluation. Almost 99% of the time, that’s what they mean. That’s what you need to focus on. So, alright. If we summarize the whole flow so far, what have we covered in this lecture? First, we discussed why we are studying this topic. Then, we talked about what LLMs actually are. And then... 
+
+00:24:02 --> 00:25:01 
+
+What are types? We studied two types: model evals and application evals. So by now, why and what should be clear to you. Now, let's move on to how LLM evaluations are done. And again, a disclaimer: the way I'm going to teach you how to do this is actually from the perspective of application evals, not from the model eval perspective.

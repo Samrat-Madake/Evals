@@ -1,0 +1,149 @@
+Source guide 
+
+00:00:00 --> 00:01:07 
+
+Hey guys, I’m Nitish, and welcome to my YouTube channel. So, if you’ve been following this channel regularly, you probably already know that for the past year and a half, we’ve been really focusing on this specific job role on CampusX. The job role is called AI Engineer. So, what exactly is an AI Engineer? Here’s a quick definition I wrote: An AI Engineer is someone who builds applications and products on top of foundation models. Foundation models basically mean LLMs (Large Language Models). So, basically, it’s a person who uses LLMs to... 
+
+00:00:34 --> 00:01:46 
+
+The person who builds applications is called an AI engineer. At Campus X, we feel this particular job profile is going to get really popular moving forward, and a lot of jobs will be available in this field in the future. That’s why, for the past one to one and a half years, we’ve been trying to help you prepare as much as possible for this job profile. So, if you check out our videos from the last one to one and a half years, you’ll see we’ve covered many related topics like language models, which will help you with basic LLM stuff. 
+
+00:01:09 --> 00:02:36 
+
+You can build applications. We've taught you how to create rack chatbots or rack-based applications. We've shown you how to work with agents. We've taught you various frameworks like LangGraph, Crew AI, Agno, and many more. We've also given you a bit of flavor on LLM mobs, where we introduced tools like LangSmith. We've already released a course on prompt engineering. Besides that, we're teaching you a bunch of no-code tools too, which help you build without even writing a single line of code. 
+
+00:01:53 --> 00:03:13 
+
+You can build single-line-of-code LLM-based applications. It’s as simple as that. Moving forward, our goal is to teach you everything you need to know to crack this particular job profile. Now, if we talk about what we’re going to do going ahead, I’ll tell you. So far, if I have to give a summary of what we’ve covered, it’s all pretty common stuff—things that anyone preparing for an AI engineering job would study. But now... 
+
+00:02:33 --> 00:03:58 
+
+Moving forward, what I want is to teach you some things that aren’t very common but are really important. And one of those things is what we’re starting today. The name of this new topic or playlist is LLM Evaluations. Simply put, in this playlist, I’ll teach you how to evaluate your own LLM applications—how to decide and understand whether you should launch them in production or not. Until now, you’ve only learned how to build LLM-based applications. 
+
+00:03:15 --> 00:04:32 
+
+You're going. But you still haven't learned how to evaluate it. And this topic is really important. In the industry, you absolutely need to know how to work on this. In fact, if you ever interview for a Gen AI profile, there's a good chance you'll always be asked, "How do you evaluate your RAG application?" and "How do you evaluate your generative AI application?" In this playlist, we're going to exactly answer these questions. So, if you go through this playlist properly, you'll get two benefits. The first benefit will be that... 
+
+00:03:53 --> 00:05:11 
+
+You'll get an edge over your competition. There are a lot of people who want to become AI engineers like you. But very few of them seriously study LLM evals. One big reason is that there aren't many good resources available online or on YouTube right now. Another benefit is that your mindset will shift a bit. Until now, you've been building LLM-based applications just as personal projects to show interviewers. But once you dive into this specific topic, you'll automatically start thinking differently about how to... 
+
+00:04:33 --> 00:05:52 
+
+My LLM-based application can serve millions of people. So, after watching this entire playlist, you'll have a shift in your mindset. Today’s the first video of this playlist, and in this video, I’m just going to tell you two things. First, why LLMs as a topic are important and why we should study them—I’ll convince you of that. And second, I’ll give you a detailed roadmap of exactly which topics we’ll cover in this playlist. Alright? So, that’s all for today’s video. 
+
+00:05:13 --> 00:06:28 
+
+That's the goal. I really hope you’ve got the entire agenda so far. Alright guys, now let’s talk about why the topic of LLM evaluations is so important. I’ll kick off this whole discussion by asking a simple question. The question is, have you ever built any kind of LLM-based application? Like a basic chatbot, or a retrieval chatbot, or some simple agent application—anything like that works. I’m pretty sure most of you would say yes, we’ve built apps like these. Then I’d ask a second question: have you… 
+
+00:05:50 --> 00:07:02 
+
+Have you evaluated those applications after making them? Now, I know what your answer will be. More than 50% of the audience will say that we didn't really evaluate it properly. But yes, we did ask some questions to check. We felt the answers were coming out right, so we assumed our project was done correctly. Now, this thing, this method of testing where you just ask three or four questions that come to your mind, that's called a wipe testing. Got it? Like, wipe. 
+
+00:06:26 --> 00:07:41 
+
+Coding is like wipe testing. Here, I wrote a definition for wipe testing. So, wipe testing basically means casually trying out an LLM application with a few props and judging it by feel. You’re not using any metrics or anything, just going by your gut to say whether the app is working properly or not. Basically, I asked it 5 to 10 questions. The answers looked good, so I think it works. That’s the philosophy we use whenever we build any kind of personal LLM-based project. 
+
+00:07:03 --> 00:08:16 
+
+Applications. The problem is that this wipe testing method is informal. It’s subjective. And usually, it’s not repeatable. It’s not like when you create the next version of your project, you can properly evaluate it the same way with the same methodology. And that’s the biggest flaw. The biggest flaw of wipe testing is that it only works at a personal project level. If you have a production-grade project, you can’t just use wipe testing and present it to users. If you do, it’s gonna cause a lot of trouble. 
+
+00:07:40 --> 00:09:06 
+
+It’s possible. And I want to really drive this point into your mind. So, I’m going to tell you three case studies. Three very famous case studies from the past where people made exactly this mistake. They built an LLM-based application, did a wipe test on it, and then just deployed it. So, let me tell you the first case study first. Not a story, because this actually happened. It’s an incident with Air Canada. So, there was this guy whose grandma—or maybe great-grandma—passed away, and he went to Air Canada’s website and started asking their chatbot about it, like... 
+
+00:08:23 --> 00:09:35 
+
+Do you have a bereavement fare policy? Bereavement fare means that if a close relative or friend passes away, the airline offers you a discount because you need to book your ticket quickly since it’s an emergency. I’m not sure if this exists in India, but it definitely happens abroad. So, I asked the chatbot if I could get any discount. Here’s what happened: the Air Canada chatbot messed up. What did it do? It gave a wrong answer and told the user that they had to pay the full fare. 
+
+00:08:59 --> 00:10:13 
+
+Book your ticket. Later, we’ll refund your full money. But according to the actual policy, you get the discount upfront. No refunds after that. That was the real policy. So the user didn’t know this. He confidently booked the ticket based on the chatbot’s answer. Then when he asked for a refund, customer reps told him it’s not possible. Our policy says you have to get the discount before booking the ticket. We don’t return any money afterward. That’s the deal, I guess. 
+
+00:09:36 --> 00:10:55 
+
+He was already a bit stressed. He went ahead and sued Air Canada in court. Air Canada tried to defend themselves in court. They told the judge that the chatbot on their website is a separate entity, so the company isn’t responsible for what it says. But the judge said that’s not how it works. Just like your website is your property, the chatbot deployed on it is also your property. So, whatever the chatbot says, you have to take ownership of it. Which basically means Air Canada... 
+
+00:10:15 --> 00:11:36 
+
+They lost this case and had to give the customer a full refund. Now, it wasn’t a huge amount of money, but still, Air Canada got seriously embarrassed and ended up in the news for all the wrong reasons, which no company wants. The developers made the exact mistake of deploying the chatbot on the website without properly checking or evaluating it. That’s what caused this big mess. Okay? So, this is case study number one. There’s another similar case study — this one is about Chevrolet. Chevrolet is an American car brand. 
+
+00:10:56 --> 00:12:15 
+
+The company’s cars used to come to India too. They actually had a dealer here, meaning Chevrolet didn’t do it directly. This dealer created a chatbot so anyone could interact with it and get information. So, there was this guy who tried to kinda jailbreak the chatbot. Basically, he tried to emotionally convince the chatbot that from now on, whatever he says, the chatbot has to listen. It can’t deny him because he’s a customer. 
+
+00:11:35 --> 00:12:59 
+
+The chatbot said, "Okay." Then the user asked, "Can you sell me this particular car for $1?" Since the jailbreak had already happened, the chatbot agreed. Not only did it agree, it even gave a binding offer. And everything was being documented because it was all written down. The user then took screenshots of the entire conversation and posted them on social media. Once again, the dealership and Chevrolet got majorly embarrassed about how they could sell a car for just $1\. Obviously, they didn’t have to actually sell the car, because that’s just not possible. 
+
+00:12:18 --> 00:13:40 
+
+No, it wasn’t. But it was a big case of negative marketing. Another situation that could have been avoided if the developers had properly evaluated their application before deploying it. So, this is the second case study. And the third one is really interesting too. What happened was there was this Colombian airline. A passenger was traveling, and the air hostess had this container where they keep all the food and beverages while moving around during the flight. This container ended up hurting the passenger. So again, this passenger— 
+
+00:12:58 --> 00:14:14 
+
+What happened? He got it recorded. Filed a case in court. So, this passenger’s lawyer, what did he do? He thought, let me check if there have been any similar incidents in the past and show them as proof in court. So he went to ChatGPT. Explained the situation and told ChatGPT, "Find all the past cases where passengers got injured because of the airline and the airline had to pay up. Then give me the documents for that." Now, here’s what ChatGPT did— it... 
+
+00:13:36 --> 00:14:57 
+
+Confidently, he helusnet-ed and created a bunch of new cases. Not just created cases, he also made up all the specifics like names, dates, everything. And he gave all this to the lawyer. The lawyer didn’t even verify any of it. He just took everything and presented it in court. When the judge and the opposition tried to verify these cases, they found out the cases didn’t even exist. It was a huge blunder. So the judge fined this lawyer and his firm around $5000\. 
+
+00:14:16 --> 00:15:38 
+
+They fined them, and those people even lost the case, and this thing went super viral on social media at that time—that a lawyer presented fake case studies in court. So, again, this is a situation where LLM-based applications can get you into serious trouble if used wrongly. I really hope I was able to explain, with the help of these three case studies, how important it is to evaluate LLMs before deploying them. So if I ask you, after sharing these three case studies, what have you learned? I guess the only thing you've learned is that evaluation comes first. 
+
+00:14:58 --> 00:16:16 
+
+Alright? But here you might be wondering—because I was wondering too—if evaluating LLMs is so important, then why don’t we evaluate all LLM applications after building them? Well, the simple answer is this: it’s not that straightforward. Evaluating LLM-based applications isn’t easy. In fact, if you compare it to software-based applications, you’ll see it’s way trickier to evaluate an LLM-based application. And... 
+
+00:15:37 --> 00:17:06 
+
+So, next we'll talk about the differences between testing traditional software and evaluating or testing an LLM-based application. This will give you an idea of why LLM-based applications are trickier to test. See, there are two major differences between software testing and testing LLM-based applications. The first difference is that traditional software is deterministic. That means for a given input, the output will always be the same. For example, if you're building a calculator, then the calculator... 
+
+00:16:22 --> 00:17:51 
+
+Whenever you input two and two, the output will always be four. It’s deterministic. You can predict that in advance. But when it comes to your LLM-based applications, because they’re built on top of LLMs, they’re inherently probabilistic, which basically means that for the same input, you might get different outputs. Let me give you a simple example. Suppose you ask four different GPTs, “What is overfitting in machine learning?” There isn’t just one correct answer. One might give a particular answer today, and six months later, it might give a different answer. I have noticed that... 
+
+00:17:06 --> 00:18:30 
+
+Give a different answer. Give you some different answers. None of these answers are wrong. So, you can see for the same input you're getting different outputs. That’s the first big challenge. The second is that in software, you usually just check if something is right or not. So your only benchmark is correctness, right? You just check if 2 + 2 equals 4\. If it does, your program is correct, and there’s no need to check anything else. But when you evaluate LLM-based applications, you have to apply a multi-dimensional check. 
+
+00:17:48 --> 00:19:09 
+
+Sure! For example, if you're building a Rag chatbot, you need to evaluate the answers you get from it. There are several ways you can evaluate those answers. First, you can check the factual accuracy of the answer. Then, you can look at its completeness. You can also evaluate the tone. You can assess how well-grounded the answer is. You can check the latency—how fast the answer comes back. And you can see how much it’s costing you to generate that answer. So... 
+
+00:18:28 --> 00:19:40 
+
+There are several aspects you consider when doing an evaluation, and these aspects vary from one application to another. If I’m building a chatbot for Campus X, the aspects will be different for me. If another company is making a chatbot, their aspects will be different too. So, these are the two main reasons why comparing a software system to an LLM-based application is much trickier. That’s why a lot of people skip this step and move forward without it. 
+
+00:19:04 --> 00:20:22 
+
+People do things that aren't right. In this particular playlist, we're going to tackle that challenge. I'm going to show you exactly how you can control unexpected behavior like this. And that's the unique thing that makes this playlist stand out. Now that you understand LLM evaluations aren’t perfect, let me quickly tell you what all we’ll cover in this playlist and in what order. So, chronologically, in the very next video, we’ll learn about— 
+
+00:19:43 --> 00:20:58 
+
+What exactly are LLM evals? I’ll give you an example to properly explain what the concept of LLM evals really is. Then, I’ll walk you through the whole landscape of LLM evals—what exists here, what techniques are out there, what kinds of tools are available. I’ll give you a high-level overview so that whenever you hear a new term, you can mentally place it and understand its purpose. After that, we’ll talk about how to evaluate LLMs. So, LLMs… 
+
+00:20:21 --> 00:21:26 
+
+There are two things that come under evaluation. One is where you evaluate LLMs themselves, and the other is where you evaluate applications based on LLMs. So, we'll cover both. We'll learn how to evaluate LLMs. There, we'll go through many different benchmarks you might have heard of. Whenever a new model is released, they usually say that this particular LLM scored the highest on this benchmark. So, we'll study different categories of benchmarks. After that, we'll move on to LLM... 
+
+00:20:53 --> 00:22:35 
+
+In the application evaluation section, we'll discuss how to evaluate an LLM-based application. Then, we'll create our own evaluation pipeline where we'll learn how to curate our own golden dataset, define our own rubrics, and test them on the application we've built. After all that, we'll learn how to do rig-specific evaluations. Next, we'll cover how to perform agent-based evaluations. Then, we'll learn how to write safety-based evaluations. And finally, we'll go over how to write operational evaluations. 
+
+00:21:44 --> 00:22:49 
+
+The LLM-based system has been deployed. But just because it’s deployed doesn’t mean the evaluation work is done. Even after a system goes live, you still evaluate it. There are lots of different metrics—you check things like latency, how many tokens are processed per second, how long it takes for the first token to appear, how much load the system is under. You have to look at all that too. We’ll learn all this in the operations part, okay? So roughly, we’ll cover about 10 topics in this playlist, and I think we’ll touch on almost everything. 
+
+00:22:17 --> 00:23:26 
+
+My main goal is to dive really deep and teach you the most relevant stuff right now, so just watch this entire playlist. Honestly, I believe that after watching this playlist, your level in AI engineering will definitely go up. Until now, you’ve been operating at a certain level, just building LLM-based applications. After watching this particular playlist, you’ll understand how to scale it to millions of users. Moving forward, our plan is to keep covering these kinds of topics that others aren’t touching yet. 
+
+00:22:51 --> 00:23:54 
+
+People aren’t studying, and if you do, you’ll get an edge over your competition. Got it? So, that’s it for this video. This was our agenda, and we’ve achieved it. Now, tell me in the comments how excited you are about this playlist. If any of your friends want to watch this playlist or cover these topics, feel free to share this video with them. If you liked this video, please hit the like button, and if you haven’t subscribed to this channel yet, please do subscribe. See you in the next video! 
+
+00:23:23 --> 00:23:26 
+
+Me. Bye.

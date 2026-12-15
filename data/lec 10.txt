@@ -1,0 +1,211 @@
+00:00:00 --> 00:01:16 
+
+Can someone tell me what a leaderboard is before we get started? Have you seen an LLM (Large Language Model) leaderboard anywhere? If yes, please name one you’ve seen or use at your company or in your daily work. Can someone explain what a leaderboard actually is? I get what a benchmark is — it’s basically a test. But what exactly is a leaderboard? Does anyone know? It’s pretty simple, right? So, what’s a benchmark? It’s a test designed to evaluate LLMs from a certain perspective. After the test, you get results. Now, where do these results get published? 
+
+00:00:39 --> 00:01:58 
+
+Sure. You’ve got to show it somewhere, right? So where’s that place? That’s your leaderboard. Just like the leaderboard at your school that shows who’s at the top or whatever. Here’s a simple definition: an LLM leaderboard is a public ranking or comparison chart that shows how different LLMs perform on a set of common evaluations. We put the benchmark results on the leaderboard, and it’s a spot where you can compare different models based on one benchmark, so you can quickly get an idea. 
+
+00:01:19 --> 00:02:38 
+
+Which model tops this benchmark? That’s the main idea behind the leaderboard. Why have a leaderboard at all? One reason I already mentioned: it lets us compare different labs’ models using a common reference. Every model takes the same test. We see who comes first, who comes second, and who lags behind. This helps us figure out which model to use for our applications. Secondly, the leaderboard builds trust. Usually, a leaderboard is run by a third party. Meaning, if OpenAI or a cloud provider just claims they scored this high on a benchmark themselves, you might not fully trust it. 
+
+00:01:57 --> 00:03:12 
+
+Don't just take their word for it. Of course, OpenAI wants their model to get high praise. But if a third party comes along and says, "We tested Claude and OpenAI on this exam, and here are the results," you'd trust that more because the third party doesn't have as much of a vested interest as OpenAI or Claude do. Got it? That's one reason why leaderboards exist. Secondly, if you don't have the resources to do your own evaluation, leaderboards help you pick the right model. Makes sense? Like, if you want to build a chatbot that can do math well. 
+
+00:02:35 --> 00:03:51 
+
+If your students are like this, you'd definitely want me to check the evaluation myself. But is it even possible for you to test all the hundreds of models out there in the world right now? No way, right? There are tons of models. You have to pick one. So your job is to gather hundreds of models and test them all. That would cost a lot of money. Right? A whole lot of cash. It would take tons of time and effort. If someone else does this for you, your job gets a lot easier. You just go to that leaderboard. There... 
+
+00:03:15 --> 00:04:29 
+
+Take the top 10 and pick your own model. That’s the second benefit. Third, it helps us see if a benchmark has become saturated. If a bunch of the best models start clustering around the same scores. There’s a benchmark that tests knowledge ability, where the top 10 LLMs score between 92 and 94\. So whenever we see this kind of clustering on the leaderboard, we know the benchmark is getting saturated. That’s one reason people use LLM leaderboards. And fourth— 
+
+00:03:52 --> 00:05:07 
+
+Super useful. I use it a lot. Since 2022-23, whenever I need to find a new model, I check out the LLM leaderboard. Usually, the top 3-4 models are from Google, OpenAI, and Anthropic. But if you scroll down a bit, you’ll find models ranked 10th, 12th, 15th, or 20th—new ones you might not have seen before. These models might not be the absolute best, but they could work perfectly for what you need, plus they’re usually cheaper. So, the LLM leaderboard really helps you discover new models. If I were to say... 
+
+00:04:31 --> 00:05:44 
+
+Who uses the LLM leaderboard and why? Well, there are three or four main stakeholders here. First up are AI engineers—people like you and me who build LLM-based applications. We use the LLM leaderboard to shortlist models. For example, if I need to create an app focused on math, I’d check out the math leaderboard and pick candidate models from there. Usually, you don’t just pick one model from the leaderboard; you select a few candidates and then... 
+
+00:05:02 --> 00:06:17 
+
+You run your EVS and from there you pick your best model, which you’ll use to build an application. So, LLM leaderboards help you filter from 100 down to 5\. Secondly, frontier labs also rely heavily on these leaderboards. First, because it shows where they currently stand or if they’re still relevant. And second, it helps them decide whether they should release their next models. For example, let’s say I’m OpenAI. My current model... 
+
+00:05:37 --> 00:06:47 
+
+GPT 5.5 scored 5.5, alright, and the opponent’s OPS is 4.8\. On a certain benchmark, I noticed that the next model I’m training can’t even beat that 4.8 OPS model. So, should I release that model? No, I won’t. If I say I’m releasing a new model, people will immediately say it’s worse than their previous 4.8 OPS model. That would mess up my marketing. So instead of releasing that version, I’ll move on to the next iteration and only release it when I see, yes, I... 
+
+00:06:10 --> 00:07:23 
+
+I'm way ahead of everyone else on the leaderboard, and that's how it actually happens. Behind the scenes, they plan and strategize when to launch which model in the market. They constantly check where they stand on the leaderboard. So, you’ve probably noticed this. A lot of times, some models show up on the leaderboard under fake names. Ever seen that? You've probably heard of Nano Banana. Why is the name Nano Banana so funny? Because when it first showed up, it came stealthily on the image leaderboard, and they didn’t reveal what it was. 
+
+00:06:46 --> 00:07:55 
+
+Google’s model. There was this new model called Nano Banana that completely smashed all the benchmarks. So when they saw that, yeah, it was beating everything by a big margin, they decided to reveal it to the public. Google then said, since Nano Banana has become quite popular and even got some marketing, let’s just keep the name Nano Banana. That’s why leaderboards are super useful for frontier labs. Researchers use them a lot because they can see what’s currently happening and which benchmarks are already saturated. 
+
+00:07:16 --> 00:08:26 
+
+It's already done and they know which benchmarks are performing well. Based on that, they can come up with new strategies and fresh ideas. These basically provide new directions for research, which people find using these leaderboards. Policymakers and security agencies also play a big role here. They regularly monitor which model is performing at what level and whether any new model has come out that's leaving the rest far behind. In such cases, they have to step in, stop them, or intervene in between. 
+
+00:07:46 --> 00:08:58 
+
+They try to bring about change when they step in. Just like what happened with Fable Five, the US government immediately got involved because they realized this model was dangerous. And in the end, these leaderboards work really well for your open-source community too. That's because leaderboards help make new discoveries possible. Like I said, I personally use leaderboards to find new things. There are plenty of people like me who go through these kinds of leaderboards to explore new models. Let's say there's a new research lab with only about ten or so people working there. 
+
+00:08:16 --> 00:09:25 
+
+They made a small, impressive model that scored really well on a single benchmark, landing it in the top three or four. That’s when the lab got a lot of attention. The model blew up overnight, right? That’s basically how those Chinese labs got known—suddenly dropping a new model out of nowhere that starts beating the best models on some benchmark. So, their discovery got hyped up, marketed, and promoted. That’s how LLM leaderboards came about, from that angle. 
+
+00:08:44 --> 00:10:00 
+
+Great! I hope by now you’ve got a clear idea of what a leaderboard is, why they exist, and who uses them. Now, let’s quickly go over the different types of leaderboards out there. Sound good? Basically, you’ll come across four main types of leaderboards. The very first and simplest one is the Benchmark-Specific Leaderboard. This type ranks models based on just one single benchmark. It basically means the leaderboard ranks models solely according to the results of that particular benchmark, like MMLU (… 
+
+00:09:24 --> 00:10:33 
+
+Whether it’s MMLU, HumanEval for coding, GSM8K for math, or GPQA, each model will be tested on a specific benchmark and the rankings will be shown to you in the form of a leaderboard. The main goal is to let you know which model is performing the best on that benchmark. Got it? The only problem with these kinds of leaderboards is that they give you a very narrow perspective—you only find out how a model performs on one particular benchmark. That’s all you get. Overall... 
+
+00:09:53 --> 00:11:08 
+
+You don’t really get a clear idea of how the model is. There’s a great example of this—I’ve already shown it to you. Like the HLE website, the Humanities Last Exam. This is their leaderboard. You can see that Gemini 3 Pro is at 38%, and it shows calibration errors and all that. So, this leaderboard is built based on just one benchmark. Most popular benchmarks have their own leaderboards. These research teams take the initiative to create and maintain the entire leaderboard themselves. Something like that. 
+
+00:10:27 --> 00:11:45 
+
+Leaderboards aren't that important. Honestly, what's useful is this second category where you can learn about multi-benchmark leaderboards. Just from the name, you can guess what it means, right? These are leaderboards that combine results from several benchmarks to give a cumulative score. It says here that these leaderboards don’t rely on just one test but compare models based on multiple benchmarks and evaluation metrics. It could even be that a leaderboard covers knowledge, reasoning, math, coding, instruction, and so on. 
+
+00:11:05 --> 00:12:23 
+
+Following that, data analysis—combining all these benchmarks to create a leaderboard. Let me show you an example. A great example is the Live Bench. Here, you can see it’s labeled as a challenging contamination-free LLM benchmark, featuring 23 objective tasks across seven categories—reasoning, coding, agentic coding—and it shows each model’s score in every category, plus an overall score. So, this is a much more useful leaderboard because it gives you a comprehensive idea of how a model performs. 
+
+00:11:41 --> 00:12:54 
+
+Generally, how do they perform in different areas? I hope you’re getting the idea. But that’s not all—these leaderboards also give you other info. Like, how much does each token cost? What’s the latency or delay? How fast is the output? How big is the context window? They provide all that data too. Let me show you an example. There’s a company called Artificial Analysis—they specialize in making leaderboards and providing this kind of info. They create leaderboards on all kinds of topics. Check this out, 
+
+00:12:15 --> 00:13:26 
+
+They have separate leaderboards for intelligence, separate ones for speed, and separate leaderboards for cost per task. It’s really a super detailed list. Look, they even made a separate one for HLE, there’s one for GPQ, and a separate leaderboard for Diamond. So, these are the kind of companies that basically provide all kinds of leaderboards. They’re kind of like a specialized product, with different leaderboards for coding agents, speech, image, audio, and hardware. 
+
+00:12:45 --> 00:14:00 
+
+So, there are a lot of leaderboards there. Then, they put everything together to make an overall leaderboard. This is the most useful section, and personally, it’s the one I use the most, and others do too. These kinds of leaderboards answer the question: which model offers the best overall mix of capability, cost, and performance? This is the leaderboard you’ll end up using the most. Got it? Alright, there’s a third interesting category called human preference-based. 
+
+00:13:17 --> 00:14:32 
+
+Leaderboards. Here, you don’t create a ranking based on any benchmark. So, what do you do? You compare. Your users come to your website, and you ask them to pose a question. The same question is then asked to two models—A and B. Both give their answers. Now, the user is asked which one they liked better, A or B? Basically, the users themselves score the answers based on helpfulness, clarity, writing quality, creativity, and the way the answer is given. After collecting a lot of votes like this, then… 
+
+00:13:56 --> 00:15:12 
+
+A ranking is created based on this, and that ranking is shown on the leaderboard. It says here that they use human votes to rank the models. They collected responses from two models. Users are asked to pick which one is better, and after getting a lot of votes, this leaderboard shows us which model is on top. A really popular example of this is LM Arena. Check it out—in battle mode, you can ask anything, like "What are LM leaderboards?" So right now, there are two models behind the scenes. 
+
+00:14:30 --> 00:15:40 
+
+I don’t know which models those are, and they’ll answer in their own way. You can see, and once they give their answers, I’ll read both and then I’ll be asked which one I liked better. Look, it’s asking "Is A better," "Both are good," "Both are bad," or "Is B better." Now, I haven’t read them yet. Let’s say I say "B is better." Then it’ll reveal which ones those were. See, this one was Claude OPS 4.8 Search, and this one was Fable. That way, they collect votes all day long from people around the world for this leaderboard. 
+
+00:15:03 --> 00:16:22 
+
+Here you go: So this is the leaderboard. This shows the current ranking. For example, Fable 5 has 5.6, Soul has 4.8, Thinking – and you can see these separately in different categories. You can do this even for general chats. There are separate leaderboards for code, images, and videos. So this is a type of leaderboard that exists now and is pretty popular. The limitation of this method is that just because a user thinks an answer is good, it doesn’t necessarily mean the answer is actually good. A lot of times, we humans make mistakes because the answer is just very nicely presented or... 
+
+00:15:45 --> 00:16:56 
+
+The answers I give are ones I personally prefer. So there’s a bit of human bias in there. But this is happening on a huge scale—people all around the world do this. So you can still trust it. That’s why you’ll see the top models leading these leaderboards too. And the newest leaderboards are application-specific, made for particular tasks. These leaderboards focus on a specific domain or job, like one dedicated just for coding. 
+
+00:16:15 --> 00:17:31 
+
+There can be leaderboards. So, they've combined all the coding benchmarks into one single score, which is shown here. Or you might create a separate leaderboard for agentic tasks. Or you could make a different leaderboard for generating SQL queries, or another one for medical questions. To give you an example, this is the Berkeley Functional Calling leaderboard. It’s a leaderboard that specifically shows how good your model is at tool calling. 
+
+00:16:52 --> 00:18:07 
+
+Alright. So, based on that, it ranks the models. This means it’s working within a single domain. Even though it uses multiple benchmarks, it’s all within one domain. That’s why there are a lot of leaderboards like this. There are also separate benchmarks just for coding. So, there are different types of these benchmarks. You’ll see all four types. The least effective are leaderboards based on a single benchmark. The most effective are those that measure general ability across multiple benchmarks, which gives you a lot more insight. 
+
+00:17:23 --> 00:18:39 
+
+It can show things like cost, latency—everything. Human-based ones are pretty popular too; they’re really useful for marketing to see who’s on top in the LLM space. But yeah, that category exists as well. And lastly, there are specific leaderboard categories based on your application. You’d use those if, say, you’re building an app for a particular domain. You can find these four types of leaderboards online. Got it? Alright, let’s read through the rest once, and then we’ll do a Q&amp;A session together. Sound good? Next up, although... 
+
+00:17:59 --> 00:19:10 
+
+Leaderboards are super useful and give you a quick overview of the entire LLM landscape. But you can't just blindly trust them. This is really important. Because in the future, when you work as AI engineers, most of the time, the first step in building an application is picking a model. And the first step in model selection is checking which model tops the leaderboard. So, we tend to think that just because a model is on top of the leaderboard, it must be the best. But that's not always the case. 
+
+00:18:29 --> 00:19:39 
+
+Nope. You can’t just blindly trust the leaderboard. Let’s talk about why. The biggest reason is that benchmark performance might not actually work well in real applications. This is super important. Just because a model scores 80-90 on the leaderboard doesn’t mean it’ll give you the same good results in real life. There used to be this popular idea that if you can solve problems on Kaggle, you’re automatically a good data scientist in the real world. But that’s not really true. Here’s why. 
+
+00:19:00 --> 00:20:13 
+
+Would you say that? Because the data you get on Kaggle is usually very clean. The problem descriptions are super clear. So, normally, your job becomes easier. In the real world, everything’s messy. The same applies here. The data in benchmarks is generally cleaned up. That’s why models tend to perform well. But in reality, there are lots of things — vague requests, incorrect info, company-specific data, tool failures, weird edge cases. I’m not sure if these models can handle all that properly. So yeah, that’s the first reason. Secondly, 
+
+00:19:33 --> 00:20:49 
+
+Like we discussed, benchmarks can easily get messed up, and when that happens, the leaderboard scores also get skewed and inflated—showing higher scores than they should. So, don’t just blindly trust them. It’s possible the scores on the leaderboard are real, but it could also be that the model has just memorized the answers or had seen similar questions before. That’s why you can’t take those scores at face value. This is actually a pretty serious issue, and over the past year or two, people have started talking more about how models interact with leaderboards. 
+
+00:20:06 --> 00:21:18 
+
+It can be optimized a bit more. Sometimes, a certain leaderboard becomes really popular—like LM Arena. It’s gotten so popular that people keep asking who’s at the top there. Now, companies see that everyone’s talking about who’s number one on LM Arena, so they want to be at the top too. So, who stays at the top on LM Arena? Those who can make people happy. And how do you make people happy? We’ll format things a bit differently. Give softer answers. And throw in a little flattering response. 
+
+00:20:39 --> 00:21:54 
+
+It's more likely that our model will get selected and receive votes. So, what will they do now? During their training or fine-tuning phase, they'll feed this kind of data into their model. This way, instead of genuinely improving its real capabilities, it just performs well in leaderboard-type situations. As a result, your model will start scoring high on the leaderboard, but its actual real-world performance won't get better. There's a well-known rule about this called Goodhart's Law. It says, when a measure becomes a target, then... 
+
+00:21:15 --> 00:22:24 
+
+It stops being effective as a measure. So if you start focusing on one metric—like saying we’re going to improve this specific metric—let’s say a car, and you know that in India people buy cars just based on mileage. Then your whole engineering team will focus only on how to improve mileage. How to improve mileage. So the entire engineering will revolve around mileage. But overall, the car will get worse. Because things like driving dynamics, how fast it can go from 0 to 100, stuff like that won’t get attention. 
+
+00:21:45 --> 00:22:57 
+
+You're not focusing properly. You're only focusing on mileage. That's why it says here that if you make any metric a goal, it stops being a good metric. These days, companies create models just to top the leaderboard, but the actual performance isn't any better. Another important thing, especially for those leaderboards that combine multiple benchmarks to show results, is: which benchmarks are included in that leaderboard? 
+
+00:22:19 --> 00:23:34 
+
+Leaving out the benchmark? That depends on the leaderboard. Then, how were the scores normalized? If we assume we're calculating an overall score from different abilities, we weren’t told how much weight each ability carries. So, these kinds of things are kept hidden and sometimes they can cause you trouble. That’s why the more transparent a leaderboard is, the better. The more you know about that leaderboard, the better. After that, the small differences in the leaderboard... 
+
+00:22:53 --> 00:24:03 
+
+It's not that important. Say there are two models—one scores 84.3, the other 84.1\. This one ranks third, and the other is fifth. But the difference is just 0.2, right? That doesn’t really tell us much. We might think, "Let's go with the third one and skip the fifth for our application." But there's a good chance both are really close. And maybe the fifth one would actually be better for your specific application. So sometimes, we get way too caught up in the rank of the model we're choosing. 
+
+00:23:24 --> 00:24:33 
+
+This model holds this rank on the leaderboard. Because of that, there's a bias in the ranking, which isn't a good thing. If the differences are small, it means the models are basically on the same level. That's the real point. Now, in IIT JEE, there isn't much difference between rank 1 and rank 25\. Anyone can mess up one or two questions, right? So, the same logic applies here too. Sixth, leaderboards based on human preferences have inherent human bias, which we've already discussed. Now, there's the LLM arena. Just because a model is at the top there doesn't mean it's... 
+
+00:23:53 --> 00:25:06 
+
+Objectively, the best model. People tend to prefer longer answers, more confident responses, well-formatted replies, and ones that are more entertaining. But it could be that the model that’s actually better doesn’t know this. So it might fail on human-made leaderboard rankings. That’s a problem too. And finally, leaderboard scores are often old, incomplete, or self-reported. Like take this example. Which one were we talking about just now? I showed you the last Humanities exam. Now here we have Gemini 3 Pro. 
+
+00:24:25 --> 00:25:40 
+
+Sure. It has a score of 38.3\. The newest models haven't been added here yet. Where do you see Fable or 5.6 Soul? You don’t. That’s because they haven’t updated it yet. They just haven’t updated it. So, a lot of times you’ll notice that benchmark leaderboards aren’t kept up to date. You’ll get results from older model versions, or you won’t get the newer ones, or sometimes you’ll see results from discontinued models, which isn’t good at all. Also, sometimes on some leaderboards, companies put up their own model results themselves. So, that’s not really a good thing either. The company themselves... 
+
+00:24:59 --> 00:26:16 
+
+It’s giving results. So why should we trust it? For these six or seven reasons, you can't just blindly trust leaderboards. Instead, you should look at them with a bit of caution. It’s important, but you shouldn’t be blind about it. Got it? Now, the last thing we need to talk about is, if you’re an AI engineer building an LLM-based application, and your first task is to choose a model for it, how do you read LLM leaderboards? Here’s a quick guideline that I’ll explain to you. Any— 
+
+00:25:38 --> 00:26:53 
+
+Before aiming for the leaderboard, first make sure you clearly understand these four things: What kind of application are you building? How much latency does that application need? How much cost can you afford? What are your contextual or situational requirements? Are there any deployment restrictions? Can you use publicly available models, or do you need to use on-premise models? Write all this down clearly. Once you have this sorted, you won’t be biased towards just going after the top-ranked model. 
+
+00:26:11 --> 00:27:24 
+
+You’ll automatically start thinking objectively that if I have to set up an on-premise system, I definitely won’t be able to use a cloud model. So, I’ll have to go with an open-source model. This will broaden your perspective. That’s step one. Step two is, now you won’t blindly follow just any leaderboard. You’ll choose the leaderboard that’s relevant to your work. If you’re building an agent, you’ll look at agent-related leaderboards. If you’re making a chatbot, then maybe you’ll check out leaderboards like the LLM Arena. Because... 
+
+00:26:42 --> 00:28:02 
+
+There, you get a direct, objective measure of chatting. If you’re building a RAG system, you’ll want to head to MTEB. It’s basically the leaderboard for embedding model rankings. For RAG, you need to use an embedding model. If your app has budget limits, you’ll probably go for something like the Artificial Analysis or Vellum leaderboard. That’s because these give you clear info on which models are faster and how much they cost. So, that’s step two: go to the right leaderboard, then read it carefully—like, really understand each part. 
+
+00:27:20 --> 00:28:36 
+
+Understand the topic well. What’s being scored? How is it being scored? Who did the evaluation? What was the inference budget? Is logic being applied or not? How old is the evaluation dataset? How outdated is it? Is it being updated? Is there any private test set being maintained? Have the benchmarks become saturated? We talked about confidence intervals. If the dataset is small, was the confidence interval mentioned? If it wasn’t, then two models performing very close are basically the same. If one... 
+
+00:27:56 --> 00:29:08 
+
+The composite leaderboard gives a score by combining multiple benchmarks, but what weight has been given to each capability? You’ll be analyzing all that. There are just a bunch of pointers here, but you get the main idea. You can’t blindly rely on any single number. You need to check out the star marks below. For example, look at the definitions or key terms here, and read through them. If you go through these frequently asked questions (FAQs), you’ll be in a good position to evaluate the leaderboard. Got it? And then your own... 
+
+00:28:25 --> 00:29:44 
+
+You'll shortlist the top three to five models based on the criteria. Got it? And once you have those five models, your fifth and most important step comes into play, where you evaluate those five models yourself. When you run these models on your own evaluation set and look at the results, you'll find your best candidate. So, here's something you need to keep in mind: the most important takeaway from this session is that the leaderboard is not a selection tool. It's a filtering tool. 
+
+00:29:05 --> 00:30:18 
+
+It’s not a decision tool. In other words, you don’t just go to the leaderboard and decide, “I’m going to use this model for my application.” No, that’s the wrong approach. You use the leaderboard to shortlist the top four or five models, then run your own custom evaluation on them, and choose the best one for your application. I hope you get it, and that’s exactly what we’ll be doing in the next session. Like I mentioned, these classes will be hands-on. So, the next session will be about how you can build your own on top of an LLM (Large Language Model). 
+
+00:29:36 --> 00:30:43 
+
+We'll run the custom evaluation—that's what we'll cover in the next class. So, the whole process I just explained, you'll get to try out hands-on in the next class. Just because we've finished the benchmark doesn't mean everything's done. At least conceptually, we've understood how it works, and we've completed the leaderboards too. Now, we'll move on to custom evaluations. Once we've done those, we'll move forward to application evaluations, where we'll cover both RAG evaluations and agent evaluations.

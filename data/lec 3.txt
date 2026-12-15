@@ -1,0 +1,111 @@
+00:00:00 --> 00:01:14 
+
+Alright then. Let’s quickly recap everything so far. What did we cover in this lecture? First, we talked about why we’re even studying this topic. Then, we discussed what LLM evaluations are and their types. We learned about two types: model evals and application evals. So by now, you should have a clear idea of the why and what. Now, let’s move on to the how—how LLM evaluations are actually done. And just a quick disclaimer here: the way I’m going to teach you is mainly from the application evals perspective. 
+
+00:00:38 --> 00:01:57 
+
+I’m going to teach you. I’m not teaching from the model eval perspective, okay? That makes sense because we’re going to focus more on this. So, let’s move on to a really important topic that’ll give you a lot of perspective—the workflow for evaluating LLM applications. How do you evaluate a typical LLM-based application? That’s what we’re going to cover next. What we’re going to learn is—say you have an LLM-based application, right? And you need to evaluate it. We’ll go step-by-step with the simplest possible example. I’ll... 
+
+00:01:17 --> 00:02:53 
+
+Let me tell you about the app we built. So, VR is working for a company—let's say Zomato—and VR is an engineer there. The problem is, they get tons of emails every day because it’s a big company with lots of customers. What they want is to avoid replying to all those emails manually since it’s pretty tough. So, they want to automate the whole setup. Basically, they want a system that reads these emails and classifies them based on the content, like whether the email is about customer billing-related questions. 
+
+00:02:04 --> 00:03:19 
+
+He's asking if it's about billing or something else. Let me quickly check what kind of combinations there are. Like, is it a billing-related question, a technical problem, or just a general query? I just want to get this classified. Why? The advantage is that if it’s a billing issue, I can directly route it to my billing team. If it’s technical, I’ll send it to the tech team. And if it’s a general question, it goes to customer support. I don’t want anyone here manually reading these emails. 
+
+00:02:42 --> 00:04:01 
+
+Tag my teams after doing it. I want to automate this process. So, what did we do? We built a really simple system. The system is that we set up an LLM. We put an LLM in place and gave it a prompt saying, "Hey, you're this customer agent who reads emails and decides where to route them." So, we get the user's email here, and from here it’s routing it. Got it? It’s a super simple LLM application. Like, you can literally build it in 5-10 minutes. Okay? But now comes the real question: what about... 
+
+00:03:21 --> 00:04:17 
+
+Should we just deploy this directly? No, that’s what we’ve been discussing so far. We don’t want to deploy it yet. So, what do we need to do first? We need to evaluate this system. We have to evaluate this system. Got it? How do we evaluate it? I’ll explain the flow to you. And the flow I’m about to explain, you’ll see it again and again throughout this entire course. This is a pretty simple application. Even for a really complex agent, you’ll use the same workflow. Okay? So, what’s the workflow? Let’s discuss. The very first step in the workflow is... 
+
+00:03:50 --> 00:05:10 
+
+What you need to do is define the task and the target. What exactly do you want to evaluate? First, you have to figure that out. So, in this case, we need to evaluate this system or this workflow, right? And what's the evaluation task? It's a simple classification task. We need to check if the system is able to classify correctly or not. So, that's our step one. In step two, what you do is define a success criteria for your evaluation. Can you tell me... 
+
+00:04:29 --> 00:05:50 
+
+What's the success criteria for this specific use case? How would we know if the system is working properly? DP sir said it perfectly. The answer is accuracy. It’s simple. If the system gets 100 queries, and it routes 90 of them correctly, then we can say this system is 90% accurate. So, for this particular system, your success criteria is classification. And the metric we’ll use to check if the classification is done right is accuracy. Is this discussion clear? Any confusion? 
+
+00:05:09 --> 00:06:41 
+
+It's simple. Now comes the next and most important step. What do you need to do? You have to build a dataset. Okay? So what you do is prepare a dataset like this: on one side, you have your message or email content, and on the other side, you manually label what type it is. For example, if your email says "My card was charged twice," then this is a billing issue. "The app crashes on login," that's a technical issue. "What are your hours?" is a general issue. So here, I’ve just created data for three days. Usually, you’d have between 50 to 500\. 
+
+00:05:55 --> 00:07:20 
+
+You’ll create a daily dataset. How will this dataset be created? The best way is to take your actual data. So if this is Zomato, just pull up your past chats and create a dataset from that, and manually label it. Get someone to sit down and label it for you. That’s how you create a dataset. By the way, in LLM terms, this is called a golden dataset. So what we’re doing in this third step is building a dataset that will help us evaluate. Okay? After that, you move on to defining an evaluation. 
+
+00:06:38 --> 00:08:08 
+
+Method. Basically, you decide who’s going to do the evaluation. You’ve got a couple of options. Either it’s done automatically, or a human does it, or you can use another LLM to perform the evaluation. Hope you’re getting this. So, what’s the simple meaning of performing an evaluation? It means you’ve got this system you built. What you do is you feed this dataset into that system, right? Now, for every message, your system will give an answer. Like, for the first one, it said... 
+
+00:07:22 --> 00:08:46 
+
+Billing. For the second one, he said "General," and for the third one, he also said "General." So, what are you going to do now? You're going to compare the two and calculate how accurate this system is. But who's actually calculating that accuracy for you? It's simple. In this case, why would you put a human to do it? You’d just end up paying unnecessary salary. No need to bring in an LLM either. Just write a simple Python code that checks the accuracy score. So, what’s your evaluation method in this case? It’s automated. Because this is simple. 
+
+00:08:05 --> 00:09:15 
+
+LLM application. Now imagine if this was a chatbot, there would be a long textual answer in the "expected" section and here there would be another long textual answer from the LLM. So, how would you compare these two texts? Think about it. Can you automatically compare two paragraphs to see if one is right or wrong? Is that even possible? Comparing two paragraphs—can you do it just through code? No, it’s not possible, right? One’s correct, the other’s wrong. It’s really hard to figure that out just by code because you can’t tell if the semantic meaning is the same or not. 
+
+00:08:40 --> 00:09:52 
+
+We’ll have to do it. You can put a human on it, but humans would be costly, right? If I have to do a lot of testing, I’ll need to pay the human’s salary. The third option is something in between – an LLM. You can do the testing through an LLM. So, do you get my point? At this stage, you should have an evaluation method. It can be automated, it can be a human, or it can be an LLM. Clear so far? Let’s go back from the top. First, we defined the task and the target. What was the target? Our entire system, the whole workflow, and the task itself. 
+
+00:09:16 --> 00:10:32 
+
+We need to evaluate whether this system is working properly or not. What was the success criteria? What were the classification and metrics? Accuracy score. We’ve built the dataset—50 to 100 days’ worth of data. Now, we’ve also defined who’s going to calculate the accuracy once the system gives its answers. It’ll be done automatically, okay? Now comes the next step where you basically run the model. Running the model simply means you feed your dataset into the system you built, and the system generates answers. 
+
+00:09:53 --> 00:11:10 
+
+You do this. This is the step. Then, what do you do next? You evaluate the results. Basically, you have a Python code that gives you an accuracy score in this step. Suppose your accuracy is 80%. Let's say you sent 100 rows. Out of those 100, 80 were classified correctly, and 20 were wrong. So now, the next step is where you analyze the results. This basically means you try to figure out where the mistakes are happening. Think about it. If you’re building a system whose job is... 
+
+00:10:32 --> 00:11:44 
+
+Reading the email content and classifying whether it’s billing, technical, or general. If there are mistakes, where’s the room for improvement? What can we fix? Where could the errors be happening? Do you get my question? What I’m asking is, if you’re building a system whose simple job is to read text and classify it, but it’s only right 80% of the time and wrong 20% of the time, then what’s the one thing I would change? What can I improve? There are multiple things you could fix. I... 
+
+00:11:08 --> 00:12:10 
+
+Let me tell you. First, you can fix your system prep. Maybe your system prep is defined in a way that's confusing billing and technical aspects. That could be one possible reason. The second possible reason is that the model or LLM you’re using can’t handle it. You might have picked a low-parameter or open-source model that just can’t manage. So, these kinds of reasons could be at play. There isn’t much room for improvement here, but let’s at least fix the system prep and the model. 
+
+00:11:38 --> 00:12:36 
+
+Changing something is one more thing. So, what will you do? You’ll analyze your system. You’ve got the evaluation results. Your manager says, “80% accuracy? Improve it, man! What are you even doing?” So, now you go and tweak the part or change the model. And what do you do? Basically, you improve your system. It’s not about just the model here, it’s about the whole system. You try to improve the system. And right after improving the system, what’s the next step? You trigger the evaluation again. 
+
+00:12:08 --> 00:13:00 
+
+Got it. So, here’s what you’re doing. You have a golden dataset, right? And you keep making changes to your system again and again. Like, you made one tweak, ran it on the dataset, and found the accuracy went up to 90%. Then your manager says, “Make it even better.” So this time, you think, “Let’s just skip the overthinking and change the LLM instead.” You put in a more powerful LLM. The heavy-duty one. 
+
+00:12:34 --> 00:13:39 
+
+Got it. I ran the evaluation again on the same dataset and got 95%. Now your manager is happy. So, you wrap things up. Basically, you keep iterating in this step. You create the dataset, take the model, run it on the dataset, check the results, evaluate, analyze, make improvements, and keep doing this in a loop. Eventually, you reach a point where you feel like your system is ready to be deployed. Then what you do is you actually go ahead and deploy your system. 
+
+00:13:06 --> 00:14:07 
+
+Online. But even after deployment, your job isn't done. What do you do then? You start monitoring. Without monitoring, the system can fail even if it's online. So, you keep a constant eye on it. While monitoring, you need to check if there are any failures happening in production or not. Your system was 95% accurate on your test data set, but when it received new data from a customer, it started making mistakes. So, what do you do now? The next step here is to look at the failures happening in your production, a particular... 
+
+00:13:37 --> 00:14:49 
+
+He got an email and should have called it billing, but he called it technical—“my email, my model.” So what am I supposed to do? I’ll take that specific instance, the content of that email, and add it to my dataset, my golden dataset. Then I’ll restart the whole process. What happens is, the mistakes or failures in production—you put those back into your dataset. This way, your golden dataset keeps getting richer, and you can keep improving on it. 
+
+00:14:13 --> 00:15:21 
+
+You keep building your model and keep deploying it. So basically, this is a big loop where the entire evaluation happens consistently. I gave a really simple example, but you'll see the same flow applies to RL algorithms too. The exact same flow applies to agents as well. Is that clear? The whole flow is: define the task and target, define success criteria, build a dataset, define an evaluation method, run the model, evaluate the results, analyze the results, improve the model, and then iterate. 
+
+00:14:46 --> 00:15:58 
+
+The R satisfied deploy monitor is causing an error. Whatever the error is happening with, make that part of the dataset and re-evaluate it. And you keep doing this forever as long as your system is in deployment. You just keep at it, and that’s how you build reliable bubble LLM-based applications. Who decides whether the output is wrong during the monitoring phase? That’s a good question. Actually, this will keep raising issues. Imagine I’m a customer. I sent an email, and basically, it was a billing issue, but I got redirected. 
+
+00:15:22 --> 00:16:28 
+
+The technical team has it. They followed up. So I told the technical team, I don’t have anything to do with you guys. I care about billing. So, there’s gonna be a process set up where the technical team flags the case if wrong information was sent. That data will keep getting added to the dataset. There’s a monitoring system in place for that. Oh, and I forgot to mention something important. Read this line, guys. This is a variant line. One LLM-based application may have several LLM levels. 
+
+00:15:55 --> 00:17:17 
+
+So, it’s possible that you’ve built a single RAG application, but you’re running multiple evaluations on that one RAG app. Like, maybe you’re running just one evaluation, but it could be that you run several evaluations on a single LLM application. For example, in RAG, you might run one evaluation to test the performance of retriever A, another evaluation to check how well the embedding model works, a different one to test the entire RAG workflow, and yet another evaluation for something else. 
+
+00:16:36 --> 00:17:24 
+
+To check the system's latency. So basically, in an LLM-based application, there are usually multiple evaluations running. In the example I gave you, I only talked about one evaluation. But generally, you'll see multiple evaluations running on a single application. This is a really important point. Make sure you remember this. You'll see more as you go along.

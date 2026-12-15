@@ -1,0 +1,307 @@
+00:00:01 --> 00:01:15 
+
+Before I tell you what we’re going to do in this session, I want to give a quick recap of the whole playlist. We’ve already covered two big milestones in this playlist, so it’s important to know where we stand in the overall curriculum. In this LLM Eval playlist, we spent the first three or four lectures on introductions and fundamentals, where we understood why LLM evaluation is necessary. We covered what LLM Eval actually is. We also talked about reference-based evaluation and reference-free evaluation. 
+
+00:00:43 --> 00:02:01 
+
+We've covered that. We talked about online evals and offline evals, and the most important point was that LLM evals come in two types: model evals and application evals. We said we'd focus more on application evals. But first, we went over model evals in the last two or three sessions. While studying model evals, we also discussed that model evals themselves are of two kinds: standardized evals, which we call benchmarks, and... 
+
+00:01:23 --> 00:02:46 
+
+The topic we studied earlier, where we discussed various benchmarks, falls under this subject. We also talked about how, when choosing a model for your own application, you can run a custom model evaluation by creating and using your own dataset. We covered this in the last lecture. So, in short, we’ve covered a lot in this playlist so far. And now, the most important part of this playlist is about to begin, which is application evaluation. And we’ll start that today. From today, we’ll learn how to if... 
+
+00:02:03 --> 00:03:25 
+
+You have an LLM-based application, but based on what you’ve learned so far, how would you evaluate it? Got it? Also, you need to understand that there are different types of LLM-based applications. Right? You could have a simple chatbot, or a RAG-based chatbot, or even an agent. All of these are examples of LLM-based applications. To give more examples, there could be multimodal apps — basically, applications that handle not just text but other stuff too. 
+
+00:02:43 --> 00:04:02 
+
+In some mode, you're either talking or doing something. For example, an image generator. That’s also an LLM-based app, but there you're generating images, right? Then there could be another type of app that gives output in a fixed schema. In this case, your app uses an LLM to produce specific, structured output. A good example is Zomato’s case study we talked about a couple of lectures ago, where you read emails and their content, and then classify whether it's a support email, a refund email, or something else. 
+
+00:03:23 --> 00:04:39 
+
+This is a technical email, so the output will follow a specific format. This is also a type of LLM-based application. To be honest, it's not possible for me to teach all kinds of applications and how to evaluate them. I can't, for example, teach you how to run application evaluation on chatbots, or on RAG (Retrieval-Augmented Generation), or on agents. So I had to make a decision, and I chose to teach you two topics. That's why I selected these two subjects. 
+
+00:03:58 --> 00:05:16 
+
+Here’s what we’re going to cover next. First up is RAG, because it’s really important. Most of the chatbots you’ll create in your professional journey will have RAG functionality, so it’s a big deal. Second, I’ll teach you how to evaluate agent applications, since agents are also super important, right? As for other topics, like how to evaluate a simple chatbot without any RAG or agent functionality, I won’t be covering that. I hope you understand. 
+
+00:04:34 --> 00:05:49 
+
+If you can handle the tough stuff, the easy stuff will be a piece of cake for you. Got it? This is kind of easy too. This topic here is also pretty straightforward. The multimodal app is a bit different. I wouldn’t say it’s hard, just somewhat different from the others. But again, you can definitely do it. The thing is, in production setups, these kinds of apps are a bit rare. In other words, there aren’t many companies or projects that deal with multimodal stuff. Most of the time, you'll see patterns like RAG and agent design. 
+
+00:05:08 --> 00:06:24 
+
+So, we're going to cover RAG and agent application evaluation next. Today's session and the next two or three will focus on evaluating RAG. Basically, we'll build a RAG chatbot and then properly evaluate it. After going through these three or four sessions, you'll be able to easily answer a key interview question: "How do you evaluate your RAG chatbot?" This is a really popular question for GenAI interviews. 
+
+00:05:46 --> 00:06:56 
+
+Question: In almost 8 out of 10 interviews, this question gets asked. Most of the time, students can't give a satisfactory answer. Many don't even know about it because they've never studied evaluation. Even those who have studied it can't give a clear and proper answer. I guarantee that if you pay close attention to today's session and the next three or four sessions, you'll be able to answer this question really well and impress the interviewer. That's my promise. So, I hope you do. 
+
+00:06:15 --> 00:07:32 
+
+In this playlist, I've explained where we currently stand and what our next steps are. Got it? Our next move is to learn how to do a RAG evaluation using a case study based on what we've learned so far. So, let's get started with our RAG evaluation. Of course, first we need a RAG project to evaluate. Let me tell you what this project is. I purposely didn’t pick a super complicated problem statement. I have some pretty good ideas in mind. 
+
+00:06:50 --> 00:08:05 
+
+We're working on a problem statement where you can do all kinds of tasks in the app development process. But I feel our focus shouldn't be on building a super complex RAG app; instead, it should be on how to effectively evaluate even a simple RAG app. That's why I've chosen a very basic problem statement. It’s a RAG chatbot—simple, but you'll really enjoy evaluating it. Sound good? What we're building is the Campus X doubt solver. Got it? Basic problem. 
+
+00:07:28 --> 00:08:41 
+
+Here's the deal: You’re taking this LLM course where we have about two lectures every week. After each lecture, we give you the recording along with the transcript. Sounds right? So, we have a transcript for every single lecture. Now, what do we do with these transcripts? We use them as documents and feed them into the LLM. Then, you can ask the LLM any questions or clear any doubts about the whole playlist. Basically, that’s the plan. 
+
+00:08:04 --> 00:09:12 
+
+I'm building a RAG chatbot for a specific course, alright? Using all the transcripts we have. I’m not going to explain again how RAG works—I’m pretty sure you’ve read about it enough times to know the basics. There’s a retriever, a generator, a vector database, and an embedding model. You get all that. So, I’m not going to dive deep into how it works. Just giving you a rough idea of the problem statement. We’re doing this for that specific course. 
+
+00:08:31 --> 00:09:48 
+
+I'm going to create a simple Campus X doubt solver. I'm not talking about other courses, just the LLM course because we have the transcript for every lecture in that course. Got it? So, what we'll do is first build this chatbot or RAG project and then evaluate it. Actually, we'll be evaluating it throughout the building process. Okay? I hope you understand the problem statement. There's nothing special to explain here. So, let's move on to the most important part. 
+
+00:09:07 --> 00:10:25 
+
+Let’s talk about how we’ll evaluate this chatbot once it’s built. Sound good? We’re going to set up a proper evaluation suite. I might have mentioned this in one of my lectures—I’m not sure if you remember—but whenever you create an LLM-based app, it doesn’t just have one evaluation. It goes through multiple assessments. So that’s exactly what we’ll do: we’ll evaluate our RAG chatbot from every angle and at various levels, and only after it passes all those evaluations will we... 
+
+00:09:45 --> 00:11:03 
+
+We'll deploy this, and even after deployment, we'll evaluate it using online evals. I want to share with you the whole process framework for evaluating this RAG chatbot. Sounds good? The first and most important thing is that we'll assess our RAG chatbot on three levels. The first level is the component level. The second is the pipeline level, and the third is the application or system level. I've told you before that any LLM-based application can be evaluated on these three levels. 
+
+00:10:25 --> 00:11:45 
+
+You can evaluate it. There are three levels. Got it? So, first, let's talk about the component level. At the component level, what you do is, while you're building the RAG chatbot, you keep evaluating the components as you go. So, here we need to discuss the architecture of RAG a bit. You probably know this already. You have a retriever and a generator, and you have a vector database where all your documents are stored in vector form. As soon as a query comes in, you... 
+
+00:11:03 --> 00:12:18 
+
+Send the query to the vector database. What the vector database does is it sends back the four most relevant documents closest to your query. Basically, this whole process is handled by the retriever. So, the retriever gives you the question along with the relevant context. You then send this question and context to the generator, and the generator uses both to come up with an answer. This is basically how a simple RAG (Retrieval-Augmented Generation) chatbot works. Got it? Now, if you were to build this step by step, what would you do first? You’d start with the retriever. 
+
+00:11:38 --> 00:12:52 
+
+You'll start by building the retriever. Once that's done, you'll create the generator and then connect the two. This whole setup is what you call a RAG pipeline. So, our plan is to first build the retriever in step one. Basically, you'll be writing the retriever’s code. Got it? Here, you’ll do all that work—loading the documents, chunking them, feeding those chunks into an embedding model to convert them into vectors, and then using a retriever to fetch relevant documents based on a new query. This entire process... 
+
+00:12:12 --> 00:13:25 
+
+We call this part the retriever, right? So, as soon as we build this retriever, what do we do next in step 2? We start evaluating or assessing this retriever—on its own. We're not focusing on the entire application right now. Our full attention is on whether the retriever we created is working properly. And what does that mean? It means that when a question is asked, can our retriever fetch the correct documents from the vector database? So here, we... 
+
+00:12:47 --> 00:14:03 
+
+We’ll use two metrics for evaluation. One is recall, which tells us how many of the total correct documents we managed to retrieve, and the other is precision, which means how many of the documents we brought back were actually relevant. So, we’ll evaluate our retriever based on these two. Once that’s done and we’re confident that our retriever is working properly, we’ll move on to step 3, where we’ll start building our generator. Sound good? Now, let’s write the code for the generator. The generator basically... 
+
+00:13:27 --> 00:14:42 
+
+An LLM is where you provide a question along with some relevant context, and in return, the generator gives you an answer. So, we'll build it in isolation. After building it, in the fourth step, we'll also evaluate it. During the evaluation, you'll learn about two or three metrics. One is faithfulness, which basically checks whether the generated answer actually comes from the provided context or if the model made up some incorrect information (hallucination). We'll test for that. Secondly, we'll... 
+
+00:14:02 --> 00:15:15 
+
+I'll check if the answer you generated is relevant to the question. And thirdly, we'll also verify the accuracy of the citation. You've probably noticed that ChatGPT sometimes refers to a specific line or link from a document when answering. That's what we call a citation. So, what does our doubt solver do? It solves a specific question and also tells us in which session Nitesh Sir discussed that question. So, we... 
+
+00:14:37 --> 00:15:58 
+
+I’ll share the transcript link, so we can check how accurate the generator’s citation is. Got it? Now, here’s an important point: we’re going to evaluate the generator in isolation. That means, at this stage, your generator isn’t connected to the retriever. In other words, we’ll manually give the generator some questions and context ourselves—kind of like a gold standard dataset. We’re providing this independently, so it’s not pulling any info from the retriever. We haven’t set up that pipeline yet. We’re working at the component level. 
+
+00:15:18 --> 00:16:36 
+
+We’re evaluating. Once we finish evaluating the generator in isolation and we’re confident it’s working well on its own, we’ll have reached the milestone of completing work at the component level. Our retriever is working well in isolation. Our generator is working well in isolation. That’s the end of our first phase. Next comes phase five. So what do we do now? We’ll build our RAG pipeline. Simply put, building the RAG pipeline means combining our retriever and... 
+
+00:15:55 --> 00:17:14 
+
+We'll connect the generator. It's a really simple code. Connected now. Next up is step six, where we check if, after linking these two together to create a pipeline, the whole pipeline is actually working properly. Here, evaluation is a pretty popular term. We call it the RAG Triad. So, what do you actually do here? Right after you build the RAG pipeline, you check three metrics. These three metrics are what we call the RAG Triad. Why do we call it that? Let me explain. There are three things involved. First of all... 
+
+00:16:36 --> 00:18:04 
+
+The user’s question, the context we got from the vector database that the retriever brought, and the answer generated by the generator—these three things are there, right? So, combining these three, we have three metrics. For example, there’s a metric for the question and context called context relevance. This tells us how relevant the context retrieved for a particular question is. Got it? The second one is between the answer and the context, which we call faithfulness. This basically tells us whether the generated... 
+
+00:17:26 --> 00:18:43 
+
+First, check if the answer actually comes from the context or if the model made up some wrong info or hallucinated. Second, make sure there's a connection between your question and the answer. This is what we call answer relevance—it basically tells you if the answer fits the question. So, we test these three metrics separately for our RAG pipeline. If all three work properly, that means your RAG pipeline is working fine. If not... 
+
+00:18:06 --> 00:19:18 
+
+Three metrics get completed, and this specific level of ours will also be finished. So far, I hope you’re following the flow. What are we doing? We’re not building the entire RAG chatbot first and then evaluating it. No, it doesn’t work like that. Building your chatbot and evaluating it happen together. It’s just like software. When you develop software, you don’t build the whole application first and then test it. No, you test at the feature level. You test at the function level as well. It’s exactly the same here. 
+
+00:18:37 --> 00:19:47 
+
+Here's the thing: you've tested your components. Once those components are connected, you've also tested the pipeline. The pipeline is ready now. Your application is up and running, so now it's time to test at the application level. I really hope you're following the flow so far. Alright? Since we've tested the pipeline, the next step is to perform application-level testing in step seven. Here, you're basically checking if your application—the doubt solver—is working properly. So... 
+
+00:19:08 --> 00:20:23 
+
+There are lots of other types of metrics as well. For example, a really important one is correctness—basically, whether the answer you got is actually right or not. You need to figure that out. Then there’s another metric called completeness. Completeness tells you if the answer fully addresses the question. Imagine your question has two parts, but your answer only addresses one part and ignores the other. In that case, it’s not complete. Even if one part of the answer is correct, it still lacks completeness. 
+
+00:19:45 --> 00:21:01 
+
+Nope. So we test that too. Third, we’ll check the style as well. We’ll try to make sure our CampusX Doubt Solver’s explanations sound like the teachers from CampusX. We’ll evaluate this too, and you can do it as well. So this also falls under application-level evaluation. These are some quality-related metrics. Besides that, if you talk about the application level, you’ll test safety here as well. You’ll check whether your response is toxic or not. Or you’ll check if your response in any way... 
+
+00:20:22 --> 00:21:43 
+
+Whether it’s providing any personally identifiable information. You’ll check if your campus X doubt solver can be jailbroken or not. So, we’ll do these safety assessments in step eight. In step eight, we’ll run safety evaluations on this application. And finally, there’s the operations evaluation, where you mainly check three things: your latency, the cost per query for the application, and how many tokens you’re using. So, this comes in step nine, which we call the ops evaluation, and that’s what we’ll test. 
+
+00:21:04 --> 00:22:22 
+
+Got it. So basically, the whole thing I've been explaining to you — the component, pipeline, and application — we evaluate our entire app on these three levels. We call this the evaluation suite. It's like our complete testing suite. Whenever we need to test the app, instead of running just one test, we run all these tests together. That way, we can check if every part of the app is working properly. So, we're going to do all these kinds of tests, all these types of evaluations. 
+
+00:21:44 --> 00:22:59 
+
+We're going to do this. This will be our evaluation strategy. Are we going to generate a golden dataset? Yes, Sameer, there are several evaluations where you'll need to create a golden dataset. But some evaluations don’t require a golden dataset at all. So far, in the classes we've had, we’ve been writing code ourselves to create evaluations. Especially if you watched the last lecture where we ran a custom model evaluation, you saw that I wrote the code myself. 
+
+00:22:17 --> 00:23:29 
+
+But we're not going to do that here. If we were to write all this code ourselves, it would turn into a huge project. Instead, what we'll do is use a library called DeepEval. If you check out DeepEval, you'll see that many of the metrics we've talked about are already available there. For example, if you go to RAG, you'll find things like answer relevance, faithfulness, contextual precision and recall, contextual relevance—all of that is already built in. 
+
+00:22:52 --> 00:24:06 
+
+Also, if you look at safety, issues like toxicity and PII (Personally Identifiable Information) leakage are already covered there. So instead of writing custom code to evaluate our RAG application, we'll use this amazing library, which is the current state-of-the-art. Most big companies use this library for LLM-based evaluations. The best part about this library is that its entire syntax is built on Pytest, which is the main testing library for Python software. So if you... 
+
+00:23:26 --> 00:24:33 
+
+If you've ever used PyTest for software testing, this library will feel pretty familiar to you. So, we're going to use this library. We're not using Ragas because you can actually use either one. You can do all these tasks with Ragas, or you can do them with Deep Eval as well. I'm specifically choosing Deep Eval for two reasons. First, we've already covered Ragas in our advanced RAG course. Second, Deep Eval is a much more extensive library. Its scope goes way beyond that. 
+
+00:23:56 --> 00:25:09 
+
+Sure thing. Like with agents, for example. You can see here that you can use DeepEval for everything—agents, multi-turn chatbots, non-LLM applications, image-based apps, you name it. That’s why it’s so widely accepted. And there’s a really good chance that within a year or two, it’ll become the go-to benchmark library for LLM evaluation. In other words, it’ll become the standard. So, it’s a smart move to focus more on DeepEval. I really hope that’s cool with you. Yeah. 
+
+00:24:28 --> 00:25:42 
+
+Ragas is good. Of course, there’s no problem with that. Like I just mentioned, there are two reasons. We’ve already covered those. And secondly, compared to Ragas, DeepEval is a more advanced library. Now, here’s a really important discussion: once you’ve set up your eval suite—which we just did—the next crucial step is something called regression testing. After that, we perform regression testing. So, what is regression testing? It’s basically the process of running your eval suite on your application. 
+
+00:25:09 --> 00:26:24 
+
+What have we been doing all this time? We were creating our eval suite. We wrote separate evaluation codes for different components, pipelines, and applications. Once everything is ready, when you run it all together over the entire application, that's what we call regression testing. The basic idea of regression testing is, if your software version one is already running, and now you’ve developed version two, how do you objectively know if version two is worse than version one? 
+
+00:25:44 --> 00:27:00 
+
+Right? My application hasn’t gotten any worse, has it? How do I test that? You get the answer from regression testing. There’s nothing complicated about regression testing. Basically, you run the entire test suite you created all at once, and by running it, you get the results. You receive a detailed report showing which metrics have dropped and which have improved. Running the full regression test gives us a clear picture of whether the new software version we built is better or worse than the previous one. 
+
+00:26:19 --> 00:27:34 
+
+Let's objectively see if it's better or not. Based on that, we'll decide whether to deploy the new version or not. Got it? Now, let me explain it to you in really simple terms. So, what we'll do is create a project folder step by step. Inside that project folder, there will be a folder called 'src' where we'll write the source code for our RAG chatbot. It'll have the retriever file, the generator file, and the RAG pipeline file. We might use FastAPI to build the API. We might also work on the UI... 
+
+00:26:54 --> 00:28:07 
+
+We'll use Streamlit to build it. So, all the code will be inside the src folder. Also, in our project folder, there will be another folder called evals where all our evaluation files will be kept. Here, you'll have a retriever.py or eval\_retriever.py file that handles this part. Similarly, there will be another file named eval\_generator.py where we'll write the code for the evaluation. As you can see, there will also be a separate file for the RAG pipeline. Application... 
+
+00:27:35 --> 00:28:59 
+
+There will be a separate file for testing. Another separate file for security. And another one for operations. Basically, all these files inside the eval folder, where we write all our tests, together make up what we call the "eval suite." Then, outside all these folders, we'll have a file called run\_evals.py. Inside it, there will be code so that when we run this file, it will sequentially run all these tests on our application and generate a report for us. 
+
+00:28:18 --> 00:29:46 
+
+It’ll do the job. And when you analyze that report, you’ll be able to tell whether the new version of your software is actually better than the old one. Right? Your retriever file tells you if the new retriever is better than the previous one. The new generator file shows whether the new generator is better than the old one. And it goes on like that. I hope you get it now. This is how you do regression testing. Clear on the concept of regression testing? What did we do? We built the application step by step. 
+
+00:29:03 --> 00:30:16 
+
+During the app development process, we created our evaluation suite, where we made several evaluation files. Then, we have a single script called run\_evals.py to run all these files. So, whenever our app is complete or we make any changes, we run this run\_evals.py file, and it generates a full report showing how the new version stacks up against the previous one. From this, we can decide whether the new version should be deployed or not. Now, there’s one more thing I want to mention. 
+
+00:29:38 --> 00:30:53 
+
+Let me explain. Although what we’re about to discuss falls a bit into the LLM Ops domain, it leans more towards engineering than just evaluation. I want you to know this because it’s related. Regression testing is done in a very advanced way. What I just told you is a basic approach—you simply run this file, and it checks what the file did. It compares all your metrics with the previous version and tells you if the new version is better or not. But there’s more to it. 
+
+00:30:13 --> 00:31:27 
+
+You can do a lot of different things. Got it? Let me tell you what exactly. The very first thing is that you can track experiments with this. If you’ve studied MLOps, you might’ve heard of MLflow, which we use in our apps to run multiple experiments. You can do the exact same thing here. Basically, what you’ll do is create your application for the first time. Now, you’ll have some settings, right? Like, how many characters you’re using for chunking? Overlap... 
+
+00:30:53 --> 00:32:10 
+
+How much? What temperature are you using? There will be some settings related to your embedding model. So, you gather all these settings in one place and run your eval suite for the first time. Now, what will this eval suite do? It’ll give you some numbers for all the metrics. For example, say your retriever’s recall came out to 82, and the precision came out to 68\. In this way, each metric will have some number. So, what will you do next? You just ran your software and... 
+
+00:31:36 --> 00:32:53 
+
+You got all these configuration numbers and metric numbers—where will you log them? In software like MLflow. So, for example, Experiment 1 had these configuration values, and we got these metric values in return. What would you call this? You’d call it your baseline, meaning the first time we ran the software, these were the readings. Then you thought about making some improvements. So, to improve, you went ahead and increased the chunk size, decreased the overlap size, and then... 
+
+00:32:10 --> 00:33:30 
+
+You ran your application using this file. Now, new readings have come in for the new settings, and they’ve been logged too. So, you can easily compare these with the previous ones. Basically, you’ll get a dashboard right here where you can compare each metric and see how these metrics have changed over the last 10 runs. So, your experiment tracking becomes part of regression testing, and dashboarding is part of that too. Got it? So, this is just the initial stage of regression. 
+
+00:32:51 --> 00:34:12 
+
+Testing can be done, and if you want to make it better, adding an experiment tracker and a dashboard tool helps a lot. Actually, you can improve it even more by integrating it with CI, which stands for Continuous Integration. So what you’ll do is pick a CI tool. For example, if you take GitHub Actions, you can set up some conditions so that whenever you push changes to your code, like say you adjust the chunking size, it... 
+
+00:33:34 --> 00:34:51 
+
+If you make a change and push it, you’ve set up your CI to automatically run this code the moment any change happens. It runs the whole eval suite again. And as soon as it runs, a new set of readings basically comes in. You quickly compare these new readings with your current baseline. If the new readings are lower than the baseline, you set a threshold saying it shouldn’t drop by more than 3 compared to before. Now, imagine it does drop more than that. What do you do immediately? You... 
+
+00:34:14 --> 00:35:34 
+
+You’ll stop the new deployment. You’ll say, “I can’t deploy this new change because it’s actually worse than my current baseline.” So the software has regressed—it’s gotten worse. On the other hand, if you make a good change and it’s better than your baseline, you’ll give the go-ahead to deploy it. Basically, with CI, you can set up a gating mechanism that lets you change your software easily and worry-free. 
+
+00:34:53 --> 00:36:11 
+
+You’ll be able to improve, push, and deploy; and it will only get deployed if your changes have a positive impact on the current baseline, otherwise, it’ll be rejected. So, I really hope you understand how an engineering team handles the whole process. You guys have created an evaluation suite. We’re using that evaluation suite as a gating mechanism in regression testing. I really hope you get it. I’ll show you how to do all this anyway. So, yeah. 
+
+00:35:30 --> 00:36:38 
+
+I'm not sure if I’ll be able to show you Continuous Integration (CI) properly. But most likely, Himanshu will cover it since you'll learn about it in the LLM Ops class. I could have skipped this topic, but since it's related, I thought I’d give you a quick rundown. So far, based on our discussion, our entire evaluation strategy is to build an evaluation suite at three levels, and then use that suite to run regression testing. Now, about regression... 
+
+00:35:58 --> 00:37:07 
+
+When it comes to testing, we’ve talked about three levels. The first level is simple regression testing, where we run the software once to get baseline numbers. Then, every time we run it again, we manually compare the new results with the old ones. This way, we can tell if our software is improving or not. Level two is when you add an experiment tracking tool like MLflow to automate this process a bit more. So now, what are you doing? Every time you trigger your evaluation pipeline, 
+
+00:36:26 --> 00:37:39 
+
+Every time, the metric values are logged according to your configuration settings, and you can visually see them on a dashboard. So, this is a bit better. But an even better approach is to use this whole setup for automation. Bring your CI tool into this process and tell it that whenever I run my evaluation pipeline, it should automatically check if the metrics of my software’s new version are better than the baseline. If they are better than the baseline, then we... 
+
+00:36:56 --> 00:38:03 
+
+We'll do the deployment and change our baseline to the new metrics. And you keep doing this continuously. That's basically how the whole process gets completed. Anyway, MLflow isn't the only option. There are plenty of other software tools you can use for experiment tracking. You can even do this with DeepEval's other software, Confident AI. There's also a tool called Weights &amp; Biases that does the same thing. So, there are many companies and players in this space. 
+
+00:37:24 --> 00:38:34 
+
+Let me say it again—the main point is, don’t get stuck on the tool itself. Understand the concept or the idea, because once you get the concept, you can learn any tool within a week if you give it time. The thing is, we don’t need to focus on teaching you a specific ML flow here. The company you work for will have its own ML flow, and there’s no strict rule that it has to be the one you learned. Even now, there’s no standard tool for LLMs. For machine learning, yes, ML flow has become the de facto standard. But for LLMs, no such standard exists yet. So... 
+
+00:37:53 --> 00:39:14 
+
+Focus on the concept. Now, let's talk about the final step. Once you’ve done your regression testing and realized that the new version’s readings or metrics are better than the baseline, what do you do next? You deploy the software, right? Deployment happens. But evaluation doesn’t stop after deployment. I’ve taught you that before. And that’s exactly what we’re going to do here. Even after the software is deployed, we keep evaluating it. This evaluation is called online evaluation. 
+
+00:38:35 --> 00:39:52 
+
+Let me quickly tell you what needs to be done here. You’ll be measuring three or four things. Once the software is running online, you measure these three or four things. First, you capture some data. For example, every time a student comes to our chatbot and asks a question, you check how long it takes to respond, what the costs are, and whether they gave a thumbs up or thumbs down. You capture all these signals. Quickly write to me in the chat which software we should use to do this whole job. 
+
+00:39:11 --> 00:40:23 
+
+Sure? Name a software we can use. I’ve shown you guys before. LangSmith is one option. We also have LangFuse. Actually, Confident AI does this too. In the LLM world, we call this tracing or observability. So, what will we basically do? We’ll add some tracing code into our code. By adding that tracing code, we can capture all the interaction data happening while the software is live. 
+
+00:39:44 --> 00:40:59 
+
+Got it. We’ll track everything like latency, cost, tokens, thumbs up, thumbs down — all that stuff. We’ll see it all laid out on a dashboard, which is the Langsmith dashboard. Plus, we’ll calculate some other values too. These are the captured values. Whatever comes in, however it comes, we’ll store it just like that. But we’ll also capture a few extra things. For example, once our software is deployed, we’ll monitor its faithfulness, relevance, and accuracy online — basically the same things we tested offline. 
+
+00:40:19 --> 00:41:32 
+
+We test the same things online too, so that's one of our tasks. After that, we also check for drift. Drift basically means whether the performance of our software is getting worse over time. I mentioned in a lecture that we have a graph showing the last 24 hours. There, we track a specific metric—like reliability or faithfulness. If suddenly, in the past 8 hours, the faithfulness graph drops, that's a kind of drift we're spotting, and then we send out an alert and work on fixing it. 
+
+00:40:54 --> 00:42:08 
+
+We'll make arrangements to do that. So, you guys will need to handle this whole thing too. Once the software is deployed, we'll take care of this task as well. And finally, there will be a self-improving or automated improvement loop. That means sometimes the software might mess up during a chat with a student. If our application messes up, we'll collect those specific cases and include them in our offline evaluation. We'll add them to our offline dataset or golden dataset. 
+
+00:41:30 --> 00:42:52 
+
+The datasets keep getting richer so that in the future, when we create new versions and evaluate them offline, the evaluation will be way better. That's why a loop has been added here too. Got it? So, this is how the whole evaluation strategy will work. I was thinking we could build a RAG (Retrieval-Augmented Generation) application for you all and test it based on the full page you see on the screen. The plan is that in the next class, I’ll teach you how to do component-level evaluation. 
+
+00:42:13 --> 00:43:29 
+
+So, in the next class, I’ll show you how to create a retriever. Then, I’ll teach you how to test that retriever. After that, I’ll demonstrate how to make a generator and show you how to test it as well. Following the same process, you’ll use DeepEval for the first time. In the next session, we’ll build a RAG pipeline and run the RAG Triad metrics—that’s three different metrics. The third session after that, or maybe even sooner, I’m not exactly sure because I don’t know how things will progress in the future. 
+
+00:42:52 --> 00:44:07 
+
+We’ll run the entire evaluation at the application level. In the fourth and final session, we’ll cover regression testing and this online evaluation. So basically, over the next four sessions, we’ll practically complete the whole framework we’ve built for testing the RAG application. That’s the roadmap for our upcoming four sessions. I’m not starting today because the whole thing takes about two hours, and I want to get it done all in one go. I don’t want to do one hour today and then another hour on Saturday—that would break the flow. 
+
+00:43:29 --> 00:44:43 
+
+Sure thing. So, I've set aside today’s class especially for this whole discussion. Anyway, I think based on today’s session, you’ll be able to handle this question pretty well. What do you think—if someone asked you right now, “How do you evaluate your RAG chatbot?” would you be able to answer? Just think about it for a second. It’s actually pretty simple. What you’d say is, first, I’d create an evaluation suite. Then the other person might ask, “What’s an evaluation suite?” And you’d answer, “I do it on three levels...” 
+
+00:44:03 --> 00:45:14 
+
+I'm going to test my application. I'll start by testing at the component level, where I'll check the retriever and generator. Just name the metrics for that part. Then, I'll move on to testing at the pipeline level. Tell me about the RAG triad. After that, I'll test at the application level—checking correctness, completeness, and then safety and operational metrics. Once everything is done, I'll run regression testing using these. Regression testing can also have three levels: basic level, and experiment tracking. 
+
+00:44:32 --> 00:45:42 
+
+Level and CICD level. I’ll work at whichever level my company needs. Once the regression testing is done and I have the new baseline, I’ll deploy it. But even after deploying, I won’t stop there. I’ll run online evaluations too. You should also explain what exactly you’d run online. Then, I’ll collect any errors caught there and use them as part of my offline evaluation. You can count on me for that. If you answer like this in an interview, the other side will clearly understand that you’re... 
+
+00:45:02 --> 00:46:14 
+
+The person knows the matter because there's nothing else beyond RAG evaluation. That's the answer to this question. What do many people do? Since I've conducted interviews myself, I can tell you. When I ask candidates how RAG chatbot evaluation works, most don't know the answer because they've never studied evaluation. Those who've studied evaluation, most can answer that we check recall, precision, and answer relevance. From three to... 
+
+00:45:32 --> 00:46:41 
+
+They just name four metrics and think that’s the answer. But trust me, there’s actually a framework behind it. When you answer like you’re following a framework, the person in front of you will respect you—they’ll know, “Yeah, this guy gets it.” They know it deeply; they’ve actually applied it. That’s the key. So when you practice this over the next four sessions, it’ll sink even deeper into your brain. And the goal is to create a resource over these next four sessions so that anyone in the world, if they want to do rag evaluation... 
+
+00:46:01 --> 00:46:30 
+
+He wants to understand, and it feels like he does after watching these four lectures. That’s the whole point. So yeah, I’ll wrap up this lecture with the promise that the next four are going to be really awesome. That’s it for today.

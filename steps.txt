@@ -1,0 +1,41 @@
+uv init --python 3.11
+uv add langchain-chroma langchain-groq langchain-text-splitters langchain-core chromadb sentence-transformers deepeval pytest python-dotenv 
+uv add langchain-huggingface 
+
+uv run file_name.py   
+
+error 1 : uv was trying to package
+
+(rag-eval) PS C:\Users\DELL\Desktop\LLM Evals\Exp\RAG Eval> uv run .\src\retriever.py    
+  × Failed to build `rag-eval @ file:///C:/Users/DELL/Desktop/LLM%20Evals/Exp/RAG%20Eval`
+  ╰─▶ Expected a Python module at: src\rag_eval\__init__.py
+(rag-eval) PS C:\Users\DELL\Desktop\LLM Evals\Exp\RAG Eval> 
+
+add in pyproject.toml 
+[tool.uv]
+package = false
+
+error 2 : i want chunk metadat as sessio n/ lec name 
+it was previosuly trying to find session in file name but file name name was lec 1.txt
+
+
+// leaning 
+
+Issue : one failed test --> crashing the entire evaluation
+
+import
+from deepeval.evaluate import ErrorConfig
+
+add in retrival in eval folder 
+error_config=ErrorConfig(ignore_errors=True)
+
+--> Prevent one failed test from crashing the entire evaluation
+
+
+///learning
+
+Issue : 
+If a test case goes for retry then its calculated agin in average recall
+so there are 5 questions and 6 runs so average is of 6 runs Q5 contribute 2 times 
+
+FIX : Add a deduplicate func in harness

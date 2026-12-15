@@ -1,0 +1,34 @@
+# Python & uv
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+dist/
+wheels/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment & secrets
+.env
+.env.*
+
+# MLflow, Evals & Vector Store
+mlartifacts/
+mlruns/
+mlflow.db
+.deepeval/
+chroma_store/
+
+
+# OS & IDEs
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

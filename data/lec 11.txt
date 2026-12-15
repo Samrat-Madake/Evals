@@ -1,0 +1,723 @@
+00:00:00 --> 00:01:15 
+
+Alright guys, like I promised in the last class, we’ve covered a lot of theory in this course so far. From now on, everything has to be practical. So starting with today’s session, all our sessions will be hands-on. The good thing is, since you’ve already gone through a lot of in-depth theory and got a solid overview of the whole landscape, you’ll find it easier to understand the practical stuff we do. Cool? So first, I’ll quickly give you a recap. What have we done until now? It’ll take about three to four minutes. 
+
+00:00:36 --> 00:01:49 
+
+Alright, then I’ll tell you today’s class agenda and we’ll get started. Sounds good? Right at the beginning of our LLM evaluation course, in the first one or two sessions, we made it clear that there are two types of LLM evaluation. One is model evaluation, and the other is application evaluation. And I mentioned from the start that we’ll be focusing more on application evaluation. But before that, we’ll go over a bit about model evaluation. Okay? Then we’ll start focusing on model evaluation. Model evaluation... 
+
+00:01:10 --> 00:02:28 
+
+Earlier, I told you that there are two types of model evaluation. One is benchmarking, which helps you test specific abilities of an LLM, like knowledge, reasoning, or math. There are some generic datasets or benchmarks available to check these skills. But at the same time, if you want to measure how well the LLM performs for your custom application, you need to run a custom model evaluation. Basically, you’re testing the LLM with your own... 
+
+00:01:48 --> 00:03:05 
+
+Try running it on your data and application, and from that, you'll figure out which model works best for your app. To put it simply, say you're building a chatbot for your company. Naturally, you’ll need a brain or an LLM to create that chatbot. But how do you choose the right LLM? Just looking at benchmarks might give you the top four or five models that perform well in the market. But out of those four or five, which one is actually the best fit for your application? That's the question you need to answer. 
+
+00:02:22 --> 00:03:50 
+
+Custom model evaluation is what we're focusing on. So, in today's session, we'll be working exactly on this topic. Using a case study, I'll show you how to run a custom model evaluation. You'll learn how to figure out which model works best for your application. That's the main point of today's class. I've already given a quick recap and shared the agenda. Simply put, today's agenda is to learn how to run custom model evaluations. That's our focus for this class. It's a very... 
+
+00:03:08 --> 00:04:18 
+
+This is all about practical, hands-on learning. So, I’m not going to bore you with any theory or technical stuff. Instead, I’ll show you everything by actually doing it. And to do that, I thought it’d be great to have a solid case study—a good problem or challenge to work on. So, I looked through a bunch of problem statements, and the one I think is the best is what I’m going to share with you. Now, how many of you are cricket fans who watch or follow the game? How many of you are... 
+
+00:03:39 --> 00:04:57 
+
+The class is taking place in India. I’m sure many of you will say, yeah, I follow cricket. So if you follow cricket, you’ve probably checked out this website too—ESPN Cricinfo. It’s one of the top sites for live cricket scores. I use it myself, have been for years. Surely, lots of others do too. So yeah, it’s a pretty big, reliable site. Now, what happens on this site is when there’s a match going on, people send in their questions. They also provide commentary and text updates. 
+
+00:04:17 --> 00:05:37 
+
+It provides commentary and sometimes answers users' questions. The problem is, since this website operates on such a huge scale, a lot of people follow their feed. So the issue is that sometimes the number of questions they get becomes overwhelming. For example, literally 500 questions can come in just five minutes. And what kind of questions are these? Like say, there's a match going on between India and Pakistan right now. Suddenly someone might ask, "Can you tell me Virat Kohli's batting average against Pakistan?" Or, "What happened the last time India and Pakistan played?" 
+
+00:04:59 --> 00:06:15 
+
+How many wickets did Jasprit Bumrah take? Right? People just ask simple questions. And there’s a whole team for that. There’s a commentator or commentary team. Some analysts sit with them too. By the way, this whole thing happens live. The analysts’ job is to get questions from the commentary team. These analysts have access to the Cricinfo database. They write queries on the spot and instantly send the answers back to the commentary team, who then update the feed with that info. 
+
+00:05:32 --> 00:06:48 
+
+You know, Cricinfo had been doing this for years. But in the end, they realized it wasn’t really scalable. Because in matches like India vs Pakistan, the number of questions gets so high that they just can’t answer everyone. So they thought, what if we create a platform? Like a feature on our website where any cricket fan can go and ask any question about cricket. That’s why they developed this feature, and if I remember correctly, this feature... 
+
+00:06:11 --> 00:07:28 
+
+The name is 'Ask Cricinfo.' That’s the feature. Now, during a match, they provide a link to this feature. So, what can you do with it? You can quickly select the topic you want to talk about right from there. Let’s say you want to talk about the IPL. You can simply go there and ask, like, who scored the most runs against Bumrah? Suppose you ask that. Now, what does the system do? It takes your English query and on the backend, converts it into an SQL. 
+
+00:06:57 --> 00:08:17 
+
+It’s gonna convert to ). Anyway, I’m not worried about my own reputation. It’s Cricinfo’s reputation that’s on the line. Let’s just simply ask who has scored the most runs. Let’s see if it can answer that. Something’s definitely happening here. I don’t know what exactly. But you can probably guess, right? So, what’s happening in this feature is that you’ve created a system or feature where you take a text-based question and feed it to an LLM (Large Language Model). The LLM understands the question, and it also knows your database schema—like how your database is organized and what columns are there. 
+
+00:07:37 --> 00:08:57 
+
+Based on that, this LLM generates an SQL query for you. Then your system takes that SQL and runs it on the database. The results that come back, we show those to the user on the screen. So basically, we’ve handled the main need that the analysts had and put this system in place for that. Now the whole thing is scalable because it can handle any number of queries. Unfortunately, it’s not working during the demo, but that’s not my fault. You can check it out after the class ends. 
+
+00:08:16 --> 00:09:35 
+
+Alright. So, now let's say our case study is that we're engineers working for Cricinfo. We've got a feature request, and we've been told to build this system. Got it? Now think about it yourself—before building this system, what’s the biggest question that pops up? Naturally, the biggest question is: which LLM (Large Language Model) should we use to build this system? Because the LLM is the brain behind it. It’s doing the main work. So the first thing we all need to decide is, which LLM is best for this application? 
+
+00:08:57 --> 00:10:14 
+
+The right model. And like I said earlier, you can’t just randomly tell your team, “Hey, let’s not go with this one, let’s use that model instead.” You can’t just say that in companies. You need to have a solid reason and the right input explaining why you’re choosing a particular model. So, before picking a model, you need to do a proper evaluation. I hope you all understand the risks. That’s exactly what we’ll be doing in today’s class. We’re a team of AI engineers working at Cricinfo. We have to build a new feature, and that feature... 
+
+00:09:37 --> 00:10:51 
+
+Before we start building, the first thing we need to decide is which model we'll use for this feature, and what steps we need to take to make that decision. We need to follow a process, and through that process, we'll learn how to run custom model evaluations on our own data. Is the problem clear? Do we know what we're going to discuss? Is this clear so far? To put it in technical terms, we're going to create a text-to-SQL application, but today's class... 
+
+00:10:16 --> 00:11:37 
+
+Our goal is to pick the best model that will act as the brain of this system. That’s what today’s class is all about. So, let’s assume we already have a RAG data pipeline set up. Well, it’s not exactly a full RAG, because we’re not giving the model any external documents it needs to base its answers on. We’re just providing the database schema, which stays the same every time. So, we don’t need to build a RAG chatbot. This isn’t a RAG chatbot. It’s a text-to-sequence application. Let me... 
+
+00:11:00 --> 00:12:12 
+
+I'm going to walk you through the entire flow of how this model selection process actually works. We won’t just jump straight into running a custom evaluation. Do you remember the last session where we learned about the LLM leaderboard? Do you recall that? We'll be using those LLM leaderboards as part of the whole selection process. So, I’m telling you how the whole flow is going to go. First thing we’ll do—like I always tell you—is understand the problem statement and then write down your requirements. 
+
+00:11:35 --> 00:12:56 
+
+First of all, when an AI engineering team is given a task, they clearly write down their requirements. That’s what we’ll do in stage one. In stage two, we’ll take those requirements and head to the leaderboards to shortlist about 5 to 10 candidate models. I told you before, the job of an LLM leaderboard is filtering, not selecting. So, how do we know which candidate models are available through these leaderboards? And once we have these 5-10 candidate models, then... 
+
+00:12:15 --> 00:13:35 
+
+So, we'll run a custom model evaluation on those 5 to 10 models. Whichever model scores the best there, that's the one we'll pick. Got the flow? We'll do this in three steps. First, we'll jot down our requirements. Then we'll head to the leaderboard and pick 5 to 10 candidate models that meet our criteria. After that, we'll run a custom evaluation on those 5 to 10 models using our own data to see which one performs the best. 
+
+00:12:54 --> 00:14:08 
+
+Which candidate model is the best, and we'll pick that model to build our application. That's the flow. Hope that's clear? Is it clear? Alright then, let's get started, folks. The very first step is to gather all the requirements. So, we'll ask some key questions. I'll ask, and you’ll answer, okay? Now, quickly type and tell me exactly what task we're looking for a model to do. What’s the task? At a technical level, what’s the task? I’ve already told you that— 
+
+00:13:40 --> 00:14:56 
+
+Got it. Anyway, we’re actually building a Text-to-SQL app. That’s our task. We need a model for that. The next important question is: you should ask your product manager or engineering manager what the cost ceiling is. The cost ceiling means how much we can spend running this app. So, what do you think is a good number? I’m saying again, this isn’t directly related to AI engineering, but I just wanted to check with you. 
+
+00:14:18 --> 00:15:31 
+
+How do estimates usually look? Let's say ESPN Cricinfo has a website that's used and visited worldwide. Now, we’re adding a new feature there. First, you need to think about what benefit Cricinfo is getting from adding this feature. One benefit is that users used to ask various questions and had to write queries manually. Because of that, they couldn't really scale. So, by creating this system, they’ll be able to scale up. But at the same time, you need to consider why those who ask us questions would... 
+
+00:14:54 --> 00:16:07 
+
+Answering? Basically, we started this whole thing so you would ask us questions. We’ll give you the answers. What do you think the reason is? They could’ve just left comments, right? So why did they say, “You ask us questions, and we’ll answer you”? The real reason behind this is how much money you’re willing to spend. It’s simple. It’s a retention play—a way to keep you engaged. What’s the North Star for any website in the world? To keep users on the site as long as possible. So they use little tricks like this, like encouraging you to ask questions. 
+
+00:15:31 --> 00:16:46 
+
+And we'll respond right away. Feel free to ask for any records you want. This is also a kind of retention play. They want you to stay on their website. The longer you stay, the more likely you are to see ads. The more ads you see, the more revenue they make. So, in a way, this feature is helping me boost my income. What do you think is a good number I could spend on this feature? Imagine you’re a business developer at ESPN Cricinfo and you’ve been given the responsibility to create this feature. 
+
+00:16:09 --> 00:17:29 
+
+So, what do you think your budget would be? Just a random question—here, we're talking about a budget of over 3 million per month. Let’s say, in your opinion, what’s a good number? How much would you be willing to spend on this new feature? I’m looking at everyone's numbers, then I’ll calculate an average—we call it the wisdom of the crowd. 200,000? 500,000? Let’s keep it simple since we don’t have the exact answer. So, let’s say the number is around 300,000\. That’s the maximum spending limit. It could be 500,000, maybe even a million. Based on that... 
+
+00:16:52 --> 00:18:15 
+
+I'm not going to argue. But we went and asked our business manager, "Bro, how much money are we getting to develop this feature?" Then the business manager said, "Bro, as long as it’s under 300,000, everything’s fine. Don’t cross 300,000." We got this guideline, okay? Now, here’s a very important thing you need to understand: how much will your expenses be? You need to figure that out. As an engineer, that’s your job, alright? So first, let’s understand how our text-to-SQL system will cost money. It’s very simple. You just... 
+
+00:17:36 --> 00:18:49 
+
+You're using an LLM, so it'll charge you per token. That's your biggest expense. Besides that, there are some minor costs too. Deployment and all—let's skip counting deployment costs since our website is already up and running. We're just adding this feature to that existing site, so deployment costs probably won’t increase much. So basically, our main cost is the LLM itself. Let's assume we're using a paid API like OpenAI or Anthropic. Let's quickly run through the numbers for the whole system. 
+
+00:18:12 --> 00:19:28 
+
+Here’s what’ll happen: a user sends a text to your application. Like, they ask, “How many runs has Virat Kohli scored in the IPL?” That’s the question. Now, what do you have to do? You need to send this question to the LLM. The LLM will then generate an SQL query for you. That’s all the LLM does, right? So, let’s try to figure out how much it’s going to cost us to use the LLM. Alright? So what do you do first? You don’t just send this text straight to the LLM. What do you do first? You take the text and from that... 
+
+00:18:51 --> 00:20:04 
+
+You'll create the prompt, right? Let me show you what that prompt looks like. See, I've already written it here. So this is the prompt we're sending to the LLM. If you read it carefully, you'll understand what's going on. This is our system prompt. We're going to send this whole thing to the LLM. You're a text-to-SQL generator, and you've been given a database schema. We'll also provide our database schema so the model understands what SQL query it needs to write for me. The database schema and the question are given. 
+
+00:19:22 --> 00:20:37 
+
+Alright, give me an SQL query using SQLite syntax since that's the database we're using in today's class. You can use Postgres or MySQL if you want, but just return the SQL query. I don't need any other explanations from the LLM. Just give me the SQL query—I’ll run it in the database. Now, here's the schema I've provided. So, from what I see, the current schema has two tables. 
+
+00:19:53 --> 00:21:04 
+
+There’s this thing called ‘matches’ that has all the info about the IPL. By the way, we’re currently working within the IPL domain because cricket has so much more—international T20s, international test matches, women’s games, men’s games. So, we decided to narrow our focus just to the IPL for now. Just imagine we’re launching this text-to-SQL system specifically for IPL time. Got it? So, we have a table called ‘matches’ that contains all the records for every IPL match played. The match is between two teams... 
+
+00:20:22 --> 00:21:35 
+
+Did it happen? On which field was the game played? On what date was the match held? All that info is there. Who was the umpire? All that’s here too. And we also have another table called 'Deliveries', where we have ball-by-ball data for every match. So, in a T20 match, there are 240 balls, right? And a 40-over match as well. So, what happened on each ball? That data is there. Who was the batsman for each ball? Who was the bowler? Was it a six, a four, a wicket? If a wicket fell, who took it? All these details are stored here. So, I’m sending my schema... 
+
+00:20:57 --> 00:22:15 
+
+Here's what I gave. Then below is the user’s question from earlier. I put that question in here as my input. The question’s pretty tricky: which bowler has the best economy rate among those who’ve bowled at least 500 legal balls? It’s a tough one, so I asked it to generate an SQL query. That’s my prompt. I’m sending this to the LLM, and the LLM gives me this output. Got it? So this is my input, and this is my output. By the way, the LLM is working for both of us. 
+
+00:21:35 --> 00:22:50 
+
+They charge you based on usage. I'm sure you already know that. You’ll get two rates. If you go to any LLM provider—like Anthropic, for example—you'll see that every provider charges separately for input tokens and output tokens. Naturally, output tokens cost more than input tokens. Got it? So first, let's check how many tokens we're sending with each request. Alright? What I’ll do is gradually change the length, since everything else stays the same. The whole thing... 
+
+00:22:09 --> 00:23:26 
+
+The thing is, the system prompt written above and this schema are basically the same. So, what's really going to change? The question down below won't be much different either. So what I'll do is quickly copy this entire input prompt and go to a website that helps me count how many tokens are in my input prompt. Then, I'll paste it there, and as you can see, it shows that 352 tokens were generated from this. These are the tokens. This is how the input will look to the LLM (Large Language Model). Got it? 
+
+00:22:48 --> 00:24:19 
+
+Got it? So, roughly speaking, instead of using 350, let's just make it simple and say 400\. So, what’s the cost for our input? 400 tokens. And what about the input-output cost? What we'll do is take this query and paste it too. That’s about 100, but of course, each query’s length won’t be the same. Let’s just assume on average, we want an output of 100 tokens. So basically, whenever we send a request to our LLM, we’re sending 400 tokens in and getting 100 tokens back. Now, here’s another important number to know. 
+
+00:23:44 --> 00:25:01 
+
+This is really important. You should know roughly how many questions you might get asked each day. Basically, how many times people will open this website during a match and type in questions for you. This number is also crucial for calculating costs. I need your help again. What do you think—if we launch a feature like this on a site like Cricinfo that works globally, how many questions do you think we could answer daily? Just to remind you, this is only an estimate. 
+
+00:24:25 --> 00:25:36 
+
+Let's crunch the numbers. I'll try to average it out. One to two crore is way too high, let's be a bit realistic. We're only talking about this specific feature, not the website's homepage. We're not discussing the homepage. There's a match going on inside the homepage. This feature is hidden within those matches. What do you think? How many people will actually follow the matches? Then, after following the match, they'll use this feature. Will they really type questions? Have you ever done that? Honestly, I never have. So again, some people are throwing out really weird numbers, like one to two crore. 
+
+00:24:58 --> 00:26:15 
+
+People are talking. Not that many people watch cricket. Come on, let me tell you. What does my cricket knowledge say about this? I think, first of all, the whole thing is pretty inconsistent or spiky. If you make a graph with days from 1 to 365, marking how many questions were asked each day, it would be all over the place. Can you guess on which days these spikes will happen? In your opinion, when do these spikes occur? They happen on important match days. Like, if there’s a match in Chennai, there’ll be more questions. 
+
+00:25:36 --> 00:26:56 
+
+It could happen, right? You guys get what I’m saying? There’ll be more questions about the CSK vs MI match, for sure it’ll be spicy. But if we have to come up with an average, let’s assume it for a moment. That’s just my take. So I’d say, on average, we might answer about 5,000 questions every day. Okay? Now, you can definitely argue about this, and I might be wrong. But for this class, let’s just agree we’ll be answering 50,000 questions daily. So, we’re going to answer 50,000 questions every day. Now, if we sum those numbers up again... 
+
+00:26:16 --> 00:27:37 
+
+Okay, so we have 400 input tokens and 100 output tokens. And this is for one question. Now, how many questions are we answering each day? 5,000\. Then we’ll multiply that by 30\. Why multiply by 30? Come on, quickly, it’s a simple question. Because we need to calculate the monthly cost. And then we multiply it by a magic number, which is 95\. Can anyone guess what this magic number is? 95? Nope, it’s the conversion rate from USD to INR. Because the rates here are in dollars. See, the rates are in dollars. 
+
+00:27:01 --> 00:28:19 
+
+Alright, so we need the budget in rupees because we set the budget at 3 lakh, right? Okay, so now let's check if we can afford Cloud Fable 5\. Our new intern suggested, "Sir, use Fable. It's a really great model." So, let's calculate that quickly. Look here, how much does Fable cost for input? Fable's input cost is $10 per million tokens. We're talking about input, but what about output? Output is $50 per million tokens. Now, we're going to do the exact calculation to see if we can afford Cloud Fable. 
+
+00:27:43 --> 00:29:04 
+
+(Claude Haiku/Haiku style) We use it, but how much will our monthly cost be? Alright? Pay close attention. First, we'll figure out the cost per query. How much does it cost to answer one question? So, the input is 10\. Times 1 million, multiplied by how many input tokens do we have? 400 plus 50, times 1 million. Help me do the math a bit faster, okay? And how many output tokens do we have? 100\. So, three zeros cancel out here. Three zeros cancel out here. We have 1000 down here and up top we get 4 plus 5, 9, is that correct? Or am I making a mistake? 4/1000 + 
+
+00:28:41 --> 00:30:22 
+
+5 per 1000, right? So that’s $9\. Per query, is that correct? Okay? This is one query. We get about 50,000 queries every day. So we multiply that number by 50,000\. That comes to 25\. And 3, actually $250! We’re spending $250 every day, and we have to do this for 30 days. I can do the math in my head too. That will be $7,500\. Did I make any mistake? Oh sorry. My bad. I didn’t make a mistake. 9 times 5 is 45\. 45\. And 450 is $450, that’s right. So if it’s $450 per day, then monthly it’s... 
+
+00:29:57 --> 00:31:31 
+
+How much is 450 times 30? So that comes to 13,500\. Is that the right number? Now we need to multiply this by 95 to get another number. I think it ends up somewhere around 1 to 1.1 million, right? 13,500 times 95\. So, your monthly expense is 1.28 million. Now tell me, can we use HEPel? Our budget was 300,000\. 1.2 million is four times more than that. So clearly, this model is outside our budget. We need to go lower. Okay? By "lower," I mean somewhere around a quarter of this, like somewhere around here. 
+
+00:31:01 --> 00:32:21 
+
+Cloud Sonnet 3.5\. Sonnet 3.5 seems just right. Right? It's running on version 1\. I think Sonnet fits within our budget. I hope you all get that. So first, tell me—does all the budget stuff we talked about make sense? Is it clear or do you have any questions? This is how you’ll do the calculations. This is how you’ll gather the info you need. Got it? Now, here’s something interesting I’m going to show you. Honestly, I could’ve skipped this since we’re taking a bit of a detour. But. Check this out. Can you see this? 
+
+00:31:50 --> 00:33:24 
+
+5 million cash rights, 5 million or 5 minutes cash rights, 1 hour cash rights, cash hits and refreshes. What do these numbers mean? Let’s try to figure it out. It’s actually a pretty interesting topic. So, has anyone heard this term before? There’s a term called prompt caching. Does anyone know what it is or have you heard the name before? I think you might have heard it. So what exactly is it? Let me explain. The basic idea of prompt caching is that when you send a prompt to an LLM, a lot of parts of it stay the same across multiple queries. For example, this— 
+
+00:32:45 --> 00:34:10 
+
+In certain cases, you'll easily see that this part of the prompt is the same for all 50,000 queries you answer throughout the day. The only thing that changes is this part. But the problem is, you're paying the model every single time for the same repetitive input. Naturally, that's not ideal. So, model providers say they can offer caching. What happens is, you save one part of your prompt on our server, and for the next steps, you don’t have to pay for that part again. 
+
+00:33:34 --> 00:35:03 
+
+No way. So basically, what this means is, say you need to keep your text on the server for up to 5 minutes, it’ll cost you $50 to store it for those 5 minutes. Notice that this is more than a regular input. Why? Because you’re not just inputting data now, you’re also doing cache processing. So these models will charge you $12.50 for the first query. For that first question you ask, you have to pay $12.50 instead of $10\. But for every time after that, you only have to pay that much. Just that amount, 
+
+00:34:33 --> 00:35:50 
+
+You only have to pay 1 dollar instead of 10 for this. Now you can either do the math in your head or use a notebook. You’ll easily see that this number decreases for you. The input part will go down, the output stays the same, but the input part will reduce for the remaining 4,999 questions. So, that’s a significant decrease. Here, I also want to clarify what 5-minute cache and 1-hour cache rights mean. Basically, 5-minute cache means you send a question and... 
+
+00:35:14 --> 00:36:33 
+
+You saved it in the cache. But if your next question comes after 7 minutes, your previous question will be deleted from the cache, and you'll have to pay $12.50 again to store this new question in the cache. However, let's say your first question comes now, and the second question comes just 3 minutes later—you'll only need to pay $1 because your first question is still in the cache. In other words, it's basically a refresh cycle. So, if you choose this option, it will refresh every 5 minutes and stay in the cache. 
+
+00:35:59 --> 00:37:10 
+
+It’ll come out. Since we’re ESPN Cricinfo and answering 5,000 questions, a 5-minute break is a good way for us to refresh. Because within every 5 minutes, there’s always going to be some question popping up. Yeah, it might happen that after 2 AM, no questions come in for the next 3 hours. That’s totally fine. Then at 6 AM, the first query we get, we’d pay $1.50 instead of $1, and after that, it’ll go back to $1 per question. If you had an app where the number of users was a bit smaller, like say, you... 
+
+00:36:34 --> 00:37:47 
+
+You’re probably expecting only about 1,000 questions all day since your website isn’t that popular. In that case, you’d use this one-hour cash rights thing. What does that do? It sets your refresh cycle to one hour. So, you send one request and pay $20\. If a second question comes in within that hour, it costs $1\. After the hour is up, you pay the same amount again for the next cycle. Hope that makes these numbers clear to you. And if you’re wondering how this internal caching actually works? 
+
+00:37:08 --> 00:38:20 
+
+Sorry, I can't teach you directly, but I can guide you. The whole thing works around a concept called KV Cache. There's a really popular idea called KV Caching, which we'll study in the future. It's related to the attention mechanism. The K and V vectors in the attention mechanism are basically cached. That's why this whole optimization becomes a key topic. Anyway, I've done the calculations. If you've spent around 100,000 taka using Fable, then... 
+
+00:37:40 --> 00:38:53 
+
+There's a good chance you can bring it down to 6.7 million. In other words, with this optimization, you can really save a lot of money. If your prompt has parts that stay the same over and over, it works well. For example, in building a RAG chatbot, this won't be very effective. Why? Because in a RAG chatbot, a big part of your prompt is the context, and what’s context? It changes with every query. So, prompt caching won’t help you much there. But here, this prompt caching... 
+
+00:38:13 --> 00:39:27 
+
+This concept can help you save a lot of money. I hope the whole discussion has become clear. We're getting pretty technical here, and I hope you're not getting bored. So yeah, we're actually talking about the important stuff now. We understand the task. We're building a text-to-SQL system. We've figured out in detail how to calculate the costs. Plus, we've got our magic number—we need to keep it under 100,000 taka. We need a model like that. Someone's asking about the column descriptions. 
+
+00:38:47 --> 00:40:04 
+
+How else will the LLM understand what data is in the table? Some general table schemas are fine, but what about the specific ones for our project? Srinivas, like I said before, you mentioned the schema here, so also describe the schemas in your system prompt. It’s up to you. Actually, this is very descriptive, so I didn’t explain it. But imagine my company’s database is super private or personalized. The column names are very domain-specific and really technical. So what I’d do is add another paragraph below, where I... 
+
+00:39:22 --> 00:40:30 
+
+I'll explain each of my columns. I’m the one in control here, right? The system prompt might get a bit longer. That means I’ll have to pay more. But like I said before, prompt caching can fix that problem too. That said, I get your point—you can provide extra info if you want. The next question is about latency or delay. Latency is a really important factor to consider. You should already know what kind of latency is acceptable for the app you’re building. For example, if you’re... 
+
+00:39:48 --> 00:41:05 
+
+They hired a research assistant whose job is to find information on the internet and provide research. In that case, latency isn't a big deal. But what do you think about an app where people go to a website and ask questions live during a match because they're curious? Is latency something to worry about here or not? I think you get that latency is important in this case. What do you think is an acceptable response time in seconds? How much delay is too much? As a user, if I get an answer within that time... 
+
+00:40:28 --> 00:41:40 
+
+No complaints here. Even 5 seconds feels a bit too long to me. A lot of people talk about 5 seconds, but I think 2 to 3 seconds is better. That’s a good number. If it goes over 3 seconds, our OCD kicks in—we start thinking something’s wrong, like there’s a glitch or our money might get deducted unfairly. That’s how we are. So let’s keep it between 2 and 3 seconds. But yeah, this is an app where latency really matters. You can’t use a model here that has high latency or anything like that. 
+
+00:41:00 --> 00:42:12 
+
+You can't have a reasoning model that takes forever to think and then gives an answer. You need to understand that, alright? Got it? So, that's something to keep in mind. The next thing is context. Every model has something called a context limit, right? You don't want to break that limit. What do you think—is context really important for this application or not? That's a good question and will make you think a bit. But I’m expecting the right answer from you. What do you think, is context important here when it comes to the model's context? 
+
+00:41:33 --> 00:42:45 
+
+How big is the window? I think you get the point. The context window isn’t that important here because the context itself won’t be very large. The user will come in, ask a question, and then the next question will be standalone—completely unrelated to the previous one. We’re not having a conversation or a multi-turn chat. So, our context won’t be that big. That’s why context isn’t really a big deal here. But if you were building a chatbot, then context would matter. If you were coding... 
+
+00:42:03 --> 00:43:12 
+
+They used to create assistants, but context was really important there. For this app, context doesn’t matter since there are no user sessions. There’s no multi-turn conversation. I think you get my point. Speaking from a deployment perspective, the main question is whether we should just stick with open-source models. Is there any privacy issue, or can we use public APIs like OpenAI and Anthropic? What do you think—is there anything here that says no, we shouldn’t? 
+
+00:42:34 --> 00:43:49 
+
+Do we need to have our own server to store the data, or can we just use open-source models? No, that’s not really a concern here. We aren’t working with any data that we feel needs to stay exclusively on our servers. So, we’re open to using public APIs. We can easily use APIs from Anthropic Cloud, OpenAI, all of them. Okay? One last question—how important is accuracy or correctness of the model for this application, in your opinion? Like I said before, it’s pretty simple, and... 
+
+00:43:15 --> 00:44:30 
+
+Logical. This is really important because cricket fans will be coming here. Cricket fans are very particular about records. If I ask who has scored the most runs in the IPL and mistakenly say Jasprit Bumrah, people will immediately take screenshots and post them all over Instagram and Twitter, which would be a huge embarrassment for ESPN Cricinfo. So accuracy is super important here. You can’t be wrong or give false information (hallucinate). This is a quality you need to verify very carefully. And this quality... 
+
+00:43:48 --> 00:44:59 
+
+How do you check? First, you look at the leaderboards to see if the model is handling coding tasks correctly, since writing SQL is basically a coding job. You can also use your own custom evaluation to figure out how accurate the model is with your data and tasks. So, can we summarize what we've discussed so far? We're building a text-to-SQL application with a monthly budget cap of 100,000 taka. We need to work within that limit. 
+
+00:44:19 --> 00:45:25 
+
+Latency or delay shouldn’t be more than 2 to 3 seconds. The context window size isn’t a big deal. We can even choose a model with a really small context window, and that won’t cause any problems. There’s no special preference when it comes to deployment. In fact, we’d prefer public APIs because their infrastructure and reliability are much better. Nowadays, if I use Anthropic’s API to build my application, there’s a very high chance that the API will never go down. But if I were to do everything myself... 
+
+00:44:47 --> 00:45:56 
+
+I'll set it up myself, but I might need a pretty big tech team, and even then, it won’t be all that reliable. You get what I mean, right? Accuracy is super important because we’re dealing with cricket fans who are really picky. If they spot any mistakes, they’ll snap a pic and post it, and we’ll end up looking bad. That’ll mess up our reputation in the market. So yeah, this is what we really need. And based on this conversation, we’ve come to this decision. So far, is everything clear? What do you think after this whole discussion? 
+
+00:45:15 --> 00:46:29 
+
+Are you mentally ready now to check out the leaderboards? You wouldn’t just go in, look at the first model, and say, “Yeah, this one, this is the one we’ll use,” right? No, now you’ll be more aware because you know what you need. That’s the main goal of this step. We talked about this in the last class. We said we’d work in three steps. What was the first step? Gathering requirements. We’ve done that. What’s the second step? Going to the leaderboard and looking at 5 to 10 potential models. 
+
+00:45:55 --> 00:47:13 
+
+Shortlisting is our next step. Got it? So the first question that comes up is, which leaderboard should we use? Ideally, it would be best if we already had a Text-to-SQL leaderboard. Then we could just check which models are the top performers, right? After that, we could run our own custom evaluations on them. But what do you think? Do Text-to-SQL leaderboards even exist? Actually, they do. You just need to search for "Text-to-SQL leaderboards" and you'll find them. Two— 
+
+00:46:36 --> 00:47:53 
+
+There are three of them, like this Bird SQL. So, it’s kind of a benchmark for text-to-SQL tasks. It exists, but when I explored it and looked at the whole leaderboard, it didn’t seem quite right to me. For two reasons. First, it hasn't been updated. You’ll see old models here, and they’ve also included some fine-tuned models. Now, there isn't any model specifically made for SQL. So, there’s a good chance these are just fine-tuned versions, tuned on SQL data. So... 
+
+00:47:15 --> 00:48:30 
+
+From that perspective, I didn’t find it straightforward or appropriate at all. I can't even use their models. So what am I supposed to do with this leaderboard? The second reason I completely rejected it was their way of naming things. Their method of abbreviating names. They called it BIRD, and this is how they did it: they took the ‘B’ from BIG and the middle ‘R’ from LARGE to make BIRD. That really annoyed me. So I just rejected it. Also, there was a text-to... 
+
+00:47:50 --> 00:49:11 
+
+There’s an SQL leaderboard. No, the main reason I rejected it was because it’s not updated. The new models aren’t there. That’s one thing. But again, they probably evaluated the entire harness. Like the J Loop Sentinel Agent V2 Pro. I don’t know what model that is. Maybe it’s not a model at all. Some company built a whole harness, a system, and they ranked it. Then there’s another one too. There’s also something called Live SQL Bench. When I checked Live SQL Bench, they have a leaderboard as well. But... 
+
+00:48:31 --> 00:49:50 
+
+This hasn’t been updated. GPT-3.5 is the most recent model. We have 3.5 and GPT-4.0\. The next-gen models are already out. Also, I’m not entirely sure what data they used for all this benchmarking. So, basically, I couldn’t trust these text-to-sequence leaderboards. That’s why my alternative was to not rely on the text-to-sequence leaderboard, but instead look at the coding leaderboard, since sequence generation is kind of a coding activity. So from the coding leaderboard, we... 
+
+00:49:12 --> 00:50:26 
+
+I can pull out some info. So, what I’m going to do in this class is use a coding leaderboard. We’re going to use coding ability as an alias for sequence generation. Basically, we want to see how good a model is at generating sequences by looking at its general coding skills. I think you get what I mean. We’re using coding ability as a stand-in here, okay? So, one leaderboard I found and really like is called LLMstats.com. It’s basically... 
+
+00:49:53 --> 00:51:10 
+
+A third-party website that gathers data from various leaderboards and, through their own analysis, provides an overall rating. They had a ton of information. So if you go to the 'Best AI for Coding' section, they’ve created a kind of leaderboard, and the good thing is it’s fully up-to-date. The latest models like Fable, 3.5 Sonnet, all those models were rated here, along with extra details like their cost, speed, and how much context they handle. So you’ll see, 
+
+00:50:34 --> 00:51:54 
+
+They've gathered almost every kind of coding benchmark and combined the results to give a rating. According to this leaderboard, the best coding model is GPT-4.5, followed by Fable 3, Mythos Preview 3.5, and Terra 2.0—you’ve probably heard about it a few days ago, just two or three days back; it’s caused quite a stir. So, KMI Q3 has also been rated, Cloud Opos 4.8, and OPS 5 just came out a couple of days ago. Basically, all the top models for coding are listed here. How many models are there? There are 146 models in total. So, I think this is pretty good. 
+
+00:51:15 --> 00:52:35 
+
+The leaderboard is what we can use to pick our top five to ten candidates. Got it? So once we decide which leaderboard to follow, the next question is: how do you shortlist? Here are your best models. How do you shortlist? How many do you shortlist? Do you have any answers to this? Just asking, what do you think? If you were given the responsibility to pick 5-10 models from here, what would your strategy be? Then I’ll tell you what I thought. But first... 
+
+00:51:59 --> 00:53:11 
+
+I want to hear your opinion once. Can someone write what you think and how you would shortlist? Do you know what the requirements are? What are the requirements? I can't spend more than 100,000 taka. Latency needs to be around two to three seconds. Context isn’t that important. Let me tell you what I did. How I picked the top 5-10 models. First of all, there’s something a bit confusing here that you need to understand. In this leaderboard, they haven’t mentioned two separate numbers for pricing. They didn’t specify input and output separately. Here... 
+
+00:52:31 --> 00:53:46 
+
+If you hover over it, they just show a number. But how did that number come about? Alright? I'm hovering over it. Try reading it—if it shows up, what does it say? Like, everything I'm trying to demo in this class is failing. Actually, there should be a definition here explaining how they calculated that single price. Although down below, you can see "4:1 Blended." Does that tell you anything? Refresh the page. Let’s refresh it. Hover again. Yeah, thanks, Varun. See, here it says "Blended Price per Million Tokens." 
+
+00:53:10 --> 00:54:33 
+
+4:1 input-output ratio. Now, is anyone figuring out how this single number in the pricing came about? You should know all this stuff. That’s why I’m saying it. Look, let me tell you. Take the fable number, alright? What was the Cloud Fable 5 number? Didn’t we see what Cloud Fable 5 had? The input was 10 and the output was 50, right? Input was 10, output was 50\. Now, what are you doing? You’re blending it in a 4:1 ratio. So basically, you do 4 times 10 plus 1 times 50\. And what do you divide it by? 5\. 4 plus 1, so what does that come to? 
+
+00:53:58 --> 00:55:16 
+
+Got it? 40 plus what’s this? 50\. So, what’s 90 divided by 5? 18\. This is the number you see here. You get how this number is coming about? How it comes down to a single number? Many leaderboards give you a blended score. So, with blended scores, you always have to check the ratio used—like 4:1, 8:1—different leaderboards have different ratios. Now, here’s the fun part: anyone remember the prompt we made? What was the input-to-output ratio? Anyone recall? How big was the input prompt? 400 tokens, and the output was how much? 
+
+00:54:40 --> 00:56:02 
+
+100\. Right now, I'm really happy that we don't need to do any more calculations. This blended number fits our situation perfectly. In our case, the input to output ratio of prompts to output tokens is exactly 4:1\. So that means I can directly use this number for my application. It’s spot on. So, what do I need to do simply? I just need to calculate once assuming the value of 10\. Basically, my total tokens are 400 + 100, which is 500\. Multiply by Cloud Fable 18, so 18 times 1 million. 
+
+00:55:28 --> 00:56:52 
+
+From this, I’ll get a charge per query. I’ll multiply that by 50,000\. Then I’ll multiply that by 30\. After that, I’ll multiply it by 95\. So, with just this one single number, I’ll get my total monthly expense. That’s exactly what I did. First, I downloaded all the data—146 models in total. Then, for each model, I calculated how much it would cost to run that model on my application. For example, for Cloud Fabel, it came out to 1.2 million. For some cheaper models, it was around 800,000\. 
+
+00:56:16 --> 00:57:33 
+
+They came. So, what did I do? I calculated it for each model. I figured out the monthly expenses for 146 models. How did I do it? The formula is right in front of you. Then, what did I do? I rejected all those models from the 146 that were over 300,000\. I think you get what I mean. So, around 50-60 models were left. I don't remember exactly now, but you get the idea that many models got rejected. The expensive ones were rejected. After that, I only had the models that I... 
+
+00:56:53 --> 00:58:12 
+
+I can use it and I’ll have to pay less than 300,000\. Pay less money. So what did I do? I used a simple method. First, I normalized their ratings. Normalizing means, for example, I need to find the normalized value of this model. So what do I do? Take 50 minus the minimum value in this column, which would be the lowest value of any model. Let’s check it out. For instance, this one model, GPT 4.1 Nano, has a value of -1.1\. So I did 50 minus (-1.1), and then took the maximum value, which is again 50, and minus... 
+
+00:57:37 --> 00:58:55 
+
+Didn’t you learn about normalization in machine learning with your minimum value? So, I basically normalized the entire rating column. Quickly tell me, what’s the advantage of normalizing? After normalization, what range do the values in this column fall into? Come on, guys. From 0 to 1\. Right? So, I got each model’s rating scaled between 0 and 1\. Then what did I do? I looked at the speed column, which tells us how many characters the model can print per second. From this, we can understand the model’s speed. So, I normalized these values too. 
+
+00:58:16 --> 00:59:39 
+
+Done. So how did this come about? From zero to one. Then what did I do? I applied this formula. Nine times the normalized rating score plus one times the normalized latency score for each model. So I took this model, GPT 5.6\. For that, I multiplied nine by its normalized rating score, which is 1, since this model has the highest rating. Then I added one times its latency score. It delivers 17 characters per second, which is really low because there’s another model that delivers 63\. So let's say its normalized score was 2, and I calculated this number... 
+
+00:59:08 --> 01:00:26 
+
+Here's what I'm basically trying to do: I'm testing each model based on two qualities. One is its coding ability, and the other is its latency. I’m giving way more importance to coding ability — like 90%. Latency, I’m only giving 10%. Quick, try to guess why I’m giving latency so little weight? Don’t you think it should’ve been like 50-50? Let me tell you why. The reason latency gets less importance here is because the output we’re getting is just an SQL query. 
+
+00:59:46 --> 01:01:06 
+
+A query usually costs about 100 tokens if it’s too long. So even if a model is a bit slow, it won’t take much time to print out just one query. Do you get what I mean? If my output was a big essay, then latency would matter a lot. Why? Because the whole essay would have to be printed. In that case, if a model only produces three or four characters per second, it would take ages to print the entire response. But since I only need to print one query, a slower model is still okay. 
+
+01:00:26 --> 01:01:40 
+
+The model will give me good results, and pretty quickly too. It'll definitely print in about 1 to 1.5 seconds. But some models might be slower, taking maybe 2 to 4 seconds. So, what did I consider? I prioritized accuracy and coding ability more, and gave less importance to latency. But that's just my personal opinion. You can change it if you want. You could do 98:2, or even 75:25\. In this application, latency or characters per second don't really matter because you don’t need to print that many characters. 
+
+01:00:59 --> 01:02:18 
+
+It's not working. Even a slow model prints SQL queries quickly. So, after going through the whole process, I finally found my top 10 models, and I'm showing them to you. These are my best 10 models. After doing all this, the top one was the GPT 5.6 tera model, and this was its monthly cost. By the way, when I did this exercise, my monthly budget was 500,000\. In our discussion, we had brought it down to 300,000\. But before the class started, when I did this exercise, I had a monthly budget of 500,000 in mind. Alright. 
+
+01:01:39 --> 01:02:59 
+
+Got it? So, among the models you see here, some are priced around 400,000\. This is their throughput, and this is their overall score. This score is basically the one we calculated, multiplied by 9\. So, let me walk you through my entire filtering strategy again. I started by going to the leaderboard. First, I filtered out all the models that would cost more than 500,000 per month. That left me with a smaller set of models. Now, I had to create a ranking among these remaining models. What exactly is ranking? 
+
+01:02:22 --> 01:03:34 
+
+I had to build it based on two things. One was its coding ability, and the other was its latency or throughput—how many characters per second it could handle. I had to combine these two into a single number. So first, I normalized both of them, bringing them into the same range, from zero to one, easy. That's something we learn in machine learning. Then I gave each a weight: I gave coding a zero and latency a one. The reason behind this was that for this specific application, latency wasn't that important. 
+
+01:02:53 --> 01:04:08 
+
+No. Because you just have to print a really small SQL query. Printing 100 characters won’t take much time. So, this was the weighting, and based on that I gave each model a score and sorted them. By sorting, I was able to identify the top 10 models. These 10 are the best models I can use within my budget. I can try and test them out. Alright? Now, among these, the model called MuSpark 1.1, we can’t use that because it’s currently only available in the US; it’s Facebook’s model. 
+
+01:03:28 --> 01:04:49 
+
+Meta model. It can only be used in the US. Besides that, yeah, we have other options too. But now we need to pick the best model out of all the rest. Here you’ll notice a couple of interesting things: the paid ones like GPT or Claude are actually expensive models. But there are some open-source models like MiniNX M3, which are really cheap and not far behind. If you look closely, they’re not that much behind; for example, if GPT gives you 5.6 tera latency plus coding capability, MiniNX does it for way less. 
+
+01:04:10 --> 01:05:30 
+
+They’re giving you 76 for just a fraction of the cost. Not far behind at all. And we still need to test which model works best for your application. So it’s pretty cool that open-source models like Koine and GLM are super cheap. Got it? Meanwhile, GPT and similar models are a bit pricey. Sonnet is somewhere in the middle. So what do we do now? We’ll take the other models and put them to use. We’ll basically run them through our custom model eval to see how well they perform on our task. And like I said before, 
+
+01:04:48 --> 01:06:07 
+
+Since this is a live class, we won’t be able to test every model. So, I thought I’d test five models for you. The first one is GPT. I’m basically marking it green because it’s a top contender. It might be a bit pricey, but it’s the best option from OpenAI. So, we’ll give it a try. Personally, I want to test KM 3 because I’ve heard a lot of good things about it in the past week. We’ll definitely try Grok too, because you never know what Elon Musk will do. And we’ll test Claude since it’s from the Anthropic family. 
+
+01:05:27 --> 01:06:48 
+
+This is the only thing available here. After this, we could do GPT 5.6 Luna, but we’re working with Terra, so we’re skipping Luna because there’s a good chance Terra will perform better than Luna since both come from the same company. Next, we’ll pick one from GLM, Qwen, and Minimax because all three are Chinese models. So, that’s what we’ll do. Why? Because they can give us results at a very low cost. We could have done Gemini 3.6 Flash, but we left it out. So, this is the first one. This is the second one. This is the third one. This is the fourth one. And this is the fifth. 
+
+01:06:12 --> 01:07:24 
+
+Alright, this is the fifth one. KMI K3\. We're going to test these five models. You can test all ten if you want. You won’t be able to do this one—it’s not available. But you can do the other nine. I’ll show you the right way to do it. You don’t have to do anything yourselves. We’ll make a list. Just add the model names to it, and that will be enough for evaluation. But since this is a live class, I’ll demonstrate five for you, and among those five, we’ll see which model actually comes out on top. So, with that, we’ve completed the second step as well. 
+
+01:06:43 --> 01:08:00 
+
+The first step was gathering requirements. The second step was shortlisting 5 to 10 models from the leaderboard based on your needs. So, what’s the third step? Running a custom evaluation, which is the last part of this session. Honestly, you’ve read so much theory—are you enjoying these practical discussions more? Do you feel like you’re more involved? That you understand everything? That you can think a bit deeper? That you have questions coming up? What if I skipped all that theory and just did this class straight away? 
+
+01:07:21 --> 01:08:27 
+
+So, you all might have felt a bit confused, not really understanding what's being said. That's the main difference. What I was trying to say is that theories need to be prepared a bit in advance. And this is something I've learned over years of teaching. It's a pretty basic and kind of unexciting topic. I know a lot of people will leave after the first, second, or third session. But those who stick around, they’ll really start to get something or understand a lot from the seventh or eighth session onwards. So, I really hope you're watching this class with interest and taking some value or something from it. 
+
+01:07:49 --> 01:09:05 
+
+You’re learning. Right now, we’re just shortlisting, so this question doesn’t really come up yet. It’ll come up when we run a custom evaluation and get the results. Then we’ll ask whether GPT-5.6 really justifies its cost or if we should go with the Mini Max M3 since it’s close enough. And like I said, it depends on the application. If it’s something super sensitive, like a medical app where mistakes aren’t an option, you’re willing to pay extra to be absolutely sure. 
+
+01:08:25 --> 01:09:39 
+
+But let's say this is a consumer-focused app, where a small mistake isn’t a huge deal. In that case, you’d probably pick a slightly less powerful model to save on costs. It all depends on the situation and the app you’re building. So friends, now comes the final and most important part. I have five candidate models. We have to choose one from these five. So what do we do now? We’ll run them on our dataset and see how they perform on our task. 
+
+01:08:57 --> 01:10:21 
+
+I'll run it and see. Alright? So, let me walk you through the whole process or flow. The entire flow is, first of all, you need a dataset, which Cricinfo already has. So, I’ve also brought that data. From where? From Kaggle. There, you’ll find the complete IPL dataset from 2008 to 2024\. So, we’ll use this database. We’ll use this dataset. Got it? So, now we have the dataset with us. The next thing is, we need a golden dataset. Basically, we need a dataset where I don’t know, at least 30 to... 
+
+01:09:45 --> 01:11:11 
+
+There will be 50 questions. For example, one question might be: How many sixes did Virat Kohli hit in the IPL from 2018 to 2022? This is the first question in your golden dataset. So, this question will be written down, and next to it, we'll write the SQL query for it. Who will write this SQL query? Our data analyst will write the query, run it on the database, and verify whether the SQL query actually gives the correct answer to the question. Then, we'll add more questions in the same way, like—Jasprit Bumrah from 2012 to 2016, which... 
+
+01:10:37 --> 01:12:01 
+
+Who has played the most matches on the field? We added this question here. Our data analyst will come up with an SQL query for this question and run it on the database to verify that the query they wrote is correct. This way, you’ll create a list of 50 questions, which we'll call our Golden Data Set. While making this Golden Data Set, you need to be super careful to ensure that it matches or represents the kind of questions users actually ask. So, what will you do? Maybe out of the 50... 
+
+01:11:21 --> 01:12:35 
+
+You can start with 10 easy questions, then add 20 medium ones and 20 hard questions. It's likely you'll want this kind of distribution. After that, try to mix in different types within those questions. For example, make sure five questions cover joins, five cover subqueries, and some focus on window functions. Basically, you want to include every possible topic in your data. This is how you'll create your golden dataset. Most of the time, you'll build it manually. Or, if you use an LLM, it can help you with this. 
+
+01:11:56 --> 01:13:13 
+
+But make sure everything is completely accurate. Now, at this stage, you’ll have two things. First, you’ll have a data set that Cricinfo definitely has, and second, your data analyst team will sit down and create a golden data set. Got it? Once the golden data set is ready, that’s when the evaluation process begins. So, what will you do? During the evaluation, you’ll go into your golden data set, take each question one by one. You’ll take the first question and send it to your LLM. 
+
+01:12:35 --> 01:13:56 
+
+You've got five possible LLMs. You'll test one LLM at a time—first one, then the second, then the third, and so on until you've tested all five. Let's say we're testing the first one now. We're testing it with 5.6 Tera. So, what did we do? We took the first question and sent it to 5.6 Tera. What did Tera do? It created an SQL query. Now, what do we do? We take this SQL and run it on our database. At the same time, what we're doing is comparing this with the golden SQL query for the first question from our golden database. 
+
+01:13:18 --> 01:14:37 
+
+There was an SQL query, and we need to run that in the database too. There are two queries—one came from the dataset, and the other came from the LLM (Large Language Model). We’ll run both in the database. Now, think about the criteria—how do we test if the generated query is correct or not? Can we do string matching? Quick, tell me. Can we compare the generated query character by character with the original one? If every character matches, then the query was generated correctly. But is that really the case? 
+
+01:13:57 --> 01:15:18 
+
+A good strategy? Is this a good strategy? No. Because you can write multiple queries to get the same single result. It’s possible to achieve one result using several different queries. So, it could be that the query your data analyst wrote and the one your LLM generated for the same problem might look different text-wise. But how do you check? You run both on the database, and both should give you a result set. Basically, you get one table here, and another table there. So, what do you do next? 
+
+01:14:44 --> 01:15:59 
+
+Compare these two tables to see if they’re the same. If they are, that means the query you generated is correct. This is how you check whether your generated query is right or not. You’ll do the same for the second question, question three, question five, question fifty, and so on. For each query or question, you’ll find out whether it’s right or wrong. Once you’ve done this for all 50 questions, you can easily calculate the accuracy rate. So, 
+
+01:15:23 --> 01:16:38 
+
+So, we saw that GPT had an accuracy of 95% on 5.6 tera. Now, you’re going to do the same thing again, but for whom? For the second model. Then for the third model. Then for the fourth and fifth models. After you finish this whole process, you’ll have accuracy scores for all five models based on your data, which gives you a clear idea of how well each model is performing on your task. So, is the whole process clear? How to run a custom evaluation step-by-step — let me remind you again. First, you need a database. Second, you need a... 
+
+01:15:58 --> 01:17:04 
+
+You need a golden dataset that has questions along with their correct queries. So, what will you do next? You'll load the model one by one and start feeding the questions from the golden dataset, one at a time. For each question, the LLM will generate a query. Then what? You'll run both the generated query and the golden dataset’s query on the database. Both will give results. You’ll fully compare these two result tables based on their values to check if they’re the same. If the two tables match exactly, that means the query was generated correctly. 
+
+01:16:24 --> 01:17:35 
+
+If the tables aren’t the same, the query will generate errors. You’ll do this for 50 questions and then calculate the average. You’ll find the accuracy, and that will be your model’s accuracy. Then, you’ll repeat this for all the models. At the end of this process, you’ll know which model is the best. So, is this process clear? This is exactly what we’re going to do now. Can we create a golden dataset or database for 100 questions, or is there a limit? No, no, there’s no limit. There are two problems. The first one is... The first problem is the golden... 
+
+01:16:56 --> 01:18:13 
+
+Datasets are usually made by people. So, creating a golden dataset costs money. It takes time and effort, and that costs money. The second problem is, the bigger your dataset gets, the more times you’ll have to call the LLM. Imagine you have five models and you’re giving 50 LLM calls to each model. That’s 250 calls in total. Now, if instead of 50 questions, you ask 500, that’s 2,500 calls. So, you’re spending money on evaluation too, right? So, there has to be a budget for that as well, right? So yeah, 
+
+01:17:35 --> 01:18:41 
+
+You need to be careful about that too. But yeah, like I taught you, anything between 50 and 500 works fine. And new questions keep getting added. When you deploy, the questions your model fails on, you add those to your golden dataset. So yeah, that's how you make decisions. Since this is a classroom setting for now, I've brought 20 questions today. 20 really tough questions. Using a framework like DeepEval and... 
+
+01:18:02 --> 01:19:08 
+
+How do you decide when to manually create golden data? Tushar, I’m not going to answer that question today because it’s not the topic we’re covering right now. We haven’t even talked about deep evaluation yet, so there’s no point in discussing it now. When we do cover it later, the frameworks will definitely make things easier and more convenient. So when we get to DPI, I’ll teach you all about it. So friends, do you understand this setup? Now, I’ll show you step-by-step. I’ve already written most of the code, but I’ll run it at the end. 
+
+01:18:29 --> 01:19:41 
+
+Sure, I’ll show you. Okay? So you can watch and get a bit motivated. Alright, we’ll work step by step. I’ve written down the steps. I’m showing you now. Okay? It’ll be really nice. You don’t have to do much, just watch and observe. If you have any questions, just ask, alright? So, what are the steps? The very first step is you need a dataset. So what did I do? I didn’t stress much. I downloaded the data from Kaggle and placed it in the data folder here. Can you see it? These are the two files. 
+
+01:19:02 --> 01:20:21 
+
+Deliveries.csv. I've kept both Deliveries.csv and Matches.csv files here. Alright? Also, to keep things simple during the evaluation, I made a decision. We had data from 2008 to 2024 in the dataset. What I did was cut it down and kept only the data from 2020 to 2024\. I simplified the evaluation a bit because otherwise, it would have taken way too long. Okay? So, the dataset is clean. We'll be using all the IPL data from 2020 to 2024\. Got it? Now, next— 
+
+01:19:44 --> 01:21:03 
+
+So, what do we do in the second step? Right now, our data is in a CSV file. We need to take that data and load it somewhere. Where? Into a database. And which database will we use? SQLite. Now, I have a file here named db.py. If you check out this file, you'll see some pretty straightforward code. It looks like there are a lot of lines, but what we're actually doing is reading these two files and pulling four years’ worth of data to store it in a database. That’s it. So, keep in mind, when I run this file, 
+
+01:20:25 --> 01:21:41 
+
+This file named db.py will create a database here. ESPN Cricinfo already has this dataset. We're creating it on the fly. See, our dataset is ready now. Okay? It has data from 2021 to 2024, got it? There are two tables – Deliveries and Matches. Now we’ve loaded the data into the database, so we can run SQL queries on it. I think you all have understood this setup step as well. Now there's one very important next step—our database schema. 
+
+01:21:06 --> 01:22:23 
+
+We need to extract it. Basically, we have to know how many tables there are, what columns each table has, and what type those columns are. Can someone quickly tell me why we're doing this? Why do we need the schema? Just type it out fast. Why do we need the schema? Where will we use the schema? Guys, in the system prompt, right? Didn’t I show you right at the beginning, uh... did I show you here? Look here. This thing right here, don’t I have to provide it to the system prompt? I need to tell it which tables there are. 
+
+01:21:46 --> 01:23:00 
+
+It shows what columns are there and their types. I need to send this info to the LLM every time, so I have to extract it first. So, what do we do next? We need to extract the schema into a file. I've written code for that too. Like I said, it’s simple code. If you want, you can check it out—it’s called Schema Extractor. The basic idea of this code is that it inspects your database, generates the schema from it, and saves it to a file. Got it? Again, I'm not going into the details of the code. 
+
+01:22:23 --> 01:23:41 
+
+You can just go and check the code. So, I’m running this Python 3 script called schema\_extractor.py. See, a new file will be created here. Look, schema.sql, and it contains the schema. There are two tables, and all the columns along with their types are gathered in one place. We’ll load this, alright? So, is this step clear? We’ve completed it too. I’m marking the steps we’ve done with a checkmark. Now comes the most important part—step number four, where we need to create a golden data set. Ideally, that is. 
+
+01:23:11 --> 01:24:21 
+
+You should do this manually. But I definitely got this done using an LLM. I told it to come up with a set of really tough questions. Even though that’s not the best way to go about it. You should include some easy questions too. But since I had to show you guys which model performs better and which one doesn’t, I created a set of 20 hard questions. Got it? And of course, I had to run them to check if those queries worked properly with my database. So, I made a file for that and... 
+
+01:23:43 --> 01:25:01 
+
+The file is called the Golden Dataset Generator. If you look inside, you'll see that each dictionary represents a question. Got it? Let me show you. For example, this is a question: "What’s the average number of runs scored per match?" That’s the question, and this is its corresponding query. Now imagine this was written by a data analyst. Okay? I’ve also labeled it as a hard query. Right? And I’ve created about 20 queries like this. Alright? Now, what the code below does is that when you run this file, then this... 
+
+01:24:26 --> 01:25:38 
+
+All the queries will run in our database and it'll tell us whether the queries ran successfully or not. So, if any query is wrong, an error will pop up. From this, we can figure out if there's a problem with the golden data set. So what I'll do is quickly write Python 3 golden data set generator.py and run it. See what it's doing? In the background, it's running all the queries and letting us know that all 20 out of 20 queries passed. Here, we're not checking if the answers are correct; we're just checking if there are any SQL errors. 
+
+01:25:05 --> 01:26:15 
+
+The queries are at least properly formed, right? So we've already checked that. That means we have 20 queries. Now, what do we need to do? We just have to put these queries into a CSV file. That will be our golden data set. For that, I have a file named "make golden data set." Its job is simple: it goes to the golden data set generator file, extracts the 20 queries from there, and creates a CSV file. So basically, all I have to do is run Python 3 make golden data. 
+
+01:25:38 --> 01:26:51 
+
+Set dot pie. Look here, a new file has come called "golden hard dot csv." If you go here, you’ll see that it has those same 20 questions. The first question is, "What’s the average number of runs per match?" Next to it, you’ll find the golden query. Besides that, we’ve added some more info. Like what’s this 1? It means the number of rows. How many rows we’re expecting. And we also show whether the query is order sensitive or not—like limit, order by descending, or order by ascending. 
+
+01:26:17 --> 01:27:32 
+
+Is that particular query really needed or not? So, like in this special query, there’s a “false” keyword. That means there’s no “order by” clause used here. Why is that clause important? We’ll talk about that later. But anyway, what we did in this step was not just create our golden data set, we also verified it by running all the queries to make sure everything was working perfectly, and finally we saved it in CSV format. So, out of 12 steps, we’ve completed 6\. Does anyone have any questions about the whole flow so far? Let me quickly review it: Data... 
+
+01:26:53 --> 01:28:12 
+
+I’ve got that, put it into the database, and extracted the schema. We created the golden data set. So, what did we do when making the golden data set? First, we used the LLM to generate the golden data set. Then we ran it to see if everything was working fine. Everything ran smoothly, so we saved it as a CSV file. Now, what are we going to do? We’re not going to test the code on five models right away. What do we do first? We run the entire flow once. What’s the full flow? From the golden data set, we’ll pick a question. Let’s say Q1, and then we’ll send that out. 
+
+01:27:33 --> 01:28:49 
+
+We'll send a query to an LLM just to check if we get a SQL query back. That's all we'll test. From this, we'll know if our setup is working properly so far. By the way, a quick question. We need to test five models: one from OpenAI, one from Anthropic, one from Grok, and probably two Chinese models. Each of these models has a different API – OpenAI's is different, Anthropic's is different, Grok's is different. So, what should we do? Write separate code for each, or...? 
+
+01:28:11 --> 01:29:25 
+
+Is there any other solution nearby? Is there a place where we can get all five models in one spot? Friends, do you know of any platform or service where we can find all the models in one place? Perfect, Sourav nailed it. I think you’ve heard of this platform before. OpenRouter is an awesome platform. Through it, you can use any model you want. You can use its API too. For example, if you need KMI K3, it’s available. Need Terra? You got it. Need Sonnet? That’s there too. 
+
+01:28:53 --> 01:29:59 
+
+Awesome platform! And the best part is it directly integrates with LangChain. So just like you’ve learned to use Chat OpenAI in LangChain, you can also chat with any model using Chat OpenRouter. That’s why we’re going to use OpenRouter for this special demo. The cool thing is it even gives you some free credits, so even if not everything, you can at least try out a few models easily. You can test one or two models without any hassle. It gives you full accuracy... 
+
+01:29:19 --> 01:30:38 
+
+It will give accurate results. I did it myself today. But to run all of them, we had to spend some money—around 5 dollars or 500 taka. So, for this special demo, we’re using Open Router. We have a file called first\_test here. What’s this file for? We just need to make one change: import load\_env from dotenv and then run load\_env. I won’t be using an API key. And do I need to provide the API key anywhere else? 
+
+01:30:06 --> 01:31:19 
+
+Need it? Alright. So, what are we actually doing? We're picking a model called GPT-4o, which is an OpenAI model. It's not our main candidate. We're just using it to test things out. To check if our flow is working properly. What will it do? It'll take a question and send it to the model, and through Chat Open Router, we'll just verify if we're getting the right SQL. That’s it. We just want to test the whole flow once. So what we'll do is, we'll simply... 
+
+01:30:42 --> 01:32:09 
+
+I'll write python 3 first\_test.py. See, this is the question we asked, and this is the answer we got. It's just an SQL query—nothing else. That means our system or code flow will work correctly when we use it later. So, this was just a test. It wasn't absolutely necessary. So what did we do now? We checked the flow. Is that clear? So far, I don’t think there’s any problem. Now comes step number 8: Pick Candidate Models. 
+
+01:31:31 --> 01:32:46 
+
+We've created a file for this. Here, you’ll find a file named model\_openrouter\_slug. In it, we’ve made a list with five tuples. Each tuple has a model name and the corresponding slug from OpenRouter, which is important when hitting the API. So, if you go to OpenRouter and check for Sonnet 5, you’ll see exactly what I’ve written here. I did this for each one. 
+
+01:32:10 --> 01:33:28 
+
+I searched for models. If I had to do ten instead of five, I would've looked for all ten models. I’d find their official names as listed in Open Router and put them here. Got it? So, this became my kind of model database. That’s step number eight. Hope that’s clear. Now comes a very important step—step number nine: creating an evaluator. Basically, we need to come up with a rule, an algorithm, that lets us compare both of our results. What did we say? On one side, we have the generated SQL... 
+
+01:32:50 --> 01:34:05 
+
+I’ll run the query on the database. On the other hand, I’ll also run the query written in the golden dataset—that is, the query the data analyst wrote. Running both will give us two result sets. We need to compare these two to see if they’re the same. If they do match, it means the model generated the correct query. That was our main discussion. So, for this whole process, you need to write some logic. You can find that logic in this file. There’s a lot of code in evaluator.py, but to put it simply, this code takes in two data frames... 
+
+01:33:30 --> 01:34:47 
+
+This is the golden data frame. When did we get this data frame? When we ran the golden query on the database. And when did we get the generated data frame? When we ran the generated query on the database. Inside this function, we compare these two, and I wrote a lot of logic for the comparison. Let me quickly explain the logic to you. Suppose you have table 1 and table 2\. You need to compare these two to see if they are the same or not. The first thing you check is whether both tables have the same number of rows. 
+
+01:34:10 --> 01:35:31 
+
+No. Think about it yourself—if two tables have a different number of rows, can they really be the same table in an SQL result set? What do you guys think? Suppose you have two tables and you search for the top five batsmen. One table shows five rows, the other shows three. Obviously, the query that returns three rows is wrong, right? So, you’d first check the number of rows, and then you’d... well, what you’d basically do next is normalize the values in both tables. Normalize means... 
+
+01:34:52 --> 01:36:11 
+
+This isn't the kind of normalization I mentioned earlier, like min-max scaling. Normalizing here means, for example, if in one place you have a decimal value like 2.0, and in another place you have an integer 2\. In one table there's 2.0, and in another table at the same spot there's 2\. You want to treat these as the same because you don't want them to be seen as different—that would mess up your query. So you'd normalize them. Or say you get 2.999 in one place and 2.99 in another—you know these should be considered the same too. So you'd normalize these as well. That's the kind of stuff we're talking about. 
+
+01:35:32 --> 01:36:57 
+
+We've done the whole thing in the evaluator.py file. In this file, the code first checks if the rows are equal or not. If they're not equal, it stops right there. But if the rows are equal, then we normalize all the values. We're doing several things here. After that, what we do is sort the values in both tables by their rows. That way, table one is sorted. Then, we do the same for table two. And then, what do we do? We compare the two—if the values are the same, then the tables are considered equal. And if the order matters... 
+
+01:36:18 --> 01:37:34 
+
+So, like, by the way, yeah, we start by sorting first. Sorry, I got a little confused there. Let me say it again. First, you check if both tables have the same number of rows. If they do, then what did you do next? You normalized all the values inside the tables, right? Then, you arranged the values from both tables in this way, writing them as tuples inside a list. After that, what do you do? You sort these values, okay? So, these values get sorted, and you also sort the second table below. 
+
+01:36:57 --> 01:38:10 
+
+And once both tables are sorted, you’ll compare them to see if the results are exactly the same. We do this because sometimes the order might change. A value might be in the first row in one table but show up in the second row in the other. This can happen due to slight changes in the query. So, we sort them to make a fair comparison. However, if the order matters—which we can find out from our golden query or golden dataset—we make sure to specify that order for that query. 
+
+01:37:31 --> 01:38:41 
+
+Whether it's important or not. If the order matters, meaning there's an 'ORDER BY' clause, then we won’t do sorting; instead, we’ll compare directly. If they match without sorting, it means both used the correct 'ORDER BY' clause. Otherwise, it’s false. Got it? So we check for these cases, plus a couple of other things. It's already 10 o'clock, so I won’t go into too much detail now. Just understand that in this file, evaluator.py, we put in a lot of effort so that... 
+
+01:38:03 --> 01:39:16 
+
+If you want to compare two tables, you can do it properly and get the right results. Got it? So in evaluator.py, you’ll see exactly these things. I know this part might seem a bit rushed to you, but you’ll get the code. You can check it out line by line using Claude. You’ll understand it. Just ask it to summarize the logic. You’ll get it. Alright? So, let’s get back— we have an evaluation logic that lets us say the generated... 
+
+01:38:36 --> 01:39:52 
+
+Is the query giving the right results or not? Now, only the last part is left, which is to orchestrate the whole logic. And this is the final file I want to show you — main.py. So, what's the job of main.py? Well, it loads the models. There are five models. It loads them all. Then it runs the golden dataset on each model, generates SQL, runs that on the database, and also runs the golden query on the database. After that, it uses evaluator.py to assess the results and logs or collects all the scores in one place. That's the whole process. 
+
+01:39:13 --> 01:40:22 
+
+Is the file important? This is schema.sql, because it’s what we use to create our system prompt. The golden dataset—definitely can’t work without it. The model open router slug helps us know which models to run, and from evaluator.py, we figure out if our results are correct or not. This exact flow or process is written here. You just need to check what we’re doing inside this function: loading the schema, loading the golden dataset, connecting to the database, and then... 
+
+01:39:43 --> 01:41:04 
+
+For each model, we run a loop, and inside the loop, what are we doing? We're just calling the model. We're fetching the SQL, executing it, and then calling the evaluate function that's in this file. We're calling that function, which tells us whether the result matched correctly. And yeah, we're logging everything else. That's basically it. So without any further delay, all we have to do now is simply run the 'main.py' file, hit enter, and the process will start. 
+
+01:40:35 --> 01:41:52 
+
+Alright, so here’s the deal—there’s a problem. Our file is named 'golden.hard' here, but in the code, we’ve assumed a different file name. So, I’m going to rename it. I’m turning it into the golden data set that our code expects. Let’s run it one more time. And now, look guys, the evaluation has started. First up, we’re working with 5.6 tera. It got the first question right. Okay, a match means that the query generated and the query result from the golden data set matched. It failed the second one, so... 
+
+01:41:14 --> 01:42:27 
+
+There’s a mismatch happening. The third one has been matched. And now, for GPT 5.6 tera, this is how it’s going to be with 20 questions, and the same will continue with every model after that. Eventually, we’ll get our results. Let’s wait and see. There’s really nothing else to do but wait. So if you have any questions at this stage, feel free to ask. I’ll be waiting. So far, GPT 5.6 tera’s performance is looking good. We’ve evaluated seven or eight questions, and out of those, only one has been wrong so far — that was the second question, Varun. 
+
+01:41:47 --> 01:42:59 
+
+Yes, definitely use these AI tools. If you want, you can even make a simpler version. Writing the code by hand isn’t a big deal. The whole project is pretty straightforward. If you get the logic, all you’re seeing here is some extra code and comments because I had the code generated myself. But it’s not difficult. It’s really easy to understand. At your current level, don’t stress about understanding the code line by line. Just try to get what the whole file is doing, what the function does. If you can grasp that, you’re in control. Think of it that way. Take a look. 
+
+01:42:20 --> 01:43:33 
+
+Guys, it failed on question number 10 and also on question number 11\. That’s because these questions are really tough. I called them tough because they’re genuinely complicated. So far, it’s failed on three questions. Everything else is fine. GPT’s at 5.6 terabytes. Meanwhile, you can go ahead and ask your questions because I won’t be able to do anything right now. What’s on the screen will load slowly, and this will happen with all five models. So, you’ll have to wait at least another 10 minutes. In the next classes, will we do a proper end-to-end text-to-sequence project? 
+
+01:42:52 --> 01:44:11 
+
+Can this include complex joints, reasoning, and stuff? Saurav, the goal of this course isn’t to create projects. It’s about evaluating projects. So, you can’t actually make projects in this course. Most of the time, I’ll bring something I’ve already made, and then we’ll test it. We can’t build projects in the LLM EVs. That’s not what this course is for. So far, everything’s going smoothly. Out of 18 questions, four were wrong. GPT 5.6 scored 80%. Won’t this be part of the evaluation course? We can do that, but where’s the opportunity for it? 
+
+01:43:32 --> 01:44:49 
+
+You guys have six classes a week, so you’ve gotta make the most of that chance. Honestly, it’s not that tough. You can do it—I’ll just teach you the basics. By the way, who’s here from K3? Anyway, in case you didn’t know, Munshot AI just launched a new model recently, and it’s got 2.7 trillion parameters. People say it’s pretty close to Fable 5, but costs only about a third as much, and it’s been making waves in the US stock market. That’s because such a powerful frontier model came straight out of China, called Open Weights (not exactly open source, but close). 
+
+01:44:11 --> 01:45:26 
+
+Alright, let’s see how the others perform. I have high hopes for this model. Let's find out if it can beat GPT 5.6\. Look here, in question six, there’s a SQL error. Do you know what that means? The SQL it generated has a mistake in it. So it’s not about right or wrong; it’s a syntax error. You can see it right here. That’s not good. Is normalization generally better than just putting everything in one table? Why is normalization usually preferred? Won’t it increase the chance of errors when generating SQL since... 
+
+01:44:47 --> 01:46:02 
+
+The queries will need multiple joins, so creating the SQL queries will get more complicated. Which normalization are you talking about? The one we applied on the LLM leaderboard or the one we just applied on the data? It's performing really poorly. K3 threw SQL errors on all three questions. There's that famous saying, "Chinese goods." Oh, are you talking about database normalization? Is it usually better to normalize instead of keeping everything in a single table? Why is normalization generally preferred? Does it affect SQL generation and... 
+
+01:45:21 --> 01:46:38 
+
+Will increasing the courier's error rate help? Focus on what’s actually needed. For analysis, denormalized tables are usually preferred. Obviously, if the whole point is to analyze, you’d go with denormalized tables. You normalize for transactional databases. Yeah, teams like ESPN and Cricinfo, I’m pretty sure they’ve already normalized their data. The data will be kept denormalized. Normalization works well for transactional databases, and denormalization is better for analytical databases. There are even specific terms for this. 
+
+01:45:57 --> 01:47:14 
+
+Yeah, I don't exactly remember. It's something like OLTP, OLAP—terms like that. Online Transaction Processing, Online Analytical Processing. And you know what I've noticed? The KMI K3 is really slow. Have you guys noticed that? Maybe it's a big model, and also it's a reasoning model. I haven't changed any reasoning settings. So it's very likely that it's taking a lot of time because of the reasoning. It's a slow model. This model might have latency or delay issues. Plus, it’s not performing that well either. 
+
+01:46:33 --> 01:47:46 
+
+No. So, I don’t think it can do it. Look, this is a great example to understand. If you see an amazing model topping the leaderboard, that doesn’t guarantee it will work just as well for your own task. It’s a really good example. The headline of the whole news is about KB K3, but when we applied it ourselves, see what happened. It’s slow and doesn’t perform very well. So this is a valuable lesson you saw in practice. The reviews for K3 on Reddit aren’t great, obviously. So, the reason is clear. 
+
+01:47:06 --> 01:48:18 
+
+People have probably tested it in their own way. Maybe they've done some custom evaluations. And they're not getting it right. Look, this is really bad. I think the accuracy is coming out to be around 10-50%, right? And two more questions, let’s see. We could have measured latency, we could have seen how much time the entire activity took, but I didn’t write that code—I’ll do it tomorrow. Not five, but six sequence errors have come up. Besides those, I’m seeing two mismatches. Probably the accuracy is around 50%, for a frontier model at this scale. 
+
+01:47:41 --> 01:48:58 
+
+This is really bad. 2.7 trillion parameters is no small thing. It got 55% right, answering 11 questions correctly. Grok has arrived. Guys, I’m getting bored. I could have run this from home. But I thought doing it face-to-face would be more exciting. Now it feels like it’s taking way too long. Grok is definitely faster than GPT-3\. It’s faster and so far no errors. Yeah, Grok nailed the second question correctly. Did both of them mess up the second question? Yeah, number 2 on our golden data set. 
+
+01:48:19 --> 01:49:40 
+
+GPT also failed the question, and so did KMI CK3, but Grok managed to get it right. Honestly, there haven't been any errors so far. I always feel Grok is seriously underrated. And you should never underestimate Elon Musk. Even with brutal questions... Yeah, that brutal one, like question 9 or 10, there was a mistake earlier. Is it possible it won’t make a single error? Alright then, let’s hear what the commentators say first. Okay, you all saw that live too. Guys, there are two more models left. But I’m hoping Minimax will be a bit faster. What else was there? 
+
+01:49:01 --> 01:50:24 
+
+The fifth model, I can't remember if it was a sonnet? Yeah, a sonnet. It'll be faster than the others because, I don't know how many parameters it has, but it's definitely smaller compared to the ones above, so it has to be quicker. Is GCC 4.5 the latest version of GCC, or is there a newer generation? I haven't really kept track. What's the newest version of GCC? Does anyone know? Yeah, you there! And project managers don’t handle this. AI engineers do it because it's pretty technical. Then you pass the report to the project manager, and they make the final call. 
+
+01:49:42 --> 01:51:01 
+
+You’ll be able to do it. But it'll take a lot more input from your side. Guys, this turned out amazing. So far, only two mistakes. That means it’s about 90% accurate. And it’s fast too, right? Yeah, it’s quick. How much did Grok cost? Let me quickly check. Grok cost 250,000\. That’s about half compared to Terra. Way less than KMI-3 too. So far, this is clearly the winner. Yeah, it’s at 90%. Oh, look at Sonnet go—so fast! Already finished seven questions. Let’s see how it handles the tough ones. 
+
+01:50:27 --> 01:51:52 
+
+What’s up with Sonet? Sonet’s actually a good model, and by the way, this is Sonet 5\. So, it’s gonna be like the previous generation Opas. Oh, it messed up two questions too. It’s definitely gonna make another mistake in the brutal section. But it’s really fast. I think out of the three models so far, this one’s the quickest. If you’ve noticed, the fastest yet. You can clearly see it’s 85% nice. How much does Sonet cost? Sonet is 284\. Gurkha is still cheaper. Oh, here comes our dark horse. Oh wow, it made a mistake on the second question already. What was the second question, anyway? 
+
+01:51:14 --> 01:52:28 
+
+Gotta check it out once. So far, three models have messed up on that. The tenth and eleventh too. Those were actually brutal questions. I mean, I made them really tough. Alright folks, this is the last one. Once this is done, we'll wrap up the class. I know it took a bit longer than usual. But I feel like we covered a lot today. We discussed a ton. It really feels like we’re coworkers. Working for some company and wrapping up a project today. That’s exactly how it feels. Ziki, faster than Minimax. Yeah, I think Minimax should be in third place. 
+
+01:51:51 --> 01:53:04 
+
+Sure. The Mini Max is gone, Chinese models are bringing in Chinese stuff, and there’s this SQL error. Yeah, yeah, you’re right. Not bad, since Sonnet’s latency is pretty good, we can push a bit harder for an extra 25K. This is the kind of discussion we need. The Mini Max is gone, meaning all three in a row are gone. These Chinese models are throwing SQL errors, but the American models aren’t—at least their syntax is correct. But these guys lose the syntax halfway through. Are they writing in Mandarin or what? Are they using their own version of SQL? 
+
+01:52:24 --> 01:53:35 
+
+They've banned everything, so I’m just going to make my own. Only seven questions left. Anyway, I think I’ve got the hang of it. Alright friends, what do you think? Who’s the winner, who would you pick? Elon, obviously. Anyway, this is a small dataset. Ideally, it should be bigger. With 20 questions, each one literally counts for 5%. The dataset should’ve been bigger. But I think Grok would still come out ahead even with bigger questions or a bigger dataset. Also, you can run it multiple times on the same dataset, because they... 
+
+01:52:56 --> 01:54:32 
+
+There’s no connection between them; each API call is independent. So, you'll get even more statistical proof that after running this entire evaluation five times, GRK still scored the highest. You can do this for all five runs on average too—it’ll cost a bit more, but you can be confident that after five test runs, we’re getting the same result. Just the last two questions left. I think about five or six questions were wrong here. 65%—that’s your final result, folks. The worst was K3\. 90 and 85, so basically, it’s GRK. 
+
+01:53:53 --> 01:55:09 
+
+And it's about Sonnet, right? Because Tera is really expensive. Like, Tera is super pricey, isn't it? So why would we spend on that? That's why the question is between Grok and Claude (or Sonnet), since their costs are pretty similar. Check their indexes too—they were about the same. In terms of speed, throughput says Grok is faster, but from our experience, Claude was quicker. Sonnet’s API reliability with Anthropic is a bit better. So from that angle, you might want to give Sonnet a slight edge. Just saying. 
+
+01:54:33 --> 01:55:51 
+
+Make the call, guys—it’s totally up to you. We’ve got two finalists: Grok 4.5 and Claude Sonnet 5\. Both are    solid options. You decide what to do. I’m leaning a bit towards Sonnet because I find that company more reliable. So their API and everything else should be more dependable than Grok’s. Grok has a bit of Elon’s personality in it, which makes it seem less reliable to me, so I’ll probably go with Sonnet since it feels more stable in that regard. 
+
+01:55:10 --> 01:56:24 
+
+Model. But yeah, it’s up to you to decide. We can also do voting—companies often vote when they can’t make a decision. Now, let me know if you have any questions. That’s it for today’s session. We’ve achieved what we set out to do at the start. There was maybe one thing done a bit rushed—that was the explanation of the code. I tried to cover everything in two hours. You’ll get the code tomorrow. Try to work on it yourself a bit, give it a shot. This whole custom eval... 
+
+01:55:43 --> 01:56:48 
+
+Go ahead and try it out. With other kinds of applications too. Text to SQL is just one thing. There could be other stuff as well. So give it a shot, alright? Once you try it, you’ll really get a deep understanding. Got it? I’ve only got one minute left, so if you have any questions, go ahead. In the future, we can do the same kind of work with system design. That’ll be really valuable. Before class, we can prepare a bit so we can discuss it well. Yeah, young man, there’ll definitely be case studies in system design. AI. 
+
+01:56:09 --> 01:57:20 
+
+What's our next course after Security? Sorry Upendra, I haven't created the GitHub repo yet. I've been working on my local machine all this time. Unfortunately, you'll get it tomorrow. Sorry about that. I still haven't finished it. I have to head home now. Alright, see you in the next class then. This part about Model Evals is done, okay? Let me quickly say it again. This section, we've wrapped it up—the Model Evals part. Got it? The benchmarks are done too. You've also learned how to run custom evals. Next, we'll move on to Applications. 
+
+01:56:42 --> 01:57:07 
+
+Let's focus on evals. You've already learned how to select a model. Now, we'll see how to do the application. Alright? So, guys, I'm wrapping up the session now. See you in the next one. Bye, good night.

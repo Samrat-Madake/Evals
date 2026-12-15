@@ -1,0 +1,190 @@
+You can integrate **MLflow into your existing DeepEval pipeline without changing your retriever, evaluation metrics or Groq judge model.**
+
+DeepEval calculates the scores, and MLflow stores, tracks and visualizes them.
+
+Golden Dataset
+
+Retriever
+
+**DeepEval + Groq**
+
+Contextual Recall & Precision
+
+Evaluation Results
+
+**MLflow Tracking**
+
+Metrics · Parameters · Artifacts
+
+MLflow Dashboard
+
+## **1. Install MLflow**
+
+From your project root:
+
+```
+uv add mlflow
+```
+
+## **2. Start the MLflow server**
+
+Open a separate terminal:
+
+```
+uv run mlflow server --host 127.0.0.1 --port 5000
+```
+
+Open [http://localhost:5000](http://localhost:5000?utm_source=chatgpt.com) in your browser.
+
+Keep this terminal running while executing your evaluations.
+
+## **3. Create a reusable MLflow tracking module**
+
+Since you already separated your judge model into `model/get_model.py`, follow the same modular approach for tracking.
+
+```
+RAG Eval/
+├── data/
+├── goldens/
+├── model/
+│   └── get_model.py
+├── src/
+│   └── retriever.py
+├── evals/
+│   ├── harness.py
+│   └── retriever.py
+├── tracking/
+│   ├── __init__.py
+│   └── mlflow_tracker.py     # New
+├── .env
+└── pyproject.toml
+```
+
+### `tracking/mlflow_tracker.py`
+
+```
+import mlflowfrom collections import defaultdictdef setup_mlflow(experiment_name="RAG Evaluation"):    mlflow.set_tracking_uri("http://127.0.0.1:5000")    mlflow.set_experiment(experiment_name)def log_eval_results(result):    scores = defaultdict(list)    passes = defaultdict(list)    detailed_results = []    for test in result.test_results:        for metric in test.metrics_data:            name = metric.name.lower().replace(" ", "_")            if metric.score is not None:                scores[name].append(metric.score)                passes[name].append(int(bool(metric.success)))            detailed_results.append({                "query": test.input,                "expected_output": test.expected_output,                "retrieval_context": test.retrieval_context,                "metric": metric.name,                "score": metric.score,                "success": metric.success,                "reason": metric.reason            })    for name, values in scores.items():        mlflow.log_metric(            f"{name}_avg",            sum(values) / len(values)        )        mlflow.log_metric(            f"{name}_pass_rate",            sum(passes[name]) / len(passes[name])        )    mlflow.log_metric(        "total_test_cases",        len(result.test_results)    )    mlflow.log_dict(        {"results": detailed_results},        "evaluation_results.json"    )
+```
+
+This module extracts DeepEval results and logs average scores, pass rates and detailed test results to MLflow.
+
+## **4. Modify your existing&#x20;**`evals/retriever.py`
+
+Add these imports:
+
+```
+import mlflowimport timefrom tracking.mlflow_tracker import (    setup_mlflow,    log_eval_results)
+```
+
+Initialize MLflow:
+
+```
+setup_mlflow("RAG Retriever Evaluation")
+```
+
+Now replace your existing `evaluate()` section with:
+
+```
+hyperparameters = {    "retriever": "retriever_classic",    "embedding_model": "YOUR_ACTUAL_EMBEDDING_MODEL",    "chunk_size": 1000,    "chunk_overlap": 150,    "top_k": 5,    "judge_model": JUDGE_MODEL.get_model_name(),    "golden_set": GOLDEN_PATH,    "threshold": THRESHOLD}with mlflow.start_run(run_name="retriever_classic"):    # Log configuration    mlflow.log_params(hyperparameters)    start_time = time.perf_counter()    # Run DeepEval    result = evaluate(        test_cases=test_cases,        metrics=metrics,        hyperparameters=hyperparameters,        async_config=AsyncConfig(run_async=False)    )    # Log evaluation duration    mlflow.log_metric(        "evaluation_time_seconds",        time.perf_counter() - start_time    )    # Log DeepEval results    log_eval_results(result)return summarize_by_metric(result)
+```
+
+Keep your existing `AsyncConfig` import and the rest of your code unchanged.
+
+MLflow provides these tracking APIs specifically for organizing experiments, recording metrics, parameters and output files.&#x20;
+
+[image](https://www.google.com/s2/favicons?domain=https://mlflow.org\&sz=32)
+
+MLflow AI Platform+1
+
+
+
+## **5. Run your pipeline**
+
+**Terminal 1 — MLflow server**
+
+```
+uv run mlflow server --host 127.0.0.1 --port 5000
+```
+
+**Terminal 2 — Evaluation**
+
+```
+uv run python -m evals.retriever
+```
+
+Now open [localhost:5000](http://localhost:5000?utm_source=chatgpt.com) and select the `RAG Retriever Evaluation` experiment.
+
+## **6. What will your dashboard contain?**
+
+**RAG Retriever Evaluation**
+
+Illustrative MLflow experiment
+
+Contextual Recall
+
+# **0.84**
+
+Contextual Precision
+
+# **0.78**
+
+Test cases
+
+# **15**
+
+Evaluation duration
+
+# **62.4s**
+
+**Parameters**
+
+| Parameter     | Value        |
+| ------------- | ------------ |
+| Retriever     | Classic      |
+| Chunk size    | 1000         |
+| Chunk overlap | 150          |
+| Top K         | 5            |
+| Judge         | GPT-OSS-120B |
+| Threshold     | 0.7          |
+
+**Artifacts**
+
+evaluation_results.json
+
+Example scores only, not your actual evaluation results.
+
+## **7. Comparing multiple retrievers**
+
+Every time you run your evaluation, MLflow creates a separate run under the same experiment.
+
+**Experiment: RAG Retriever Evaluation**
+
+Example comparison across three runs
+
+Contextual Recall
+
+Contextual Precision
+
+00.250.50.751ClassicHybridReranked
+
+Hypothetical results
+
+You can also compare different chunk sizes, embedding models, top K values and judge models without changing your tracking module.
+
+## **8. Important MLflow functions**
+
+| Function             | Purpose                            |
+| -------------------- | ---------------------------------- |
+| `set_tracking_uri()` | Connect to MLflow server           |
+| `set_experiment()`   | Group related experiments          |
+| `start_run()`        | Start an individual experiment run |
+| `log_params()`       | Store configuration                |
+| `log_metric()`       | Store numerical scores             |
+| `log_dict()`         | Store detailed JSON results        |
+| `log_artifact()`     | Store files and reports            |
+
+**No changes are required in&#x20;**`get_model.py`**&#x20;or your actual retriever implementation.**
+
+This integration uses manual metric logging, not MLflow's own evaluation engine. DeepEval remains responsible for all score calculations.
+
+I haven't executed this against your local DeepEval version. Also, replace the embedding model placeholder with your actual model name. The logged evaluation duration measures DeepEval execution, not retrieval latency, which should be measured separately when comparing retrievers.

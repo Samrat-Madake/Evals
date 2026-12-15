@@ -1,0 +1,327 @@
+00:00:00 --> 00:01:18 
+
+Now, the next topic we're going to study is really important. Got it? Let's read it. Let's start with the next topic. Okay? So yeah, up until now, we've learned that we need to create multiple LLM evaluations. Now we're going to study a very important topic called Methods, or LLM Eval Methods. Basically, we're going to learn about which method the eval pipeline you create will use. Alright? So, look here, there's a definition written: An LLM Eval Method is the mechanism you use to decide whether an LLM's output is good. 
+
+00:00:46 --> 00:02:04 
+
+Not at all. The actual procedure takes an output and makes a judgment about it. So why do we create an evaluation pipeline? We build an evaluation pipeline to find out whether a component, workflow, or application is working correctly or not. But what makes the evaluation pipeline effective? Our method. Got it? Basically, whenever you create an evaluation pipeline, it will include one of these three methods. The first is the programmatic or deterministic method. The second is... 
+
+00:01:29 --> 00:02:52 
+
+Human or human method. Basically, a person does the evaluation, and the third one is model graded, or you can call it LLM graded. Got it? To put it simply, it means who’s running the evaluation pipeline you built? That’s what we’re talking about here. Is it a program running it? Is it a human running it? Or is it an LLM running it? These are the three options. Nothing else. Okay? Do you remember in the last class, I showed you an LLM eval pipeline? 
+
+00:02:13 --> 00:03:29 
+
+I showed you this before, maybe you remember. I walked you through this pipeline and also shared a use case. Do you recall how we, as AI engineers at Zomato, handle incoming emails? Whenever an email comes in, we send it to an LLM, and the LLM classifies whether it's related to billing issues, technical problems, or something else. So basically, billing, technical, or general issues. We built this application for that. Does anyone remember which evaluation method we used for these three categories? 
+
+00:02:54 --> 00:04:09 
+
+Which evaluation method did we use among these three? Anyone remember? We discussed this in the last session. First, we understood that in this whole situation, we need to measure the accuracy—how precisely we can classify. So, who was calculating that accuracy? Right? We did that using Python code. So basically, you can say it was programmatic. Got it? So, what I’m saying is, whatever evaluation pipeline you create, it has to be one of these three. 
+
+00:03:31 --> 00:04:51 
+
+Something will execute or perform a task. It could be done by a program, a person, or a model like an LLM. So, in today’s class, I’ll give you one example of each of these three. I’ll show an example of three different types of pipelines. Alright? I know I’ve given a programmatic example before, but today I’ll share a more relevant one. Okay? So, let’s get started. First, let’s talk about an eval pipeline that uses a programmatic approach. We’re discussing an eval pipeline whose evaluation method is... 
+
+00:04:13 --> 00:05:28 
+
+Programmatic or what was written with it? Deterministic programmatic. Got it? For example, we thought about creating a RAG chatbot for Campus X. So if any user comes, they can interact with our chatbot and get help, without us having to manually reply via email. Alright? And I thought we need to build this chatbot really well. So, I’m going to set up all kinds of evaluation pipelines for it. So first of all, I thought that... 
+
+00:04:51 --> 00:06:10 
+
+Let's start by building an eval pipeline at the component level. So first, I focused on the retriever and thought of designing an eval pipeline specifically for it. Got it? What does the retriever do? As soon as any question reaches the retriever, it fetches the most relevant documents from the vector database. That's its job. So now, what do I need to do? I have to test whether this retriever is working correctly. I need to create a pipeline to do just that. Okay? And that pipeline, we will build exactly like this— 
+
+00:05:28 --> 00:06:42 
+
+We’re going to build it using flows, alright? So the very first thing we need to do is set our task and target. What's our task? To make sure our retriever works correctly. And what's our target? A single component — the retriever. Got it? Next, we need to decide on a success criterion — how we’ll know if our retriever is actually working properly. So guys, you’ve probably already seen it on the screen, but can anyone tell me if the retriever is working the right way or not? 
+
+00:06:03 --> 00:07:18 
+
+How do we measure it? I just told you what it means for a retriever to work properly. So how do we measure that? Let me tell you. The answer is this metric here. It says "Recall at K." Let's read the definition together: Out of all the correct items available, how many did the system manage to find in its top 'K' results? Do you understand this line? Look at this. Imagine this is a question: What are the prerequisites for the ML course, and... 
+
+00:06:43 --> 00:08:12 
+
+What’s the deal with the time? So here’s what we did: we broke all our campus exam documents into chunks and stored them in a vector store. Now, for this question, we already know the right answer is hidden in documents 1001 and 1003\. In other words, which two documents have the exact answer? Document number 1001 and document number 1003\. Now here’s what happened: when I sent this question to my retriever and asked it to find the top 5 documents (k=5), it came back with these documents: 1001, 102, 104, 105, 106\. So now... 
+
+00:07:35 --> 00:08:53 
+
+Can you tell me what the recall is in this specific situation? Can anyone say? What’s the recall based on this definition? You can easily figure it out. These are my correct documents, and these are the documents I retrieved. So, can you calculate the recall? Read this definition: Out of all the correct and relevant items available, how many correct documents are there? Two. How many did the system find in its top 'k' results? Only one. So, the answer is 1/2, meaning my recall is 50%. Ideally, what should it be? 100%, or even more than 100\. 
+
+00:08:16 --> 00:09:31 
+
+It can’t be less than zero. So that’s what recall@k means. Therefore, if you want to check whether any retriever is working correctly, calculating its recall@k is a great way to do that, which I just showed you how to do. There’s also more to it—like precision and rank—you can calculate those too. But for now, let’s keep things simple and focus on what our success measure is: recall@k. Got it? Up to this point, do you understand what we’re doing? We are... 
+
+00:08:58 --> 00:10:22 
+
+We’re evaluating the retriever. And to measure its performance, we decided to calculate its recall as our success metric. Next, we needed to create a dataset. So, we made one that you can see on the screen right now. This is the dataset. In it, we’ve selected between 50 to 100 questions that users might ask in the future when our chatbot goes live on the website, okay? We included all kinds of cases here—edge cases, tough questions, easy questions, and random ones—to make a well-rounded dataset. 
+
+00:09:41 --> 00:11:00 
+
+We gave it a shot. These are the questions, and then we brought in an expert. We told them to take a question, look at it, and search our vector database to find which document actually holds the correct answer. So, in a way, we're creating our golden dataset here. Okay? We did this for about 50 to 100 questions. Our dataset was ready. Up to this point, any issues? Is everything clear? Now, here’s what we did next—we set up an evaluation method. 
+
+00:10:21 --> 00:11:42 
+
+The evaluation method is really simple. Here, we're going to figure out our recall through programming. How? I'll tell you. It's super easy. What we'll do is take these 50 questions and send them to our retriever. Got it? Only to the retriever. Not to the whole RAG chatbot, just the retriever. So what did we do? We took the first question and sent it to the retriever. And what’s the retriever’s K? By the way, K is five. Okay? So what did the retriever do? For this first question, Q1, it gave these five... 
+
+00:11:02 --> 00:12:19 
+
+He pulled out the documents. Got it? Then we sent the second question. For that second question, he pulled out these five documents. After that, we did the same for the third, fourth, and fifth questions. We retrieved or collected documents for each question. Now look, I have the exact right answers, and I also know which documents the retriever brought. So what do I do now? I'll calculate recall for each row or each question. Like for the first question, you'll see all the info is in just one document. 
+
+00:11:39 --> 00:12:59 
+
+There were 1,001 items, and my retriever brought back exactly those 1,001\. So, there were 1,001 in total, and we retrieved all 1,001\. That means, in this case, our recall is 100%. Now, if you look at the second example, it had 1,001 and 1,003; it found 1,001 but missed 1,003\. So here, it got five. We keep doing this for each query, and at the end, we calculate the average of all these values. By averaging, we get our recall@k over the entire dataset, recall@k, okay? Now, this measure... 
+
+00:12:20 --> 00:13:38 
+
+It's showing how successful our retriever is at finding relevant documents. Do you fully understand the whole thing? Basically, what did we do? What evaluation method did we decide on? The program. We wrote a program to do this entire task. That program is handling all these tasks. We ran it and evaluated the results, and our recall came out to 67%. So, what do we do now? We'll take a closer look at the cases or questions where our recall performed poorly. Then, after analyzing those questions, we'll... 
+
+00:12:57 --> 00:14:13 
+
+I'll try to improve the model—in this case, the retriever. So, what can you improve in the retriever? Quite a few things. First off, you can work on improving your embedding model. Maybe your embedding model isn’t fully capturing the meaning properly. If you want, you can also expand the query or search. Instead of sending the user’s exact question straightaway, you can first use an LLM to rephrase or expand the question a bit, and then send that expanded query to the retriever. That could be one way to do it. You can... 
+
+00:13:28 --> 00:14:41 
+
+You can increase the value of k. Right now, we've set k = 5\. So, you could try k = 10 or you could try re-ranking. It could be that the item was in your top 10 but didn’t make it to the top 5\. So, if you use a re-ranker, something that was ranked 8th might move up to 3rd. That way, you automatically see better results. This is how you do a component-level programmatic evaluation. So, that was an example of how to run a programmatic evaluation. And through this process, you can... 
+
+00:14:03 --> 00:15:13 
+
+You’ve learned—or maybe already knew—how to evaluate a retriever and what recall@k means. Got it? We’re not going too deep here, just giving you a basic idea. But I hope you understand how you can do the evaluation programmatically. Now think about it: did we need any human help to evaluate the retriever? Do you think we needed a person to check things, or did we manage everything through the program? 
+
+00:14:34 --> 00:15:53 
+
+I guess you understand that if a program can do this, why would we involve a human in the process? Humans are expensive; you have to pay their salaries. Look, relevance can have many aspects. One aspect is how many of the correct documents you managed to find from the vector database. That’s one side of relevance. A second aspect could be how many of the documents you brought up weren’t actually needed. And a third aspect might be whether the documents that came up were properly ranked. 
+
+00:15:14 --> 00:16:32 
+
+Was there or wasn’t there? So, we’re covering one aspect—how many truly relevant documents were there. Who told us this? It was the person who created the golden dataset. He told us, "Look, buddy, in our vector database, there’s only one document related to this question, which is 1001\. Got it? There are only two documents related to this question: 1001 and 1013\. Now, if you pull both, you’re bringing in the most relevant info. If you pick just one, then you’re only getting half the relevant documents." If... 
+
+00:15:52 --> 00:17:15 
+
+Neither of the two was brought, but you brought zero relevant documents. So, here’s how we’re defining relevance. Look, any evaluation can be program-based, human-driven, or model-generated. It depends on who’s running or conducting it when we put it into action. Creating a golden dataset is a separate task. Who’s executing, running, and scoring the LLM evaluation? That’s what this whole discussion is about. Naturally, a golden dataset is created by a human. So, that’s my second point. 
+
+00:16:34 --> 00:17:49 
+
+Here’s an example. In this case, you’ll notice that one person is responsible for running the entire evaluation pipeline. Alright? So let’s just assume for a moment that our Campus X website has a chatbot again, and it’s a simple chatbot that you can ask any kind of question. When is the next course starting? How much does a course cost? Will I get a certificate? How long does the course last? You can ask these kinds of questions. It’s a basic chatbot. It’s a track chatbot. Naturally, it is... 
+
+00:17:13 --> 00:18:33 
+
+They’ll respond based on our documents. Got it? Now, we need to evaluate this chatbot to see if it’s working properly. Okay? And we’re not assessing the safety or operations part. We’re focusing on the quality of the application. We’re checking how helpful the answers are—that is, when a user asks a question, whether the answer they get is actually useful. That’s what we’re evaluating. Alright? So, what’s our task or goal? Our entire application... 
+
+00:17:52 --> 00:19:12 
+
+Not just a specific component or workflow, but the entire application. So, what’s our job? To evaluate its usefulness. Got it? Usefulness means the answer you got was correct. Its tone or style was right, and the answer itself was complete. That’s what defines usefulness. Okay? So here, the first thing you need to do is set a success criterion or a standard for success. You’ll see that defining a success criterion is pretty complex because what you’re doing is evaluating the whole thing. 
+
+00:18:31 --> 00:19:52 
+
+Are you evaluating whether the application is helpful or not? So, how would you decide on a metric for that? The answer is, there’s no exact metric. It varies depending on the business, right? So what did we do? We created a kind of rubric for Campus X. We set a helpfulness scale from one to five. If we give a five, it means the answer from the chatbot is the best—accurate, precise, complete, and in the right tone. Got it? Three means it’s somewhat helpful. One means it’s not helpful at all. 
+
+00:19:12 --> 00:20:31 
+
+Not helpful. It started saying something else. Got it? So, we set a kind of success criteria. Then what did we do? We created a dataset. You need a dataset for evaluation. So, what did we do? We built a chatbot again with about 50-100 questions. We made a dataset, keeping coverage in mind so everything is included. Common questions, tough questions, edge cases, random questions — basically, anything my user might ask is reflected in this dataset. 
+
+00:19:52 --> 00:21:03 
+
+I've tried to keep it simple. Now, in this dataset, you need to keep in mind that there’s only one column, which contains the questions asked to the chatbot. Like, “How long is the ML course?” “Is the ML course right for me if I already know Python?” “What’s the fee for the DL course?” “Do I get a refund if I drop out midway?” “Can I pay the fee in installments?” You can ask any type of question, and we’ve included 50 sample ones in this dataset. Got it? The next step is to decide on an evaluation method. Now, you tell me— 
+
+00:20:24 --> 00:21:40 
+
+How can we figure out how helpful or useful this app is? Can you measure it programmatically? Could you write a program that tells us whether this chatbot is helpful or not, automatically? Is that even possible, or do you think this is too subtle and needs human judgment? What do you think? Do you believe you could write a program, some code that evaluates everything and tells us, for example, that yes, your chatbot is 70% helpful or 90% helpful? 
+
+00:21:04 --> 00:22:20 
+
+Or do you think it’s even more subtle than that, and this will require human judgment? Let me know. Can you handle this with a program, or is it too difficult and you’ll need a person here? I think you get what I mean. Human involvement will be needed. Got it? So, what will you do here? Your evaluation method will become a person. Basically, you’ll need a human. Now, what do you do? You’ll run the model. Essentially, you’ll trigger your evaluation pipeline. The whole pipeline works like this: you take one question at a time. 
+
+00:21:42 --> 00:23:05 
+
+And send it to your chatbot. What does the chatbot do? It creates an answer. Got it? Then you have one of your employees sit down. Give that person these instructions. Look at these instructions. Look at this question. Look at the answer and give it a grade. Then take the next question. Send it to the chatbot. Get an answer. Tell the person, "Check out this question and answer, and give it a score according to our grading rules." Do the same for the entire dataset. Now, usually what you do is, multiple... 
+
+00:22:31 --> 00:23:52 
+
+Seat people—for example, your grader A and grader B. Can anyone think of what the benefit might be of having more than one person grading? It’s clear what one person can do—we rely on their judgment. But what’s the advantage of having two or more people? One obvious benefit is that if your two graders don’t agree on many questions, what can you decide? Think about it. You bring in two people, show them the chatbot’s answers. One says, “I’d give this a 2,” while the other says, “I’d give it a 4.” So, repeatedly... 
+
+00:23:19 --> 00:24:34 
+
+They have differences of opinion. What does this tell us? It clearly shows that there's some ambiguity in your rubric. The criteria you've set might have issues. That's why, often, multiple graders are brought in to perfect the rubric. If they all tend to agree a lot, it means the guidelines are pretty clear. But if there’s disagreement, it means the instructions are unclear, which causes confusion and inconsistent scores. So, this is the point I wanted to highlight—that’s why I included this grader here. 
+
+00:23:56 --> 00:25:14 
+
+Got it. For now, just assume there’s only one person there, what are they doing? They’re evaluating everything for you. Okay? And in the end, what will you do? You’ll calculate the average and find out your helpfulness score and figure out who it came from. It came from your human. So, this is a very simple situation where the person comes in and completes your evaluation pipeline from start to finish. Alright? So, here’s another very simple example, just wanted to show how the human fits into the picture. Here’s one more thing I... 
+
+00:24:37 --> 00:25:56 
+
+Just to clarify, when it comes to evaluating LLMs, humans don’t rely on just one method. They use multiple approaches. The method I mentioned is the simplest one, where people read the chatbot’s answers and give it a score. This is the most common form of evaluation humans do. But there are other things people do as well. There are different types of evaluations that humans carry out. How many of you have heard of red teaming? Red teaming is basically a situation where a group of people intentionally try to attack an LLM-based system and... 
+
+00:25:14 --> 00:26:32 
+
+They try to figure out where the system is breaking down. So whenever these big LLMs launch, there’s a team beforehand—the red teaming team—that tries to break the system. They find where it fails, gather that data, send it back to the development team, and get it fixed. Red teaming is a kind of evaluation done by people, but it’s a different kind of evaluation, unlike what we usually study. Secondly, there’s another type of evaluation where people help out: A/B testing. Say you have two versions of your chatbot. You... 
+
+00:25:52 --> 00:27:11 
+
+Release the version into production and run an A/B test. Ask your users—real people—to rate their experience. Whichever version gets better ratings, pick that one and roll it out across the entire region. So, what’s happening here? Your users are basically evaluating your app in production. It's a form of feedback, but a different kind than what we’ve studied before. We just saw direct grading and rating in the flowchart, but this is another type of evaluation. 
+
+00:26:32 --> 00:27:55 
+
+People do it. Like when they create a golden dataset. A little while ago, someone asked that even when we do programmatic evaluation, humans are still needed to create the golden dataset. So that’s also a kind of evaluation. If I say that the answer to this specific question is hidden in this document, then that’s a form of evaluation too. Another type of evaluation is when people come in and define the golden dataset and the rubrics. And the last one is human-in-the-loop. Sometimes really complex cases come up where you... 
+
+00:27:11 --> 00:28:29 
+
+You can’t just rely on programmatic or LLM-based evaluations. In some complex cases, the responsibility of judgment is left to humans. So basically, humans are involved in this process too. If the LLM can’t handle it, or the programmatic checks fall short, or if there’s some kind of threshold that creates a gray area, then you pass the responsibility on to a person. That human uses their judgment to come up with the answer. So, “human-in-the-loop” is also a type of evaluation that’s part of this process. In short, 
+
+00:27:43 --> 00:29:01 
+
+Basically, there are five types of evaluations people do in the world of LLMs. Direct grading and rating, which I showed you earlier. Red teaming, A/B testing, introduction, creating golden datasets, and human-in-the-loop. We've learned two evaluation methods: programmatic and human. Now quickly tell me, what's the biggest drawback of the human-based evaluation method? Wait, first tell me the advantages. No, no, start with the advantages first. What's the biggest advantage? When you're evaluating any LLM-based application... 
+
+00:28:26 --> 00:29:43 
+
+When you use a person to get something done, what's the biggest advantage? What kind of benefits do people bring? Yeah, their judgment is reliable. If you think someone is capable and put them to work, you can trust their decisions. A human brain can understand things way more easily than a machine, right? So, it's much more dependable compared to a program or an LLM. That means there's a lot more trust in the system. But what's the downside, can you tell me? The difficulty of involving people in this process. 
+
+00:29:06 --> 00:30:26 
+
+What? The biggest hassle is the cost. You have to spend money to hire people. That’s the biggest downside. And because of that, if your app is running on a large scale, with millions of users, you probably can’t afford to use people for evaluation. It would be way too expensive. Got it? So what do you do in situations where we can’t use programmatic methods? Like when what we want to evaluate is really vague. For example, if we want to evaluate a chatbot... 
+
+00:29:50 --> 00:31:03 
+
+How helpful is that? We can’t use programmatic checks there. But at the same time, we can’t put humans there either because that’s way too expensive. So what’s the alternative? What’s in between both? Is there something that sits between programmatic and human approaches? Something that combines the strengths of both? Right? I think you get where I’m going with this. The answer is LLMs, which is our third category. When you use LLMs for evaluation, that’s the third category. And it’s the most effective one. If you... 
+
+00:30:26 --> 00:31:41 
+
+Use it the right way. That’s why you’ll see that most LLM evaluation pipelines are basically built around LLMs themselves. The evaluation methods used there are model-graded or LLM-graded. One really popular technique you’ll learn a lot about in this course is called "LLM as a judge." Here, you use an LLM like a judge to evaluate something. Now, I’m going to show you a really interesting example or use case. So, let’s get into the case study. 
+
+00:31:01 --> 00:32:20 
+
+Let me set the stage first. So, I run a website and a YouTube channel that help people prepare for UPSC. You know about UPSC, right? It’s considered the toughest exam in India. If you crack this exam, you become an IAS officer. Does anyone here know what the UPSC exam pattern is like? What stages are there? Has anyone taken it before? Any struggles or challenges? There are a few rounds in the UPSC exam: Prelims, Mains, and Interview. Right? First, there’s the Prelims. Then those who clear it have to appear for the Mains, and then comes... 
+
+00:31:42 --> 00:33:03 
+
+The interview comes next, and then you get selected. Okay? If I’m not wrong, prelims are MCQ-based. Correct me if I’m wrong. Mains are subjective, right? You have to write subjective answers. That’s right, isn’t it? Alright. So here’s the setup: we have a website called Campus X UPSC, okay? And what do we do? We help you prepare for UPSC, both prelims and mains. Got it? Over time, we realized what we can offer. We can run an automated test system, which means— 
+
+00:32:26 --> 00:33:43 
+
+Taking automated tests for prelims is super easy because it’s an MCQ-based exam. Anyone can handle it without any hassle. But running automated tests for mains is tough since the answers are subjective, meaning you need subject matter experts to evaluate them. The problem is, millions of kids visit our YouTube channel and can take this test. So, this is a huge money-making opportunity for me—I can earn a lot. The only issue is, say, if there are 10,000... 
+
+00:33:01 --> 00:34:18 
+
+Students also take our mock tests. But we have to grade the subjective answer sheets of these 10,000 students. Now think about how many experts we’d need and how much we’d have to pay each expert for grading every sheet. That’s why my profit took a hit. Right? But just then, a company came to me and said they had created a platform. On that platform, you can send as many students as you want. They have an LLM-based system that can grade based on the rubric you set. 
+
+00:33:41 --> 00:34:55 
+
+It can evaluate the exams of hundreds of thousands of students, and you only have to pay a small fee for it. So, do you think using this platform makes sense for me business-wise? Right? It’s pretty simple logic. So this is the platform we need to create. Actually, we’ve already built this platform. Now we just need to evaluate it. That’s our job. Do you guys understand the whole concept? Got the setup? We have a platform that conducts UPSC mock mains exams and grades them. Now... 
+
+00:34:18 --> 00:35:33 
+
+We need to check if the system is working properly. It’s not possible for a large number of people to do this manually. We have to use the LLM for this. Got it? So that’s what we’re going to do. Next, let’s go through the same process again. We need to define our goal and task. Our goal is to verify if the application we built is evaluating notebooks correctly. Basically, if it’s assessing notebooks as well as a human would. Okay? That’s our job. Now, what do you think could be the criteria for success here? 
+
+00:34:59 --> 00:36:17 
+
+What's the measure of success? For a chatbot, it was helpfulness; for a retriever, it was recall@k. So, what's the measure of success for this platform? What does success look like? When do you think we can call this system successful? Take a moment to think about it. I want you to really consider and tell me whether this system is working properly. What will it depend on? Is it accurately evaluating the task? What will that depend on? Look, there can be multiple perspectives here that are valid. What I’m saying is— 
+
+00:35:42 --> 00:37:02 
+
+I'm asking this question because there could be multiple answers. I just want to know what you all think. Yeah, Harry mentioned a similarity score. Harry, can you explain what kind of similarity or likeness you're talking about? What kind of similarity? Let me explain. I'm actually asking a bit of a vague or ambiguous question. There can be several answers. What I'm telling you is, what should be the measure of success here? Our platform's success will be if it can evaluate UPSC answer sheets just the way human experts do. So, I would say that my... 
+
+00:36:26 --> 00:37:41 
+
+The platform is successful. Do you agree? I’m saying it again. Let me know what you think. If my platform evaluates papers just like an expert would, then I’ll consider it a success. I can deploy it, launch it, and even make money from it. Do you agree? I think many of you will agree that if our platform starts evaluating papers like a human does, then our work is successful. So, in this special situation, let’s take that as our measure of success. Are we on the same page? I am. 
+
+00:37:02 --> 00:38:14 
+
+Here, I’m acknowledging that there might be other ways to measure success. But this is also a good way to measure it. Got it? So yeah, the measure of success is whether our platform can evaluate papers like a human does. That’s our success metric. Okay? What’s the right metric? I’m not telling you that just yet. I’ve only shared the success metric with you. I’ll tell you about the metric a bit later. Alright? Now, based on our success metric, we need to create a data set. And this is where the fun begins. Okay? First of all, we… 
+
+00:37:35 --> 00:38:50 
+
+Here's what we'll do: let's set up a rubric. For a moment, let's assume our UPSC paper has three questions. Just three questions for now, it could be more, but let's stick with three for now. The first question is: "Discuss how ethical governance is impossible without administrative accountability," a 15-mark question. The second question is: "Examine the role of the Governor in Centre-State relations," a 10-mark question. The third question is: "In India, the federal system is more cooperative than competitive. Critically analyze," another 15-mark question. Give me these three questions. 
+
+00:38:12 --> 00:39:27 
+
+Got it. Alright, so here’s what I did: I brought in an expert who’s really good at evaluating papers. I told him, just tell me what points I should look for when answering this question. Like, what should a good answer include? Then this expert came up with four or five key things. He said if the answer talks about ethical governance and accountability, it’s a good sign. If it explains the connection between them, even better. And if it mentions the way things actually work, 
+
+00:38:50 --> 00:40:05 
+
+So the answer is good. If it includes examples, then the answer is good. If it has a well-balanced conclusion, then the answer is good. So basically, what am I doing? I’m setting a rubric for each of my questions. That’s why I’ve created five rubrics for every question, and if these five aspects are present in the answer, I’ll consider it a good answer. Got it? So this is my rubric. It’s not a dataset, friends. It’s not a dataset. No, it’s a rubric that can evaluate a question. Okay? Now, the dataset— 
+
+00:39:25 --> 00:40:45 
+
+What would it look like? The dataset would look something like this. It will have an answer ID. Which question does that answer belong to? What’s written in the answer? Let’s assume this isn’t a summary but the actual correct answer. I’m writing it here. The right answer is here. The student’s correct answer is written here. And then, the person who evaluated this answer—this is done by a human evaluator. Anyway, we’re creating our golden dataset. The golden dataset is made by a human evaluator. And let’s say it’s just about 50 to 100 rows. So we need to… 
+
+00:40:06 --> 00:41:22 
+
+We didn’t need to evaluate too many notebooks. We only had to assess about 50 to 100 notebooks. We brought in just one subject expert. He evaluated these 50 notebooks or 50 answers. Actually, not notebooks, let me say 50 to 100 answers, so you get that it wasn’t a huge task, okay? So this person came in, looked at what kind of answer it was, which question it was answering, read that answer, and then based on this rubric, he saw it was the answer to question number one. Using the rubric, he marked a check for the first one. 
+
+00:40:41 --> 00:41:51 
+
+The first point was covered. The second was covered, the third was covered, the fourth was covered, and the fifth one was covered too. So, I gave him 13 out of 15\. Then he saw that another kid had written the same answer to question number one. So, the first one he did partially. The second wasn’t there, the third wasn’t there, the fourth wasn’t there. The fifth one was there, so I gave him four points. Do you guys get my point? How we are creating a golden dataset? We set a rubric first, then we took the test. Some kids’ answers... 
+
+00:41:09 --> 00:42:28 
+
+I've taken it out and am getting it evaluated by a human expert based on that rubric. So basically, this is how a person would assess a UPSC Mains paper. I think you guys are following me so far. Now that’s done, I have my golden dataset. What do we need to do next? We need to decide on an evaluation method. Here’s one thing to be clear about—feel free to tell me too—do you think we can evaluate these papers programmatically? Is there any way we can use an LLM to assess the user’s writing? 
+
+00:41:48 --> 00:43:06 
+
+Can we evaluate the answers using Python code and compare them with human evaluations? No, actually that’s not possible. And we don’t want to use humans because, obviously, that’s expensive. So there’s only one way: we’ll use an LLM. Got it? So the evaluation method is set—it’ll be an LLM. Now, what do we do? We’ll run this model. Okay? We’ll run the evaluation. And what does running the evaluation basically mean? It means we’re basically putting an LLM through this process. Alright? And we’ll give it some instructions. 
+
+00:42:28 --> 00:43:39 
+
+What are the instructions? Here they are. We're telling our LLM to grade UPSC Mains answers based on an evaluation rubric. Then, we'll give it the question. Where will the question come from? We'll pull it from the question paper and provide it. We'll also let it know the marks assigned to that question. Plus, we'll give it the correct rubric for that question. Basically, this is where we're extracting the data from—getting the question, its marks, and the proper rubric to use. 
+
+00:43:02 --> 00:44:21 
+
+Alright? Next, we give them the test-taker’s answer—the one the user wrote. Basically, we’re showing them that the user wrote this response. Now, what do we do next? For each dimension, decide whether the answer properly addresses it, then assign a score. Don’t give points for unnecessary filler, keyword stuffing, or unsupported claims. Reward constructive, relevant examples and balanced reasoning. We’ve written the prompt, okay? And we also told them to let us know which dimensions they covered and... 
+
+00:43:41 --> 00:45:01 
+
+How many points would you give them overall, and also give one reason or justification for why you gave that score. Here's what's happening: every answer the user writes goes to this LLM, and our LLM gives us an output. For each specific question and its specific answer, we get the score that the LLM assigned. We're doing this for every single answer, got it? And at the same time, who are we comparing it to? The one... 
+
+00:44:22 --> 00:45:40 
+
+So, how did people rate that user on that question? Now I have side-by-side info showing how people scored the same answer. And how the LLM rated it. Both used the same rubric. People saw the exact same rubric, and the LLM did too. And both scored it based on that. So, you tell me—at this point, what's our goal? Looking at these two columns, what should our goal be? What defines success? What’s the measure of success? Our success lies exactly between these two columns. 
+
+00:45:02 --> 00:46:17 
+
+The standards are hidden. So, if these two columns look very similar, what does that mean? It means that the way people are evaluating the notebook, our LLM can evaluate it the exact same way. This shows our system is working correctly, at least for these 50 questions and their 50 answers. Now, can you tell me something? Can you give me a metric? This is basically a measure of success. These two definitely need to be similar. But just tell me a metric. Can you come up with a metric to show how similar these two columns are? So much machine learning! 
+
+00:45:40 --> 00:47:14 
+
+You’ve learned something, so say something. Is there any kind of metric? Yes, exactly. Himanshu gave the perfect answer. MAE, what does MAE stand for? Mean Absolute Error. What do we do? We subtract. Like 13 minus 12, plus 4 minus 8, plus 8 minus 8 — we do this for 50 answers and then divide by 50\. Suppose the result is 2.3 L. What does 2.3 mean? If after applying this formula the answer is 2.3 L, it means that on average, when evaluating my LLM’s answers against human ones, there’s a deviation of plus or minus 2.3\. Now, what’s your main focus? It would be this number. 
+
+00:46:37 --> 00:47:53 
+
+Bring it down as close to zero as possible. Because if this number hits zero, it means your LLM is evaluating answers just like a human would. That’s how you measure your success, right? So now, your whole goal is to somehow reduce this number. There are plenty of ways to do that. You can bring in a better LLM. You can change the system prompt. You can tweak the rubric. You’ll keep making adjustments within the loop. But you need an evaluation that... 
+
+00:47:12 --> 00:48:27 
+
+The mechanism is here now, letting you define how I’ll build a system that evaluates UPSC answers just like a human would. We just saw how an LLM works as a judge, using a relatable example. Pretty interesting, right? It took a lot of effort to come up with that example. Trust me on this. The earlier examples I thought of were really boring. After a lot of searching, I finally decided this one might actually be interesting. 
+
+00:47:48 --> 00:49:04 
+
+Maybe. Until now, you all were happy just building LLM-based applications. Are you starting to feel a shift in mindset? Like you're thinking more like production engineers, first making sure the app actually works correctly, and then deploying it? Can you see that change in yourselves compared to before? It’s not just about building an LLM-based app anymore—that part is easy. The hard part is making sure it works every time and everywhere. That’s the key. 
+
+00:48:24 --> 00:49:45 
+
+Alright, this is the challenging part, okay? So today, we're covering one last topic in class. It's about a term or word that sometimes comes up, so we're going to discuss it—even though you probably already know about it. There are two words we're looking at, or you can read about them online: what is reference-based evaluation and what is reference-free evaluation? Let’s define both. You've probably seen these before. Alright? I'll tell you first: what is reference-based evaluation? Reference-based... 
+
+00:49:02 --> 00:50:20 
+
+Evaluation is a type of assessment where each test case has a predefined correct answer or a reference of what the correct answer should include. You compare the output with the reference and assign a grade. Tell me quickly. We've seen three examples so far — programmatic, where we evaluated the retriever; human, where we judged the chatbot’s helpfulness; and LLM as a judge, where we created the UPSC-related example. Can you tell me which of these evaluations use references? 
+
+00:49:40 --> 00:50:58 
+
+Based? Meaning, in which cases did we already know the correct answers beforehand? Which methods did we cover with reference-based evaluation? Where we already had the answers. We get these answers from the golden dataset. Think quickly and tell me. Now, about the UPSC topic we just discussed, did we already know the answers in its golden dataset? Yes or no? Yes, we did. Right? See here. If you look at this part, we’re saying how many marks the human is giving. That’s the correct answer. So, what’s accuracy here? We’re evaluating just like a human. 
+
+00:50:25 --> 00:51:39 
+
+I want to do it. So, who's right? It's the human evaluation. That's why for each answer, the human evaluation tells me how many marks the human gave for that answer. So, you try to give marks accordingly. That's what we tell the system. So this is an example of reference-based evaluation. Similarly, if I go back to the top and look at the retriever example, here I've already mentioned that for this question, the answer is in document number 1001\. For this question, I've already said the answer is in documents 1001 and 1003\. 
+
+00:50:59 --> 00:52:20 
+
+Alright, let me clarify the point again. This is also an example of a reference-based setup. Now, if we’re talking about humans, what’s our dataset here? Our dataset is basically just a list of questions. These are what we give to the human. We take these questions and feed them to the chatbot. The chatbot gives answers. Then we ask the human to evaluate whether the answer is correct or not. But there’s no right answer in the data itself. What is the human doing? They’re reading the rubric and then using their own judgment. 
+
+00:51:40 --> 00:52:55 
+
+It's about deciding a score between one and five based on the basics. There's no single correct answer here. We're relying on human judgment and using this rubric as our guide. This kind of evaluation is called reference-free evaluation. See, it says here that you don't have a predefined correct answer. You judge the quality of the output directly on its own terms against some criteria or rubric. In our case, we had a rubric, but the rubric here is more like a standardized scale, not an exact right answer for each item. 
+
+00:52:14 --> 00:53:27 
+
+So, what I told you is this: In the future, will you be able to classify it? If I show you an evaluation pipeline, can you tell whether it’s reference-free or reference-based? Basically, you just need to ask yourself if your gold dataset has the correct answers or not. If it doesn’t, then it’s reference-free. If it does, then it’s reference-based. It’s that simple. That’s the difference. This is why I had to teach it, and that’s also why out of the three examples I gave you earlier, the ones involving humans... 
+
+00:52:46 --> 00:53:39 
+
+In this example, I deliberately chose a case without any references. One really important topic is still left to cover: offline versus online evaluation. What we've been going through so far can be considered a kind of offline evaluation. Once the system goes into production, evaluation keeps happening—that’s what we call online evaluation, and that's what we need to study next. So, this was the one topic still left.

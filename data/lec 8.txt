@@ -1,0 +1,347 @@
+00:00:01 --> 00:01:16 
+
+So far, what have we talked about? How did the whole class flow? First, we learned why model events are necessary. Then, we formally studied what model events actually are. We found out there are two types of model events: one is the standardized benchmark, and the other is the custom event. Today's session is all about the benchmark. But I told you before that before diving into benchmarks, you should know what core capabilities exist. So, we went through that there are eight core capabilities. This is what we’ve covered so far. Now, let’s talk about what a benchmark is. 
+
+00:00:37 --> 00:01:50 
+
+All set and ready to dive in? Alright then, for the next 10-15 minutes, we'll focus on this topic. Trust me, I'll explain it really well. You'll get most of it, no problem. Got it? So, in super simple terms, if someone asks you, "What’s a benchmark? What’s an LLM benchmark?" — that’s a really popular term. Whenever a new model comes out, you’ll see benchmark scores thrown at you, like "This model scored this much on the SU benchmark," or "It got that score on your RKGI." Different models score differently on various benchmarks. 
+
+00:01:11 --> 00:02:30 
+
+This is basically how you get to watch YouTube videos. So, what exactly happens? What's a benchmark? Simply put, a benchmark is a standardized test used to measure a specific capability of a model. In other words, it's a test designed to check a particular ability of a model. That’s the basic definition, alright? Now, a benchmark has four key components. Take any benchmark, and you'll find these four things. The first is a dataset or a task. The second is... 
+
+00:01:59 --> 00:03:19 
+
+Run configuration. You can call it that. The third one is scoring, and the fourth is aggregation. These four things are involved. Here, you see it’s written: first, dataset, then run configuration, scoring method, and aggregation method. Any benchmark has these four things, alright? So what will we do? We’ll take an example benchmark and understand what these four things are based on that. So, we’ll talk about one benchmark. This benchmark is called your GSM8K. Has anyone heard of it? If you have, please say what skill it tests. 
+
+00:02:42 --> 00:04:03 
+
+So, why do we use GSM-8K? It’s an old benchmark. It probably came out around 2020-2021, so it’s not really used much anymore. The full form is Grade School Mathematics (GSM --> Grade School) Mathematics. The "8K" means this specific benchmark’s dataset has about 8,000 rows. Got it? So, we use this benchmark to understand what kind of stuff is inside any benchmark. Alright? First, let’s talk about what the GSM-8K dataset is and what the task involves. So, here it says the dataset is question plus... 
+
+00:03:28 --> 00:04:43 
+
+Northmala. Whenever a dataset is part of a benchmark, it usually has two things: questions and answers. It's like a gold standard dataset, got it? For example, GSM 8K has math questions along with their solutions. Here’s a sample question: Natalia sold clips to 48 friends in April, and then in May, she sold half of that amount. How many clips did she sell in total? April’s 48 plus half of that, which is 24 in May, so you just add those two numbers. The answer is 72\. 
+
+00:04:09 --> 00:05:22 
+
+The answer is given right here. So, this is basically a pretty simple math question, from a dataset of grade school math problems—like those from 6th, 7th, and 8th grade. How many questions are there? There are 8,000 in the dataset. You can actually just Google it yourself. You’ll find it by searching "GSM 8K," and you’ll see it pop up in a couple of places. You’ll find it on Hugging Face, too. It’s also on Kaggle. See, here’s the repository for this specific dataset. Just go to the “Files and Versions” section. 
+
+00:04:43 --> 00:06:04 
+
+Go to the main part. Here’s your dataset. See, right here. There are questions here, and answers there. And how many question-answer pairs are there? About 8,500\. So this is the dataset used in GSM8K. Similarly, MMLU has its own dataset, and other benchmarks have their own too. Each benchmark comes with a dataset containing both questions and answers, and you’re given a task. The task here is that when your model is given a simple grade school math problem, it needs to generate the answer. That’s it. 
+
+00:05:25 --> 00:06:41 
+
+Alright, that’s the task. Got it? So, I hope you’ve understood everything up to this point. This is the first part. The second part is that each benchmark gives you some guidelines about what common settings you should use when evaluating with that benchmark. It’s not like you run one model with one set of settings and another model with a different set. When you’re evaluating two models, all the settings should be exactly the same for both. So, what those settings are, you’ll be told. 
+
+00:06:01 --> 00:07:18 
+
+In run configuration, you’re told how it works, alright? It has three parts. First, what the prompt will look like. Second, how the decoding and sampling will be set up. And third, what your scoring strategy and environment will be like. I’m talking to you about all three of these. When constructing the prompt, you’re told that the prompt you write and send—when you take a question from here and send it to the model—the model will generate an answer based on that. But along with sending the question, you also send a system prompt. So that system... 
+
+00:06:40 --> 00:07:56 
+
+How you write your prompt is really important. If the prompt changes, one model will give one result, and another model will give a different result. I think you get what I mean. So, when constructing a prompt, the first thing you decide is whether your system prompt will be zero-shot or few-shot. Simply put, when you send a question to your LLM to get an answer, do you want to show it some solved examples along with the question, or do you want it to solve it without any examples? That’s what zero-shot means. Zero-shot. 
+
+00:07:18 --> 00:08:31 
+
+It means you simply asked a question and told them to solve it. What does few-shot mean? It means you showed how to solve a few similar questions in the prompt first, and then at the end you add this question saying, "See, I solved these questions like this, got it? Now solve this one." So when constructing prompts for benchmarks, you decide upfront whether you're doing zero-shot or few-shot. For example, if you’re talking about GSM8K, you use the few-shot strategy. Look here. 
+
+00:07:52 --> 00:09:02 
+
+It says that GSM8K is usually reported as an 8-shot setup. That means whenever you send a question to the LLM to solve, you first show it eight solved examples inside the system prompt, then you send your actual question. Got it? Obviously, if you go zero-shot, the model’s performance will be worse, and if you use few-shot, your performance improves. In GSM8K, few-shot is used. Okay? Secondly, do you allow Chain of Thought? 
+
+00:08:24 --> 00:09:39 
+
+Are you saying to give it directly or to work through the problem step by step? If you allow a chain of thought, you’re basically sending a system prompt like, "Look at this question and try to solve it step by step," just like the answer here shows. Natalia sold 48 divided by 2, which is 24 clips, and altogether she sold 48 plus 24 clips. The problem is solved step by step to reach the answer. But if you don’t allow chain of thought and just say, "Give me the answer directly," there’s a higher chance of making a mistake. That’s why in GSM8K too, chain of thought... 
+
+00:09:00 --> 00:10:18 
+
+Permission for off-thought is given. Again, here we're only discussing what options are available when creating a prompt. Few-shot, zero-shot, chain of thought, or just plain. Then you also look at different things in decoding and sampling configurations. You keep the temperature value close to zero because increasing it makes the answers more creative and they change every time. So for this kind of benchmark, temperature is usually kept near zero. Then you also set a max token limit. If the max tokens are set too low... 
+
+00:09:36 --> 00:10:46 
+
+But it could be that since the chain of thought is triggered, the answer ran out halfway through thinking, and the model couldn’t generate a response. On the other hand, if you allow way more tokens, what can a really strong model do? It can provide super solid reasoning. So, you also set the max tokens in advance—for example, I’ll give model A this many max tokens, and model B that many; it’s not too little, not too much. Alright, so that’s the second setting. Then, it gets pretty interesting because you can also use some scoring techniques. 
+
+00:10:08 --> 00:11:26 
+
+Here's the deal. What's a scoring method? It's called pass@1\. That means you show your model a question once. It gives an answer. That answer is either right or wrong, got it? So that's what pass@1 means. Then there's pass@k. For example, if you set pass@5, you ask the same question to the model five times. If it gives the right answer at least once in those five tries, you consider the model to have answered correctly. So basically, pass@k measures your LLM... 
+
+00:10:52 --> 00:12:06 
+
+A more flexible way to evaluate. pass@1 is a relatively strict method. So, you’ll need to decide again whether you want to use pass@1 or pass@k. The same applies during evaluation. Honestly, I’m not exactly sure about GSM8K. We’d have to check the paper. They probably used pass@1, but some benchmarks might use pass@k too, depending on how hard the questions are. Got it? Then there’s another method called majority@k. majority@k is basically a method where you have the model generate k... 
+
+00:11:31 --> 00:12:43 
+
+The same question is asked multiple times. You get k different answers from them. Among those, the answer that comes up most often is considered the final answer. Simply put, mode means the value that appears most frequently, like mean, median, and mode—here, mode is taken as the answer. So, whenever you're studying any benchmark and someone says their model scored 82% on it, you should dig a little deeper and ask whether they used the pass@1 method or the pass@k method. 
+
+00:12:07 --> 00:13:19 
+
+Did they use majority@k strategy or not? Different types of scoring methods are used, so you should be familiar with them. I hope you understand. Also, when evaluating benchmarks, do you want to allow using tools or not? This is usually decided beforehand. Because think about it, if you allow tool usage, for example, a tool like web search, it can quickly pull answers from the internet for any question. Or if you give it a coding... 
+
+00:12:40 --> 00:13:56 
+
+The interpreter gives answers, but it solves all the math problems by running code. So, whether or not to allow using tools is decided beforehand; for example, tool use isn’t allowed on the GSM8K benchmark, but some benchmarks do allow it during evaluation. Take your SWE-bench, which is about software engineering—you’re testing the ability to solve GitHub issues there, so you need to fetch those issues from GitHub. For that, tools are necessary. So, it’s like that. 
+
+00:13:17 --> 00:14:36 
+
+A benchmark where you have to allow the use of tools. I hope you understand what we’re talking about now—that is, which settings to apply when evaluating any benchmark. We’re discussing this. Got it? Thirdly, yes, there are four things. Which ones have we covered? We talked about the dataset and the task. We also discussed the run configuration. The third is scoring. What’s the scoring method? There are two important things in scoring. The first is the LLM’s answer, meaning the LLM gives you... 
+
+00:13:55 --> 00:15:13 
+
+So, the question is: what exactly have you done? That’s the first question, along with a specific system prompt in a particular setting. You send this to an LLM. The LLM comes up with an answer to that question and gives it back to you. Now, that answer can be in any form. It could be something like, "The answer is 72," or it might just be the number 72\. It could also be written as "seventy-two." Right? Since it’s an LLM, it can give you any kind of output. So, here you need to focus a lot on extraction or data gathering first. That’s why… 
+
+00:14:34 --> 00:15:47 
+
+You’ll either use a structured LLM or apply structured output, or you’ll use regex to make sure you extract the answer in the right format. For example, here the correct answer is 72, so you only need that number—nothing else. See, it says here, no matter how it’s phrased, you understand the point, right? So, when scoring, extraction is the first step. And once you’ve extracted the answer, all you have to do is compare. Like here, it’s a straightforward comparison because it’s... 
+
+00:15:07 --> 00:16:18 
+
+A math test. Here, you'll check if 72 equals 72 or not. If it's any other number, it's wrong — meaning either 1 or 0\. And secondly, if you have some benchmark that gives open-ended answers. This is a closed-ended answer: 72\. But if it's open-ended, then you'll need to use 'LLM as a judge' to evaluate. I'll give you an example of this in the future. We'll talk about a benchmark where the answer isn't as straightforward as 72\. There, the answer would be a whole... 
+
+00:15:40 --> 00:16:53 
+
+A paragraph comes in, and we need to evaluate it. So naturally, you’d use an LLM as a judge there. The comparison is basically done in one of three ways: programmatically, by using the LLM as a judge, or through human evaluation. This point comes up when you’re scoring. And finally, there’s aggregation. Aggregation is pretty simple. You have a whole dataset of 8,000 questions. For each question, you get a 1 or 0 showing whether the LLM gave the correct answer or not. That’s what you’re working with. 
+
+00:16:13 --> 00:17:24 
+
+What do you simply do at the aggregation stage? You gather everything together. For example, I had 1,000 questions, and out of those, the LLM gave correct answers 920 times. That means this LLM scored 92% on our benchmark. That’s basically how you do aggregation. Got it? Now, aggregation is usually pretty simple. Like here, we asked the LLM questions 8,500 times, got answers, scored them, and checked how many times it was right or wrong. Based on that, a percentage was calculated. Sometimes, it happens that... 
+
+00:16:46 --> 00:18:06 
+
+Sometimes there are benchmarks where aggregation isn’t that straightforward. For example, the MMLU test, which basically checks your general knowledge across 57 different subjects. Here, you might need to show separate results for each subject—like 87% in Biology, 91% in Physics, 72% in Economics. Now, what do you do? You have to combine all these to give an overall aggregate score for MMLU. But you can’t just add up all the percentages and divide by 57, because it might be the case that... 
+
+00:17:30 --> 00:18:42 
+
+There are fewer biology questions and more economics questions in the data. So, here you might have to do a weighted mean. That means there are different ways to aggregate the data. Got it? So, I gave you one example of each. To sum up the whole discussion briefly, what exactly is a benchmark? A benchmark is basically a standardized or quality test. Now, this test includes multiple subjects. First, you're told what needs to be measured. Then you're given a dataset that includes both questions and answers. 
+
+00:18:02 --> 00:19:26 
+
+Then you'll be told how your entire run configuration will look like. Under what conditions you'll run this test. Fourth is your whole scoring mechanism, and fifth is your aggregation mechanism. And where is all this written? Where do you find this information? It's simple—research papers. Nowadays, most of the benchmarks you come across were originally published as research papers. For example, if you search for the GSM8k paper, that's the one where the researchers first introduced this benchmark to the world. 
+
+00:18:44 --> 00:20:02 
+
+Now, in this benchmark, they’ve discussed everything—like which dataset they used, what run configurations they applied, what scoring mechanisms they used, and how they aggregated the results. All of this is mentioned in the paper, and then you can find the exact same dataset online. Similarly, you can also find the paper for MMLU. See, these are all from the same paper, and it contains all the details we just talked about. The structure stays the same—there’s the task, the dataset, the run configuration, and the scoring. 
+
+00:19:19 --> 00:20:34 
+
+There will be mechanisms and aggregation mechanisms. I'm sure there's definitely a paper on the SWE (Software Engineering) benchmark too. See, each of these benchmarks was basically a research paper created by researchers. That’s what researchers do—they study how to test a specific capability of a particular LLM (Large Language Model). So, researchers from different fields bring their own benchmarks from their areas, and those benchmarks then become popular. Their datasets gain popularity and appear in every product that comes to the market. 
+
+00:19:53 --> 00:21:05 
+
+New LLMs are measured using those methods. So, I hope I’ve managed to explain the whole concept of benchmarking to you. Look, I purposely didn’t overwhelm you with a bunch of benchmark names right now. I mean, theoretically, I could’ve thrown a whole list of benchmarks at you already, but I’m not doing that yet. I’ll get to it in a few days. For now, I want to give you a general idea. What exactly is a benchmark? Let’s move forward. Now, let’s talk about the fact that we have a benchmark—basically, a researcher has published a benchmark. 
+
+00:20:25 --> 00:21:43 
+
+A new benchmark research paper just came out. Now imagine we’re a frontier lab. We’re a frontier lab like OpenAI, Anthropic, or whoever, and we train our LLMs. We’ve just trained a new LLM, and we want to test it on this brand-new benchmark that was just released and is getting a lot of attention. So now, I’m going to walk you through the exact process of how to use a benchmark to evaluate a model. 
+
+00:21:01 --> 00:22:14 
+
+We’re doing this step by step. Even though we’ve already talked about it, let’s quickly go over it again, step by step. So, what are we doing? We’re a model provider, a frontier lab. We’ve got a new LLM—let’s call it Campus X v1\. And there’s a new benchmark out there, GSM8K, which tests the math skills of any LLM. So, what do we need to do? We need to test our LLM using this benchmark. Got it? Let’s see how to do it step by step. Okay? 
+
+00:21:37 --> 00:22:57 
+
+So, basically, model evaluation on any benchmark is essentially a loop. It’s basically a loop. You run a loop where each question in your benchmark dataset becomes a row. So what we do is, simply put, we pick a question and send it to our LLM. Got it? And in that process, we define the prompt exactly the way the benchmark tells us to. We keep the settings exactly as specified by the benchmark. And that’s what we send to the LLM. 
+
+00:22:19 --> 00:23:35 
+
+I'll send it over. The LLM responds to us. We have the actual answer. We compare it with the real answer. Then we score it based on the scoring system. And how many times do we do this? As many times as there are rows in the dataset. After doing it all those times, we combine all the scores, and there's also an aggregation method that helps us determine the benchmark. So basically, we're following a research paper. See, it's written step-by-step. First, load the item—in this case, load the first question. Item means the first question. Got it? 
+
+00:22:54 --> 00:23:59 
+
+Got it? So here, we ran this loop. When the loop ran for the first time, the first question loaded. Then we 'built the prompt', injected the 'few-shot example' (if you need to do few-shot), 'applied the chat template', and added any extra instructions separately. Now you have the exact string you want to send to the model. So look, at this step, that’s exactly what we did; built the prompt, here we sent our item (that is, our question), and few-shot 8 means we... 
+
+00:23:23 --> 00:24:28 
+
+I’ve sent over eight examples and the complete chat template, so our prompt is ready. Next, you “call the model with the defined decoding config,” where you set the temperature and max tokens—all done in this step. So what do you do? You call “model.generate,” and if you’re using LangChain, you make an “invoke” call. You send the prompt you created earlier, set the temperature value, and set the max tokens. 
+
+00:23:51 --> 00:25:07 
+
+They did it and set some stopping criteria to avoid any problems. Got it? Then you capture the raw output—basically, you pull whatever the model sent you and extract the answer from it. Now, if it says "The answer is 72," you'll just extract the number 72 and save it somewhere. So, what do you do next? This step is all about extracting the answer. That goes into the prediction phase. And after that, what do you do? You score whether the answer is true or false—whether it's correct or wrong. 
+
+00:24:30 --> 00:25:45 
+
+You kept adding the score each time and then stored those scores somewhere. Basically, you were appending to a list. You did this 800 times, and once the loop finished, you had a big list called results with a 1 or 0 for each question. So, what did you do after the loop ended? You calculated the average, which helped you figure out the overall score for the entire dataset. Simple, right? Hope you get it. This is how you use a benchmark for evaluation, at least for the easy ones. 
+
+00:25:07 --> 00:26:20 
+
+In this case, this is what you have to do. I’ll give you examples of more complex benchmarks later. But for the basic ones, this is the way to go. Simply take the question, create a prompt around it, set all the settings correctly, call the model, get the answer from it, extract the answer, score it, and keep storing everything in one place. You repeat this process in a loop until all the questions are done. Once all the questions are finished, the loop ends, and you have a big list where each... 
+
+00:25:39 --> 00:26:51 
+
+You’ve got the question scores with you. You applied aggregation on them. Now you have your final benchmark score. This is basically how evaluation using benchmarks works. So, what’s interesting here? Just by looking at it, or the whole process, it seems pretty simple, right? You just have to run a loop. I can easily do that. See, the evaluation process looks easy. You take one question at a time, send it to the model, check the answer, and keep doing this for every question. That’s the whole process. 
+
+00:26:13 --> 00:27:29 
+
+But the problem is, when you actually go to do this and start writing the code, the whole thing is basically pseudocode. But once you write the real code, you'll realize it's not that simple. First, you need to extract the exact answer. Like if the answer is 72, the word "72." So, you have to write some extra code for that. According to the benchmark paper, you need separate code for the proper scoring mechanism. And when you're sending thousands of questions to the LLM, you have to apply a batching strategy on top of that. 
+
+00:26:51 --> 00:28:13 
+
+You'll need to write separate code for that. If any API call fails halfway through, you'll have to write extra code to handle retries. If there's a rate limit, you need different code to manage that too. So basically, you realize that it’s about running a loop, but running a reliable loop at the scale of 8,000-10,000 LLM calls requires a lot more engineering around it. That’s why people usually don’t write all this code themselves. There are libraries for this—for example, one called the LLM Evaluation Harness. 
+
+00:27:31 --> 00:28:43 
+
+Basically, the whole plumbing code written on the side that handles these extra things—we give that a name. Maybe you’ve heard of it. We call it an eval harness. An eval harness is a part of the code you write to evaluate a model. Got it? And you don’t do this yourself. Usually, there's a library for this—not exactly built-in, but a library that helps you do all this. I’ll show you some sample code now. So, this is a really popular library called LM Evaluation. 
+
+00:28:04 --> 00:29:16 
+
+Harness and Inspect are popular libraries. Help is also a well-known library. These libraries let you easily test your LLM on any benchmark without having to write a ton of code. Without them, you'd have to write all the plumbing code yourself, which is complicated and might not be standardized. That means you could get different results each time you run an evaluation. So, thanks to these libraries, the whole evaluation harness process has become much smoother. 
+
+00:28:36 --> 00:29:54 
+
+The task has become a lot easier now. Got it? To put it simply, here’s a great example: think of a benchmark like a test paper, and this evaluation harness I’m talking about, you can think of it as the administration running the whole exam for you, handling everything else so you don’t have to do much. I’ll also show you a quick code example. Check this out, for this I need my key. Wait a second. Don’t worry. This is my OpenAI API key. I… 
+
+00:29:21 --> 00:30:35 
+
+I'll delete it. Don’t worry, okay? The first thing you need to do is install this library called LLM Eval. So, I went ahead and installed it. After that, the code will ask me what OpenAI key to provide since the model I’m testing here is from OpenAI. But you can test any other model too. You can even bring in a model from Hugging Face and test it. This library lets you do that. We’re mainly using this library. It’s a really popular one. If you search... 
+
+00:29:57 --> 00:31:07 
+
+So if you do that, you'll see the LM (Language Model). It's from a really famous company called EleutherAI. They built this entire library, which lets you evaluate models and already includes support for a bunch of benchmarks. Got it? There's probably a list somewhere here showing which benchmarks they support. But for now, the code I'm showing you uses GSM8K for benchmarking. Okay? Now it’s asking me for the OpenAI key, and I’m entering it here. 
+
+00:30:30 --> 00:31:38 
+
+Here you go. It's already been provided. Now we just need to write this code. Look at this. It's actually not a code, it's a command. Got it? Here, see, in the model arguments we have to specify which model we want to test, who we want to evaluate. So, we're targeting GPT-3.5, which just came out. The name concurrent (Num concurrent) is set to five. Basically, this refers to how many concurrent questions it can handle at once. I think we've set max retries here. In the task, you can see, we're using GSM 8\. 
+
+00:31:00 --> 00:32:13 
+
+We're using a benchmark. COT means Chain of Thought. We're allowing the use of chain of thought. It's called few-shot because it’s a few-shot prompting. It’s an eight-shot prompting. The chat template limit is 20\. Here, we’re saying don’t evaluate all 8000 questions, just 20\. Because we’re testing whether this setup is working properly. If we wanted a full evaluation, we wouldn’t add this line. Then all 8000 questions would be evaluated. Got it? I don’t want to do that because as far as I know, if I… 
+
+00:31:35 --> 00:32:47 
+
+I’m about to evaluate 8,000 GSM 8 questions, but one evaluation costs 2,300 taka. If I do just 20 questions, it’ll cost me at most 3 to 4 taka, or even less. Got it? For output path, this is where our results will be printed. Log samples—again, we’re logging all the results that come in. So basically, we’re running this and our evaluation process has started. See, we didn’t have to write any code. We didn’t need to run any loops or anything like that. Everything is handled with just this one command. That’s basically it. 
+
+00:32:08 --> 00:33:21 
+
+Because of eval hardness, an abstraction layer has been created. Otherwise, we would’ve had to write this code ourselves and do a lot of extra work. We don’t need to do any of that. Everything works automatically. The evaluation is ongoing. Basically, we’re calling the LLM 20 times because we’re evaluating 20 questions. So, behind the scenes, 20 API calls have been made automatically. And look, the results are in. Here are the results. We got about 90% correct. That means our model answered 18 out of 20 questions correctly. Got it? 
+
+00:32:43 --> 00:34:02 
+
+Here you can see the entire log. This is the GSM 8K result. This is the model's folder, and for each of your questions, a JSON object has been created. You'll find the doc ID, which question was asked, the answer given, and the full evaluation all in one place. So, you can check it out later when you have some free time. For now, there’s no need to go through everything. I’ll also give you this code—it's super straightforward. We've logged the whole process. This is basically how the evaluation is done. Thanks to these libraries, the entire evaluation work becomes much... 
+
+00:33:22 --> 00:34:36 
+
+It's become really easy. You can run all the supported benchmarks without any hassle. So, we went ahead and ran a small model evaluation right in front of you. Although it wasn’t that important. But if I remove the limit from here, like take off the restriction at this point, then we’re basically testing GPT-3.5 on the GSM 8K benchmark, and the results from that can be shared. That’s actually what OpenAI does too. So yeah, in this particular part, we talked about the eval harness. 
+
+00:34:00 --> 00:35:13 
+
+What’s a harness? This term gets mentioned a lot, so I thought I should cover it too. Yeah, DeepEval has this option as well. DeepEval lets you do it, but it focuses more on application evaluation, and from what I’ve seen in the code, you have to write a lot more code. The LM Eval Harness library is totally standard—this is what’s used in the industry for running benchmarks. You’ll find the option in DeepEval too; I’ll show you. If you go to the docs and then to benchmarks, you’ll see it’s available. 
+
+00:34:34 --> 00:35:45 
+
+Go to Benchmarks, and you'll see all these benchmarks listed. Somewhere in there, you'll find GSM 8K as well. See, here’s GSM 8K. So, you can actually do this using DeepEval too. But with DeepEval, running OpenAI’s model meant writing a lot of code. Whereas with the library I showed you, there was little to no coding involved—you just run one command and it gets done. That’s why we used that library. You can assume DeepEval is mostly used for application evaluations. 
+
+00:35:06 --> 00:36:21 
+
+Sure. They give you options so you can try out your own fine-tuned LLMs on some benchmarks. But you don't have a whole lot of benchmark options. See how many benchmarks there are? These are mostly saturated benchmarks, got it? I mean, there are options. You can also use DeepEval. But the top-tier option is this LM Evaluation Harness. Big companies use it too. Now, after knowing all this, you might have a legit question about benchmarking, since... 
+
+00:35:42 --> 00:37:05 
+
+Most benchmarks are open. Open source means you can freely find them on the internet—publicly available. So, anyone can do the evaluation. Anyone can evaluate any LLM. So, the question is, who would want to do the evaluation? Who would think evaluation is important? Let’s talk about who finds evaluation important. Let’s discuss this. Basically, there are three types of people who do benchmarking or model evaluation of LLMs. The first and most obvious candidate is... 
+
+00:36:24 --> 00:37:43 
+
+Frontier labs do it themselves. These labs definitely do evaluations, right? OpenAI, Anthropic, Google DeepMind—whenever they bring out a new model, they run evaluations and benchmarks because it helps them during model development. Isn’t that right? These benchmarks show whether the new model they’re building is actually better than the previous version. What they do is, during model training, they take out models at different checkpoints and run these benchmarks. At the pre-training stage, they have a clear... 
+
+00:37:05 --> 00:38:19 
+
+It helps to know if the training is heading in the right direction and, if needed, they can change course halfway through. These benchmarks are really useful for that. Then comes release gating, where they decide if the new version is better than the old one and if it should be released. So, it’s super helpful there too. Finally, there’s marketing—if a new model scores really well on a certain capability or benchmark, it’s a great way for them to promote it. 
+
+00:37:38 --> 00:38:49 
+
+You’ve probably heard people say, "Hey, this new model just dropped and it’s smashed all the coding benchmark records." Then all the YouTubers start making videos about it, which really blows up the marketing. But here’s something you need to watch out for: if you’re an AI engineer choosing a model for your app, don’t rely entirely on the benchmark numbers from frontier labs. You should actually ask those labs what exactly these numbers mean and how the evaluation was done. 
+
+00:38:10 --> 00:39:25 
+
+Who did it? Did you do it yourselves? If they say yes, that they did it in a controlled environment, then don’t trust them too much. It’s like saying a car gives 25 miles per gallon, but in real life, you only get 5-10 miles per gallon. The same thing happens here—lab results are basically a ceiling or the maximum limit, because they set up all conditions in their favor to run benchmarks and then share those numbers. Plus, they do cherry-picking and select data that suits them. What they do is, their model on certain benchmarks... 
+
+00:38:46 --> 00:39:56 
+
+It scores high and pushes those results way up, while the weaker ones get pushed down. So it looks like the model is amazing, but when you actually use it in real life, the results aren't nearly as impressive. And this has happened to all of us, right? So many supposedly great models have come out. Take Fable, for example—I’ve used it. All the hype around it just didn’t match my experience at all. I don’t know if your experience is different, but I never thought Fable was as powerful as it was made out to be. 
+
+00:39:16 --> 00:40:32 
+
+The government will ban it. I was expecting answers on Einstein's level, but I didn’t really see anything like that. People have even said that sometimes behind the scenes, it sends queries to OpenAI. So again, you need to be a bit careful here. The top people doing benchmarking are the frontier labs themselves because it’s really important to them. Secondly, there are also some third-party evaluators. You might have seen some leaderboards like LM Arena or some companies. 
+
+00:39:51 --> 00:41:07 
+
+There are these guys whose job is to benchmark different LLMs and create ranking scores to list them. They've been doing this for a long time, so people have started trusting them. Whenever they test two different models—one from a cloud provider and one from OpenAI—they test them under the exact same conditions. That’s why their rankings are way more reliable. Got it? So basically, they’re independent organizations whose product is evaluation, and they get paid for doing this. Alright? And their numbers... 
+
+00:40:28 --> 00:41:44 
+
+How should you read it? Those numbers are the most reliable. You can check out this leaderboard and the reports from these companies in the most accurate way. In other words, the most trustworthy and credible way. Like LM Arena, for example. Now, this leaderboard is dependable for you because it’s done by a third party, and you can see that they’ve also explained how they put the whole leaderboard together. So, it’s reliable. Got it? You can trust them. And the good thing is, they give you a lot more info as well, like this. 
+
+00:41:07 --> 00:42:17 
+
+When it comes to using these models, how much do they cost you and what's the latency? A lot of big labs don't give you this info. They only share benchmark numbers. They won't tell you how long it'll actually take or how much it'll cost. So, you get all that stuff from third-party evaluators. These are the second group of people who do the assessments and benchmarking. And the last group is basically folks like you in AI engineering teams who want to build LLM-based apps. What they do is often right at this frontier... 
+
+00:41:35 --> 00:42:50 
+
+They don’t just rely on labs or third-party evaluators. Instead, they say, “Let’s do it ourselves—we already have the tools. There are publicly available benchmarks and libraries like the LM evaluation harness. Let’s run our own evaluations to see how the model scores on specific benchmarks in our situation, plus check its latency and cost.” So, you guys do this kind of work at your own level too. Basically, there are three main stakeholders who need to carry out these evaluations. 
+
+00:42:05 --> 00:43:21 
+
+Sure: Frontier Labs, third-party evaluators, and company AI engineers themselves can do it. Got it? I think you’ve understood it, you’re absolutely right. These leaderboards are like the IMDb rankings for models. You can think of them that way. In the next session, I’ll show you in more detail what other leaderboards exist and how they manage all these leaderboards—basically, they’re a collection of multiple benchmarks. So don’t worry. We’ll cover the leaderboards thoroughly in the next class. 
+
+00:42:41 --> 00:43:58 
+
+Alright, I’ll take care of it. For now, we won’t be able to cover the leaderboards in this class. So yeah... let’s quickly wrap up by covering one last topic. From what we’ve learned about benchmarks so far, we know they’re really important and help us understand the special capabilities of our LLMs. But it’s not like benchmarks are flawless or perfect, and you can’t just blindly trust all the info you get from them. That’s not how it works. Often, benchmarks can be misleading. So, you shouldn’t blindly trust them. 
+
+00:43:18 --> 00:44:30 
+
+You can’t. You need to be super careful whenever you’re looking at any benchmark. You’ve got to be extra cautious. There are mainly three or four types of problems with benchmarks, so let’s go through them one by one. The very first issue is benchmark contamination. What does that mean? It’s pretty simple. You have a bunch of benchmarks like MMLU, GSM8K, and many others that we’ll talk about later. Most of these are public benchmarks. What does it mean to be a public benchmark? Their research papers, their entire methodology... 
+
+00:43:52 --> 00:45:20 
+
+And all their datasets are easily available online for everyone. Especially those benchmark datasets from way back—like 2021, 2022, 2023—they’ve been accessible on the internet for a long time. Now imagine, just about six months ago, OpenAI trained version 5.6\. They scraped all the recent internet data for that. So there’s a good chance that when you’re feeding in internet data from six months ago for pre-training, the public benchmark datasets—the questions and their correct answers—are already included. 
+
+00:44:37 --> 00:45:50 
+
+The answers can also end up being part of the model’s pre-training. So, if it has already seen those 8,000 questions and answers beforehand, then when you ask it in the future, “Hey, give me the answer to this question,” there’s no guarantee whether it’s actually thinking through the answer or just spitting out something memorized. And that’s why often, these big models that have been pre-trained on massive datasets end up with contaminated benchmarks, because they already know the answers since those were part of their training data. So public... 
+
+00:45:11 --> 00:46:22 
+
+When it comes to benchmarks, this is a big issue. To solve it, people often suggest using private benchmarks. There are many types of private benchmarks as well. We'll talk about this in the next class. Or you can use dynamic benchmarks. These are like static benchmarks. The research published or the dataset available has stayed the same for the last five years; but there are also some dynamic benchmarks where the dataset gets updated daily or at specific intervals, so those kinds of datasets or benchmarks... 
+
+00:45:43 --> 00:47:00 
+
+It can be used. But yeah, benchmark contamination is a real issue, you know? Secondly, there's also benchmark saturation. Benchmark saturation happens when a benchmark has been around for a while. Like, say it came out in 2021—it was new then, and no model had any idea about it. Nobody had seen those questions before. And most models usually perform really poorly on those, scoring like 25% or 36%. All models are just struggling around that range. But over time, what happens is the benchmark... 
+
+00:46:22 --> 00:47:35 
+
+Static or fixed. Nothing changes there, but your models keep getting better and better. They improve every six months. So, over time, their performance on questions gets better too. That’s why you’ll notice newer models slowly start doing better on the same benchmark. The previous generation of models was at 36%. Now it’s gone up to 50\. Then it moved up to 70\. Over time, what happens is your models hover around 90-95%, and all the models end up clustered around the same spot. Meaning, there’s not much difference between their scores. 
+
+00:46:54 --> 00:48:10 
+
+There's no difference. Opus 9 Opus is at 95% on your most recent test. GPT 5.6 is at 94%. Google Gemini is at 92%. So basically, they’re all clustered really close together. This is called benchmark saturation. It means that this benchmark isn’t effective anymore. You can’t use it to tell models apart. Because if everyone’s scoring the same, what’s the point of the test? How would you know which one is better or worse? That’s why the benchmark gets saturated and then it’s removed, and... 
+
+00:47:29 --> 00:48:43 
+
+A new benchmark gets introduced, and then the industry starts working based on that benchmark. So, like the example I gave you of GSM-8K — that's a saturated benchmark. It’s not really used because everyone scores around 94, 95, or 97% on it. I mentioned that MMLU is also a saturated benchmark, and the SU bench has become saturated too. Most benchmarks have this kind of lifecycle. They come out, and at first, all models struggle with them. But gradually, models improve, everyone starts scoring well, and then your... 
+
+00:48:01 --> 00:49:18 
+
+The benchmark gets saturated. So, they retire it and replace it with a new benchmark. That’s basically how the benchmarking process works. Got it? Now, one problem is called configuration gaming. Configuration gaming is basically a term used when frontier AI labs do their own benchmarking and mess around with the configurations. In other words, they give their own model the most favorable conditions while giving competing models default or worse conditions. Or you can think of it like this—I actually forgot the exact point I was trying to make. But yeah. 
+
+00:48:38 --> 00:49:50 
+
+Basically, think of configuration in gaming as the idea of setting yourself up with the best possible conditions based on the run configuration you're given. For example, if you're benchmarking GSM 8 and you use your model with a Python interpreter tool, it’ll just crank out code and solve all the math problems. Naturally, its score will be really good. So yeah, there’s a lot of room to tweak the configuration. Tons of possibilities. That’s why you see a 5-10% variation or difference. 
+
+00:49:07 --> 00:50:16 
+
+Differences come into play, so you need to be a bit cautious about that. Especially when I say, if the Frontier Lab claims our model performed great, you can't just take that at face value. How do I even know how you tested the model at your end? You could have done anything. You have your own evaluation setup—what did you change there? Did you set max tokens? What kind of reasoning settings did you use? What temperature value did you pick? I have no clue. No idea at all. Your latency... 
+
+00:49:34 --> 00:50:46 
+
+What's the value? How much is it actually costing you? You're not saying any of that. You're just giving me a number, like this benchmark scored 92%. I don't buy it. That's the main point. And then there's aggregation, which is the final step in benchmarking, where you combine all the individual scores. A lot of people get sneaky there. Like some frontier labs do this, for example with MMLU. It has questions from 57 different subjects. So maybe a model does great in physics but sucks in economics. 
+
+00:50:08 --> 00:51:20 
+
+It's scoring. So, what will your model provider do now? They'll just give you an average score instead of separate scores. And they won’t tell you that their model isn’t that great with economics. Now, you had to build a chatbot on economics. You saw that, hey, the MMLU score looks good. It’s scoring well in 57 subjects. So, you deployed it. But then you found out it's performing really badly on economics questions. That’s because its separate score in economics was actually quite poor. So, I’m saying it again—there’s a lot hidden in the benchmark. 
+
+00:50:41 --> 00:51:55 
+
+That’s why you didn’t know it, and that’s what happened to you. So, for these four main reasons, you should be careful when looking at benchmarks; don’t blindly trust the numbers thrown at you. You need to apply your own method and decide based on that which model will work for you and which won’t. We’ll discuss that more ahead. Okay? I haven’t covered everything I wanted yet. We’ll talk more about how to handle this practically in the next session. 
+
+00:51:15 --> 00:51:24 
+
+I’d like to talk more, but this is pretty much all we had time to cover today.
