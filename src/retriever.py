@@ -73,7 +73,8 @@ def load_transcripts():
 # 2. BUILD ---- chunk, embed once, and keep it on disk so we don't re-embed
 def load_store(DB_DIR):
     # embeddings = OpenAIEmbeddings(model="text-embedding-3-large")
-    embeddings = HuggingFaceEmbeddings(model_name='sentence-transformers/all-MiniLM-L6-v2')
+    # embeddings = HuggingFaceEmbeddings(model_name='sentence-transformers/all-MiniLM-L6-v2')
+    embeddings = HuggingFaceEmbeddings(model_name='sentence-transformers/all-mpnet-base-v2')
 
 
     if os.path.exists(DB_DIR):

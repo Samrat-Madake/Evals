@@ -33,7 +33,8 @@ load_dotenv()
 GOLDEN_PATH = "goldens/gen_from_llm/retriever_goldens.json"
 JUDGE_MODEL = get_model()
 THRESHOLD = 0.7
-DB_DIR = 'chroma_store'
+# DB_DIR = 'chroma_store'
+DB_DIR = "chroma_store_mpnet"
 
 
 def run(retriever):
@@ -93,7 +94,8 @@ def run(retriever):
         "fetch_k": 10,
         "top_k": 5,
         "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
-        "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        # "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+        "embedding_model": "sentence-transformers/all-mpnet-base-v2",
         "chunk_size": 1000,
         "chunk_overlap": 150,
         "top_k": 5,
