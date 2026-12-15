@@ -25,6 +25,7 @@ mlruns/
 mlflow.db
 .deepeval/
 chroma_store/
+chroma_store_mpnet/
 
 
 # OS & IDEs
