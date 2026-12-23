@@ -78,3 +78,10 @@ error_config=ErrorConfig(ignore_errors=True)
 **Fix:** Add a deduplication function in `evals/harness.py` and apply it before calculating summaries and logging results to MLflow.
 
 **Learning:** Each test case should contribute exactly one valid score per metric to ensure accurate and unbiased evaluation results.
+
+
+
+
+## 6 Download MlFlow entire zip 
+
+**Command:** Compress-Archive -Path .\mlflow.db, .\mlartifacts -DestinationPath .\mlflow_results.zip -Force 
