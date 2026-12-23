@@ -30,7 +30,7 @@ from deepeval.metrics import AnswerRelevancyMetric
 from deepeval.models import DeepEvalBaseLLM
 from langchain_groq import ChatGroq
 
-from model.get_model import get_model
+from model.get_model_for_deepEval import get_model
 
 load_dotenv()
 

@@ -15,7 +15,7 @@ from deepeval.evaluate import AsyncConfig, ErrorConfig
 
 from evals.harness import summarize_by_metric, print_summary,deduplicate_metrics
 from src.retriever import build_retriever
-from model.get_model import get_model
+from model.get_model_for_deepEval import get_model
 
 from tracking.mlflow_tracker import (
     setup_mlflow,

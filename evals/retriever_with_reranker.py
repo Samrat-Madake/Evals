@@ -20,7 +20,7 @@ from evals.harness import summarize_by_metric, print_summary, deduplicate_metric
 from src.reranker import RerankingRetriever
 
 
-from model.get_model import get_model
+from model.get_model_for_deepEval import get_model
 
 from tracking.mlflow_tracker import (
     setup_mlflow,
