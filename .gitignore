@@ -33,3 +33,6 @@ chroma_store_mpnet/
 Thumbs.db
 .vscode/
 .idea/
+
+# ZIP files
+mlflow_results.zip
